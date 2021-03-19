@@ -122,4 +122,4 @@ BIND (Berkeley Internet Name Domain) est le serveur DNS le plus utilisé de nos 
 - [ ] Le DNS fonctionne aussi en IPv6
 
 
-<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/clementinesacre/AdminReseauxII/wiki/Sources-analyses-DNS]].</h6>
+<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-DNS]].</h6>
