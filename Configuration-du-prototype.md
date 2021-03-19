@@ -1,0 +1,177 @@
+# Configuration
+
+## Conventions et bonnes pratiques pour le repository
+
+Présentation et explication de vos conventions.
+
+## Workflow de développement
+
+Explication + schéma de toutes les étapes depuis l'édition d'un fichier de configuration en local jusqu'au déploiement dans un container sur un VPS.
+
+## Etat d’avancement et de fonctionnement du prototype
+
+<table>
+	<tr>
+		<th></th>
+		<th>DNS</th>
+		<th>Web</th>
+		<th>Réseau Interne</th>
+		<th>Mail</th>
+		<th>VoIP</th>
+		<th>Prototype</th>
+	</tr>
+	<tr>
+		<th>S1 01/02</th>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+	</tr>
+	<tr>
+		<th>S2 08/02</th>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>Clé ssh sur les vps : ok</td>
+	</tr>
+	<tr>
+		<th>S3 15/02</th>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+	</tr>
+	<tr>
+		<th>S4 22/02</th>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>Mise en place de fail2ban et ufw : ok</td>
+	</tr>
+	<tr>
+		<th>S5 01/03</th>
+		<td>Configuration bind9 : en cours</td>
+		<td>/</td>
+		<td>Configuration bind9 : en cours</td>
+		<td>/</td>
+		<td>/</td>
+		<td>Prototype schéma réseau : à vérifier</td>
+	</tr>
+	<tr>
+		<th>S6 08/03</th>
+		<td></td>
+		<td>/</td>
+		<td>Essai d’écriture d’une image : en cours</td>
+		<td>/</td>
+		<td>/</td>
+		<td>prototype schéma réseau : presque ok</td>
+	</tr>
+	<tr>
+		<th>S7 15/03</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S8 22/03</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S9 29/03</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S10 05/04</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S11 12/04</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S12 19/04</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S13 26/04</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S14 03/05</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S15 10/05</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+	<tr>
+		<th>S16 17/05</th>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+		<td></td>
+	</tr>
+</table>
+
+## Organisation du travail
+
+Le responsable du prototype décrit, dans une section spécifique du wiki, la manière dont le groupe s’est organisé et analyse ce fonctionnement à plusieurs reprises au fil du projet, en proposant à chaque fois des modifications permettant d’augmenter l’efficacité du groupe.   Il indique si ces modifications ont été profitables ou pas après leur mise en place. 
+
+### Bilan 1 au x/x/x
+	Ce qui fonctionne dans notre méthode 
+	Ce qui ne fonctionne pas dans notre méthode
+	Nouvelles mesures mises en place
+### Bilan 2 au x/x/x
