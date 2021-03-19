@@ -1,0 +1,1 @@
+![](https://github.com/clementinesacre/AdminReseauxII/blob/main/img/schema_infrastructurev7.png)
