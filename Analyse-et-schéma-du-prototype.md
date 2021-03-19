@@ -94,4 +94,4 @@ Chaque dossier est propre à chaque service, ce qui provoque que l'entièreté d
 
 > Il est important de comprendre les configurations réalisées pour les différents services et de respecter la documentation fournie.
 
-<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/clementinesacre/AdminReseauxII/wiki/Sources-analyses-prototype]].</h6>
+<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-prototype]].</h6>
