@@ -142,4 +142,4 @@ Ce service est **Dovecot**. Dovecot est un serveur IMAP et POP3 open-source pour
 - [ ] Dans le firewall, préciser un port forward afin de rediriger l'accès aux mails vers le servermail
 - [ ] _Bonus : Implémenter et configurer un webmail_
 
-<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/clementinesacre/AdminReseauxII/wiki/Sources-analyses-Mail]].</h6>
+<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail]].</h6>
