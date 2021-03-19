@@ -123,4 +123,4 @@ Lorsque un utilisateur voudra acceder à sa boite vocale, il devra simplement co
 
 L'entreprise est joignable depuis l'extérieur avec l'adresse SIP contact@l2-1.ephec-ti.be
 
-<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/clementinesacre/AdminReseauxII/wiki/Sources-analyses-VoIP]].</h6>
+<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-VoIP]].</h6>
