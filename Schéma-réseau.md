@@ -1,1 +1,1 @@
-![](https://github.com/clementinesacre/AdminReseauxII/blob/main/img/schema_infrastructurev7.png)
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_infrastructurev7.png)
