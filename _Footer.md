@@ -1,1 +1,1 @@
-Julie Fino - Ikram Jaujate Ouldkhala - Clémentine Sacré
+projet BAC2
