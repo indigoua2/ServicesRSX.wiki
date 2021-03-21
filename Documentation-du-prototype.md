@@ -20,3 +20,6 @@ COMMANDES
 		
 	docker exec -ti source ping destination
 		faire un ping de la source vers la destination
+
+	docker-compose -f filename.yml up -d
+		pour lancer le dockercompose avec le filename précisé
