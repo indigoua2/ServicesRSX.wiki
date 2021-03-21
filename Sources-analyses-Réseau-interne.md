@@ -27,3 +27,10 @@
 * (19) : https://www.installerunserveur.com/configuration-bind9
 * (20) : https://blog.foulquier.info/tutoriels/systeme/installation-et-parametrage-d-un-resolveur-dns-avec-bind-9-sur-debian-7
 * (21) : https://www.hiroom2.com/2018/05/06/ubuntu-1804-bind-en/
+
+
+## Implémentation résolveur - dns - employés - routage 
+
+* (22) : https://docs.docker.com/config/containers/container-networking/
+* (23) : https://askubuntu.com/questions/466445/what-is-masquerade-in-the-context-of-iptables
+* (24) : https://unix.stackexchange.com/questions/503280/iptables-forward-inbound-traffic-to-internal-ip-docker-interface
