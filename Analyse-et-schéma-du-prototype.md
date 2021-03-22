@@ -20,7 +20,7 @@ VPS-ikram : Zone INTERNE + les clients
 
 Voici un premier schéma logique de notre réseau.
 
-![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_infrastructurev7.png)
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_infrastructurev8.png)
 
 Il y a plusieurs zones.
 
@@ -67,7 +67,7 @@ Chaque sous-réseau contient une adresse IP et il aura accès à la zone interne
 
 ### SCHÉMA PRATIQUE
 
-![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_reseauv5.png)
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_reseauv6.png)
 
 Dans un premier temps, chaque VPS est sécurisé avec **Fail2Ban** et **UFW** (pour plus d'informations [Fail2Ban et UFW](https://github.com/clementinesacre/AdminReseauxII/wiki/Sécurisation-du-prototype))
 
