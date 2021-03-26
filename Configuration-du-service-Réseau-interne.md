@@ -1,167 +1,166 @@
 # Configuration
 
 ## Etat de fonctionnement
-Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github.com/clementinesacre/AdminReseauxII/wiki/Analyse-du-service-R%C3%A9seau-interne#etapes-de-configuration]]). 
+Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|https://github.com/clementinesacre/AdminReseauxII/wiki/Analyse-du-service-R%C3%A9seau-interne#etapes-de-configuration]]). 
 
-### Voici les fonctionnalités qui fonctionnent :
+### Fonctionnalités qui fonctionnent :
 
-* Installer Bind9
-    1. sudo apt-get install bind9 <br>
-	→ installer bind
-    2. sudo apt install bind9-doc dnsutils resolvconf ufw python-ply-doc <br>
-	→ ?
-    3. ps -ef | grep named <br>
-        → vérifier que le processus named est bien initialisé)
-    4. netstat -ltnu | grep :53 <br>
-        → vérifier que le service dns écoute bien sur le port 53)
+<details>
+<summary>Voir plus</summary>
 
-* Implémenter Bind9 (avec les différents fichiers de configuration et de zone) en tant que SOA
-    * Modifier le fichier named.conf.options en précisant les instructions adéquates
-        1. cd /etc/bind/ <br>
-	    → aller dans le bon répertoire
-        2. sudo nano named.conf.options <br>
-	    → modifier named.conf.options avec les informations nécessaires
+- [x] Installer Bind9
 
-    * Créer le fichier de zone l2-1.ephec-ti.be dans le répertoire master et y mettre les instructions adéquates
-        1. sudo mkdir master <br>
-	    → créer un nouveau répertoire 'master' dans le répertoire /etc/bind
-        2. cd master <br>
-	    → s'y rendre
-        3. sudo nano l2-1.ephec-ti.be <br>
-	    → créer le fichier de zone en y plaçant les informations adéquates
+- [x] Implémenter Bind en tant que SOA interne (avec les différents fichiers de configurations et de zones)
+   - [x] Modifier le fichier named.conf.options en précisant les instructions adéquates
+   - [x] Créer le fichier de zone intranet.ephec-ti.be dans le répertoire master et y mettre les instructions adéquates
+   - [x] Créer le fichier reverse 0.16.172.in-addr.arpa dans le répertoire master et y mettre les instructions adéquates
+   - [x] Préciser les deux fichiers de zone créés dans le named.conf
 
-    * Créer le fichier reverse 0.16.172.in-addr.arpa dans le répertoire master et y mettre les instructions adéquates
-        1. sudo nano 0.16.172.in-addr.arpa <br>
-	    → créer le fichier de zone en y plaçant les informations adéquates, toujours dans le dossier master
+- [x] Implémenter Bind en tant que résolveur
+   - [ ] Création de la zone de recherche directe fresh.local, copier le modèle de zone db.local en le renommant en db.fresh.local
+   - [ ] Création de la zone de recherche inversée fresh.local
+   - [x] Paramétrage de named.conf avec les zones
 
-    * Préciser les deux fichiers de zone créés dans le named.conf.default-zones
+- [ ] Implémenter le site intranet
 
-* cd ..
-* sudo nano named.conf.default-zones
+- [x] Modéliser un nombre représentatif de postes utilisateurs (via docker)
 
-A FINIR + rajouter étapes résolveur
+</details>
 
-### Ne fonctionnent pas :
+### Fonctionnalités qui ne fonctionnent pas :
 
-Fonctionnalité X : Accès refusés aux clients internes. Message de log : <..... >. Pistes suivies : <........ >
+<details>
+<summary>Voir plus</summary>
+
+- [x] **Fonctionnalité "résolveur" au 21-03-2021** : répond bien au "dig ns.intranet.ephec-ti.be" mais pas au "dig 172.168.0.2". <br>
+**Pistes suivies** : Chercher des fautes de syntaxe dans les différents fichiers (de zones et de configuration du résolveur et du soa interne)
+
+</details>
 
 
 ## Fichiers de configuration
 
 ### Organisation des fichiers
-Les fichiers de configuration pour ce service se trouvent dans le répertoire [SOA-INTERNE](https://github.com/clementinesacre/AdminReseauxII/tree/main/SOA-INTERNE) et [RESOLVER](https://github.com/clementinesacre/AdminReseauxII/tree/main/RESOLVER) .
+Les fichiers de configuration pour ce service se trouvent dans les répertoires [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-INTERNE) et [RESOLVER](https://github.com/indigoua2/ServicesRSX/tree/main/Services/RESOLVER) .
 
 Ils sont organisés de la manière suivante : 
 * Les fichiers de configuration du **_SOA-INTERNE_** se retrouvent dans le répertoire **_SOA-INTERNE_**.
-   1. Le fichier named.conf.options contient la configuration générale du **_SOA-INTERNE_**.
-   2. Le fichier named.conf.local contient les zones correspondantes au **_SOA-INTERNE_**.
-   3. Un répertoire **_MASTER_** qui contient les fichiers des zones (zone INTERNE et la zone REVERSE associée).
+   1. Le fichier **named.conf** qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA INTERNE*.
+   2. Un répertoire **_master_** qui contient les fichiers des zones (zone INTERNE et la zone REVERSE associée).
+
 * Les fichiers de configuration du **_RESOLVER_** se retrouvent dans le répertoire **_RESOLVER_**.
    1. Le fichier named.conf qui contient la configuration générale du **_RESOLVER_**
 
-#### Fichiers pour SOA-INTERNE
-Le SOA-INTERNE contient d'abord un premier fichier `named.conf.options` et il contient un certain nombre de directives permettant de définir des options de configuration globale pour le serveur. 
 
-Dans `named.conf.options` modifier les lignes suivantes : 
+### Fichiers pour le SOA-INTERNE
+
 <details>
-<pre>	
+<summary>Voir plus</summary>
+
+Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
+
+
+```shell	
+options {
         listen-on-v6 { any; };
-        listen-on { any; };
+    	listen-on { 
+		127.0.0.1;
+		172.16.0.2;
+    	};
 
         recursion no;
         # Uniquement les requêtes autorisé le réseau interne
         allow-query  {
-                172.16.0.0/24;
-                192.168.1.0/24;
-                192.168.2.0/24;
-                192.168.3.0/24;
-                192.168.4.0/24;
-                192.168.5.0/24;
-                127.0.0.1;
+		172.16.0.0/24;
+		192.168.1.0/24;
+		192.168.2.0/24;
+		192.168.3.0/24;
+		192.168.4.0/24;
+		192.168.5.0/24;
+		127.0.0.1;
         }; 
-</pre>
-</details>
+};
 
-Puis, il contient un autre fichier `named.conf.local` qui permet de déclarer les nouvelles zones pour lesquelles le serveur fait autorité.
-
-<details>
-
-```shell
 // ZONE INTERNE
-zone "l2-1.ephec-ti.be"{
+zone "intranet.ephec-ti.be"{
         type master;
-        file "/etc/bind/master/l2-1.ephec-ti.be";
+        file "/etc/bind/master/intranet.ephec-ti.be";
 };
 
 // ZONE REVERSE DE LA ZONE INTERNE
-zone "0.16.172-in-addr.arpa" {
+zone "0.16.172.in-addr.arpa" {
         type master;
-        file "/etc/bind/master/0.16.172-in-addr.arpa";
+        file "/etc/bind/master/0.16.172.in-addr.arpa";
 };
-``` 
-</details>
-
-Puis après tous cela, on lance le service bind :
-
-```shell
-bind# named -g
+        
 ```
 
-#### Fichiers de zones
-Dans un premier temps, nous avons crée le fichier de zone `l2-1.ephec-ti.be`.
-<details>
+
+### Fichiers de zones
+Dans un premier temps, nous avons crée le fichier de zone `intranet.ephec-ti.be`.
+
 
 ```shell
-$ORIGIN l2-1.ephec-ti.be.
+$ORIGIN intranet.ephec-ti.be.
 $TTL 86400
-@               IN     SOA      soa.l2-1.ephec-ti.be.     l2-1.ephec.be. (
+@               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
                                 2001062501 ; serial
                                 21600      ; refresh after 6 hours
                                 3600       ; retry after 1 hour
                                 604800     ; expire after 1 week
                                 86400 )    ; minimum TTL of 1 day
 
-                IN     NS       soa.l2-1.ephec-ti.be. 
+@                IN     NS       ns.intranet.ephec-ti.be. 
 
 erp     IN      A               172.16.0.3 
-soa     IN      A               172.16.0.2
+ns      IN      A               172.16.0.2
 resolv  IN      A               172.16.0.1
+db	IN      A	        172.16.0.4
 ``` 
 
-</details>
-
-Puis, nous avons créé la zone inverse appelé `0.16.172.in-addr.arpa`.
-
-<details>
+Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 
 ```shell
 $ORIGIN 0.16.172.in-addr.arpa.
 $TTL 86400
-@	     	IN     SOA    	soa.l2-1.ephec-ti.be.     l2-1.ephec.be. (
-                    		2001062501 ; serial
-                    		21600      ; refresh after 6 hours
-                    		3600       ; retry after 1 hour
-                    		604800     ; expire after 1 week
-                    		86400 )    ; minimum TTL of 1 day
+@               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
+                                1 ; serial
+                                3600      ; refresh after 6 hours
+                                600       ; retry after 1 hour
+                                86400     ; expire after 1 week
+                                86400 )    ; minimum TTL of 1 day
 
-      		IN     NS     	soa.l2-1.ephec-ti.be.
+@       IN     NS     	ns.intranet.ephec-ti.be.
 
-1		PTR		resolv.l2-1.ephec-ti.be.
-2		PTR		soa.l2-1.ephec-ti.be.
-3		PTR		erp.l2-1.ephec-ti.be. 
+1		PTR		resolv.intranet.ephec-ti.be.
+2		PTR		ns.intranet.ephec-ti.be.
+3		PTR		erp.intranet.ephec-ti.be.
+4		PTR		db.intranet.ephec-ti.be.
 ``` 
 
+***
+
+
+Après avoir créé / modifié tous ces fichiers, il est maintenant possible de lancer le service bind en mode soa grâce à la commande suivante :
+
+```shell
+bind# named -g
+```
 </details>
 
-#### Fichiers pour RESOLVER
-Le RESOLVER ne contient qu'un seul fichier nommé `named.conf`. Voici sa configuration : 
 
-Dans `named.conf`, dans la section "options" modifier les lignes suivantes :
+### Fichiers pour le RESOLVER
+
 <details>
-<pre>
+<summary>Voir plus</summary>
 
+Le **_RESOLVER _** ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
+
+Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
+
+```shell
 	allow-recursion {
-		127.0.0.1;
+		127.0.0.1/32;
 		172.16.0.0/24;
 		192.168.1.0/24;
 		192.168.2.0/24;
@@ -170,19 +169,19 @@ Dans `named.conf`, dans la section "options" modifier les lignes suivantes :
 		192.168.5.0/24;
 	};
 
-	listen-on { 127.0.0.1; };
+	listen-on { 
+		127.0.0.1; 
+		172.16.0.1; 
+	}; 
 	listen-on port 53 {any;}; 
 	listen-on-v6 { none; };
-</pre>
-</details>
+```
 
-Dans `named.conf`, APRES la section "options" il faut ajouter les lignes suivantes :
+Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivantes :
 
-<details>
-<pre>
-
+```shell
 // ZONE INTERNE ==> Envoie requete au SOA
-zone "l2-1.ephec-ti.be" {
+zone "intranet.ephec-ti.be" {
 	type forward;
 	forwarders {172.16.0.2;};
 	forward only;
@@ -194,6 +193,16 @@ zone "0.16.172.in-addr.arpa" {
         forwarders {172.16.0.2;};                                                      
         forward only;                                                                   
 }; 
+``` 
 
-</pre>
-</details> 
+
+***
+
+
+Après avoir modifié ce fichiers, il est maintenant possible de lancer le service bind en mode résolveur grâce à la commande suivante :
+
+```shell
+bind# aller rechercher la commande
+```
+
+</details>
