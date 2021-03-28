@@ -19,18 +19,23 @@ Le **déni de service** consiste à inonder le serveur de requêtes afin de le r
  
 ## Contre-mesures possibles pour sécuriser le service 
 
-La sécurisation d’un serveur DNS, passe essentiellement par le paramétrage des restrictions/autorisations des requêtes client, concernant le transfert de zone. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
+Avant tout et pour éviter des grands risques, nous avons décidé de séparer la répartition des serveurs en deux zones. Une zone **INTERNE** contenant tous les services qui ne doivent être accessible que depuis "l'intérieur" et cela nous permet de paramétrer des restrictions/autorisations des requêtes. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
+
+La sécurisation de ce service passera aussi par l'utilisation de `DNSSec`, qui est une signature électronique qui authentifie la source des réponses.
+   > Prévention du cache poisoning
 
 Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
-La sécurisation du DNS utilisant DNSSEC, qui est une signature électronique qui authentifie la source des réponses.
 
-   > Prévention du cache poisoning
 
 ## Justification et contre-mesures mises en place
 
-Nous avons donc mis en place l'autorisation des requêtes venant d'une liste de réseaux/sous-réseaux afin de n'accepter que les requêtes propres à l'entreprise. Nous devons donc modifier le fichier **named.conf.options** avec la commande : 
+D'abord, pour sécuriser notre DNS, il est nécessaire d'utiliser la dernière version de BIND.
+
+De plus et comme indiqué dans les [Contre-mesures possibles](#contre-mesures), il est nécessaire d'utiliser le `DNSSec` qui nous permet de crypter les enregistrements du DNS. Il est aussi nécessaire d'activer `dnssec-validation` qui permet de signer les paquets afin d'éviter l'usurpation d'identité.
+
+Nous avons mis en place l'autorisation des requêtes venant d'une liste de réseaux/sous-réseaux afin de n'accepter que les requêtes propres à la zone interne. Nous avons modifié le fichier **named.conf.options** en ajoutant: 
 ``` 
 allow-query {
 		127.0.0.1;
