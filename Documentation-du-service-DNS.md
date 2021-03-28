@@ -1,10 +1,8 @@
-A REFAIRE, CES CONFIGURATIONS S'APPLIQUENT POUR LE RESOLVEUR ET DNS INTERNE, PAS LE DNS PUBLIC
-
 # Documentation
 
 ## Guide de maintenance
 
-Les configurations se retrouvent dans [SOA-EXTERNE](https://github.com/indigoua2/ServicesRSX/Services/SOA-EXTERNE).
+Les configurations se retrouvent dans [SOA-EXTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-EXTERNE).
 Dans ce répertoire vous allez trouver :
 
 * Le fichier `named.conf` contenant les directives de notre SOA.
