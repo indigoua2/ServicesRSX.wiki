@@ -2,13 +2,20 @@
 
 ## Identification des risques
 
-On retrouve plusieurs attaques contre les serveurs DNS : le **DNS ID spoofing** (usurpation DNS), **le DNS cache poisonning** (empoisonnement du cache) et les **déni de service** (DoS).
- 
-Le **spoofing** consiste à récupérer le numéro d’identification d’une requête DNS soit en écoutant le réseau ou en utilisant une faille sur le serveur permettant la prédiction de ce numéro. Avec ce numéro, l’usurpateur va répondre à la requête du client DNS en faussant la réponse. Cela causera le fait que le client utilisera l’IP du pirate.
- 
-Le **cache poisonning** est le fait de faire croire à un serveur DNS qu’il reçoit une réponse valide à une requête qu’il effectue, alors qu’elle est frauduleuse. Cette attaque permet notamment la redirection d’un utilisateur vers un faux site ou une application malveillante.
+On retrouve plusieurs attaques contre les serveurs DNS : 
 
-Le **déni de service** consiste à inonder le serveur de requêtes afin de le rendre inefficace. De ce fait, les autres utilisateurs ne pourront l'utiliser. 
+Les attaques de type **'Man in the Middle'**. Dans ces types d'attaques, les pirates manipulent les entrées du cache d'un serveur DNS afin de les persuader de répondre aux demandes avec de fausses adresses de destination. 
+
+ 
+Le **DNS ID spoofing** consiste à récupérer le numéro d’identification d’une requête DNS soit en écoutant le réseau ou en utilisant une faille sur le serveur permettant la prédiction de ce numéro. Avec ce numéro, l’usurpateur va répondre à la requête du client DNS en faussant la réponse. Cela causera le fait que le client utilisera l’IP du pirate.
+
+  > Ursupation DNS
+
+Le **DNS Poisoning** consiste à forcer un serveur DNS à mettre en cache des records malfaisants. Anciennement, il n'y avait pas de vérification du lien entre requête et réponse ce qui permettait une attaque 'facile'. Actuellement il y a cette vérification nécéssaire mais il y a encore la possibilité de forcer des utilisateurs à effectuer la requête (lien dans un mail) ou de deviner l'identifiant de celle-ci.
+
+  > Empoisonnement DNS
+
+Le **déni de service** consiste à inonder le serveur de requêtes afin de le rendre inefficace. En d'autres mots, il surcharge le serveur l'empêchant de répondre aux requêtes et, de ce fait, les utilisateurs ne pourront l'utiliser. 
  
 ## Contre-mesures possibles pour sécuriser le service 
 
@@ -17,6 +24,9 @@ La sécurisation d’un serveur DNS, passe essentiellement par le paramétrage d
 Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
+La sécurisation du DNS utilisant DNSSEC, qui est une signature électronique qui authentifie la source des réponses.
+
+   > Prévention du cache poisoning
 
 ## Justification et contre-mesures mises en place
 
