@@ -28,6 +28,11 @@ recursion no;
 Puis, dans le `named.conf`, **APRÈS** la section `options`, il faut ajouter la zone respective:
 
 ```shell
+// ZONE INTERNE
+zone "wtl2-1.ephec-ti.be"{
+        type master;
+        file "/etc/bind/master/wtl2-1.ephec-ti.be";
+};
 ```
 
 ## Troubleshooting
@@ -52,8 +57,8 @@ bind# named-checkzone nomDuFichierDeZone nomDuFichierDeZone
 ``` 
 Dans le cas où il n'y pas de faute sur le fichier vous obtenez un OK :
 ```shell
-bind# named-checkzone intranet.ephec-ti.be intranet.ephec-ti.be 
-zone intranet.ephec-ti.be/IN: loaded serial 2001062501
+bind# named-checkzone wtl2-1.ephec-ti.be wtl2-1.ephec-ti.be 
+zone wtl2-1.ephec-ti.be/IN: loaded serial 2001062501
 OK
 ``` 
 
