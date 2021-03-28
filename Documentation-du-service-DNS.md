@@ -4,9 +4,31 @@ A REFAIRE, CES CONFIGURATIONS S'APPLIQUENT POUR LE RESOLVEUR ET DNS INTERNE, PAS
 
 ## Guide de maintenance
 
-Pour ajouter un nouveau sous-réseau : 
-  > Il faut modifier le `named.conf.options` du SOA-INTERNE et ajouter l'adresse du sous-réseau dans le allow-query. 
-  > Dans le cas du RESOLVER, il faut modifier le `named.conf` et ajouter l'adresse du sous-réseau dans le `allow-recursion`.
+Les configurations se retrouvent dans [SOA-EXTERNE](https://github.com/indigoua2/ServicesRSX/Services/SOA-EXTERNE).
+Dans ce répertoire vous allez trouver :
+
+* Le fichier `named.conf` contenant les directives de notre SOA.
+* Le fichier `wtl2-1.ephec-ti.be` qui contient les RR de la zone ainsi que les informations nécéssaire pour la délégation.
+
+> Il est important d'indiquer qu'il n'y a pas de zone reverse en SOA (externe) puisque les adresses IP ne nous appartiennent pas et nous les connaissons pas !
+
+### Configuration générale à respecter
+
+Dans le `named.conf`, **DANS** la section `options`, il faut modifier les lignes suivantes:
+
+```shell
+listen-on {any;};
+listen-on-v6 {none;};
+
+allow-query {any;};
+allow-recursion {any;};
+recursion no;
+```
+
+Puis, dans le `named.conf`, **APRÈS** la section `options`, il faut ajouter la zone respective:
+
+```shell
+```
 
 ## Troubleshooting
 
@@ -53,7 +75,7 @@ Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, 
 
 1. En utilisant un firewall, celui-ci bloque automatiquement le port 53. 
     > Une bonne configuration du firewall est requise.
-2. Mauvaise configuration des fichiers de zones
+2. Mauvaise configuration du fichier de zone
     > Lisez attentivement la section 'Troubleshooting'
 
 </details>
