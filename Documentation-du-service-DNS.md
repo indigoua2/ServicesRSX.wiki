@@ -18,10 +18,11 @@ Dans le `named.conf`, **DANS** la section `options`, il faut modifier les lignes
 listen-on {any;};
 listen-on-v6 {none;};
 
-allow-query {any;};
+allow-query {any;}; 
 allow-recursion {any;};
 recursion no;
 ```
+
 
 Puis, dans le `named.conf`, **APRÈS** la section `options`, il faut ajouter la zone respective:
 
@@ -31,6 +32,23 @@ zone "wtl2-1.ephec-ti.be"{
         type master;
         file "/etc/bind/master/wtl2-1.ephec-ti.be";
 };
+```
+
+## Mise à jour de BIND
+
+Pour voir l'état de BIND9, il suffit de faire : 
+
+```shell
+$ sudo service bind9 
+ * Usage: /etc/init.d/bind9 {start|stop|reload|restart|force-reload}
+```
+Comme vous pouvez le voir, vous avez plusieurs options en lien à votre service **bind9**
+
+Si vous voulez le mettre à jour : 
+
+```shell
+$ sudo apt-get update && sudo apt-get upgrade
+$ sudo apt-get install bind9 bind9-doc dnsutils
 ```
 
 ## Troubleshooting
