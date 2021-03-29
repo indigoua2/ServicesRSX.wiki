@@ -86,7 +86,7 @@ Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le
 
 **CONSULTATION DES LOGS**
 
-En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `var/log/syslog`.
+En cas de dysfonctionnement, n'hésitez pas à consulter le répertoire `var/log/`.
 
 ### ERREURS FRÉQUENTES
 
