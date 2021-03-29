@@ -21,25 +21,12 @@ Lorsque l'on possède un serveur DNS unique, il est également important de n'au
 
 ## Justification et contre-mesures mises en place
 
-Nous avons donc mis en place l'autorisation des requêtes venant d'une liste de réseaux/sous-réseaux afin de n'accepter que les requêtes propres à l'entreprise. Nous devons donc modifier le fichier **named.conf.options** avec la commande : 
-``` 
-allow-query {
-		127.0.0.1;
-		172.16.0.0/24;
-		192.168.1.0/24;
-		192.168.2.0/24;
-		192.168.3.0/24;
-		192.168.4.0/24;
-		192.168.5.0/24;
-};
-``` 
-Nous avons également choisi de cacher la version de Bind afin d'empêcher les éventuels pirates à trouver les failles. Pour connaître la version de Bind, il faut utiliser la commande ```named -v```. Il suffira de modifier également le fichier **named.conf.options** avec la commande : 
+Nous avons choisi de cacher la version de Bind afin d'empêcher les éventuels pirates à trouver les failles. Pour connaître la version de Bind, il faut utiliser la commande ```named -v```. Il suffira de modifier également le fichier **named.conf.options** avec la commande : 
 ```
 version "Inconnu";
 ```
  
- 
-_Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones. On modifie également le fichier **named.conf.options** :_
+Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones. On modifie également le fichier **named.conf.options** :
 ``` 
 allow-transfer { none; };
 ```
