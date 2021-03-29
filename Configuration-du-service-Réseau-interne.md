@@ -144,7 +144,7 @@ $TTL 86400
 Après avoir créé / modifié tous ces fichiers, il est maintenant possible de lancer le service bind en mode soa grâce à la commande suivante :
 
 ```shell
-bind# named -g
+bind# named -c /etc/bind/named.conf -g
 ```
 </details>
 
@@ -202,7 +202,7 @@ zone "0.16.172.in-addr.arpa" {
 Après avoir modifié ce fichiers, il est maintenant possible de lancer le service bind en mode résolveur grâce à la commande suivante :
 
 ```shell
-bind# aller rechercher la commande
+bind# named -c /etc/bind/named.conf -g
 ```
 
 </details>
