@@ -17,9 +17,7 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
    - [x] Préciser les deux fichiers de zone créés dans le named.conf
 
 - [x] Implémenter Bind en tant que résolveur
-   - [ ] Création de la zone de recherche directe fresh.local, copier le modèle de zone db.local en le renommant en db.fresh.local
-   - [ ] Création de la zone de recherche inversée fresh.local
-   - [x] Paramétrage de named.conf avec les zones
+   - [x] Paramétrage de named.conf avec les zones (intranet.ephec-ti.be et 0.16.172.in-addr)
 
 - [ ] Implémenter le site intranet
 
