@@ -28,8 +28,8 @@ bind# named-checkzone nomDuFichierDeZone nomDuFichierDeZone
 ``` 
 Dans le cas où il n'y pas de faute sur le fichier vous obtenez un OK :
 ```shell
-bind# sudo named-checkzone l2-1.ephec-ti.be l2-1.ephec-ti.be 
-zone l2-1.ephec-ti.be/IN: loaded serial 2001062501
+bind# sudo named-checkzone intranet.ephec-ti.be intranet.ephec-ti.be 
+zone intranet.ephec-ti.be/IN: loaded serial 2001062501
 OK
 ``` 
 
