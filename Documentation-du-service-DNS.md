@@ -98,5 +98,7 @@ Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, 
     > Une bonne configuration du firewall est requise.
 2. Mauvaise configuration du fichier de zone
     > Lisez attentivement la section 'Troubleshooting'
-
+3. Mauvaise écoute dans le fichier `named.conf`
+    > Si dans le fichier, le `listen-on` écoute sur 127.0.0.1, cela veut dire qu'il ne s'écoute qu'à lui même
+    > Impérative de changer cela
 </details>
