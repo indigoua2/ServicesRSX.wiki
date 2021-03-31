@@ -38,17 +38,17 @@
 
 ## Installation DB
 
-* https://stackoverflow.com/questions/35479475/docker-mysql-commands-within-dockerfile-using-run-error-2002
-* https://bobcares.com/blog/sql-error-1045-sqlstate-28000/
-* https://technique.arscenic.org/lamp-linux-apache-mysql-php/mysql-le-serveur-de-bases-de-donnees/article/utiliser-mysql-en-ligne-de-commande
-* https://medium.com/@chrischuck35/how-to-create-a-mysql-instance-with-docker-compose-1598f3cc1bee
-* https://www.oracle.com/fr/database/comment-creer-base-donnees-mysql.html
-* https://fr.wikihow.com/cr%C3%A9er-une-base-de-donn%C3%A9es-MySQL
-* https://github.com/romeOz/docker-apache-php
-* https://github.com/docker-library/docs/tree/master/mysql
-* https://hub.docker.com/r/bitnami/apache
-* https://severalnines.com/database-blog/mysql-docker-building-container-image
-* https://stackoverflow.com/questions/59872729/cant-access-mysql-db-from-sqlyog-after-running-docker-compose-file
-* https://hub.docker.com/_/mysql
-* https://wkrzywiec.medium.com/database-in-a-docker-container-how-to-start-and-whats-it-about-5e3ceea77e50
-* https://chartio.com/resources/tutorials/how-to-grant-all-privileges-on-a-database-in-mysql/
+* (24) : https://stackoverflow.com/questions/35479475/docker-mysql-commands-within-dockerfile-using-run-error-2002
+* (25) : https://bobcares.com/blog/sql-error-1045-sqlstate-28000/
+* (26) : https://technique.arscenic.org/lamp-linux-apache-mysql-php/mysql-le-serveur-de-bases-de-donnees/article/utiliser-mysql-en-ligne-de-commande
+* (27) : https://medium.com/@chrischuck35/how-to-create-a-mysql-instance-with-docker-compose-1598f3cc1bee
+* (28) : https://www.oracle.com/fr/database/comment-creer-base-donnees-mysql.html
+* (29) : https://fr.wikihow.com/cr%C3%A9er-une-base-de-donn%C3%A9es-MySQL
+* (30) : https://github.com/romeOz/docker-apache-php
+* (31) : https://github.com/docker-library/docs/tree/master/mysql
+* (32) : https://hub.docker.com/r/bitnami/apache
+* (33) : https://severalnines.com/database-blog/mysql-docker-building-container-image
+* (34) : https://stackoverflow.com/questions/59872729/cant-access-mysql-db-from-sqlyog-after-running-docker-compose-file
+* (35) : https://hub.docker.com/_/mysql
+* (36) : https://wkrzywiec.medium.com/database-in-a-docker-container-how-to-start-and-whats-it-about-5e3ceea77e50
+* (37) : https://chartio.com/resources/tutorials/how-to-grant-all-privileges-on-a-database-in-mysql/
