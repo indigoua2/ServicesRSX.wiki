@@ -1,13 +1,12 @@
-A MODIFIER EN CONSEQUENCE, UNE PARTIE SEMBLE BONNE, MAIS LES IP PRECISEES CONCERNENT LE DNS INTERNE ET RESOLVEUR
 # Analyse de sécurité
 
 ## Identification des risques
 
-On retrouve plusieurs attaques contre les serveurs DNS : le **DNS ID spoofing** (usurpation DNS), **le DNS cache poisonning** (empoisonnement du cache) et les **déni de service** (DoS).
+On retrouve plusieurs attaques contre les serveurs DNS : le **DNS ID spoofing** (usurpation DNS), **le DNS cache poisoning** (empoisonnement du cache) et les **déni de service** (DoS).
  
 Le **spoofing** consiste à récupérer le numéro d’identification d’une requête DNS soit en écoutant le réseau ou en utilisant une faille sur le serveur permettant la prédiction de ce numéro. Avec ce numéro, l’usurpateur va répondre à la requête du client DNS en faussant la réponse. Cela causera le fait que le client utilisera l’IP du pirate.
  
-Le **cache poisonning** est le fait de faire croire à un serveur DNS qu’il reçoit une réponse valide à une requête qu’il effectue, alors qu’elle est frauduleuse. Cette attaque permet notamment la redirection d’un utilisateur vers un faux site ou une application malveillante.
+Le **cache poisoning** est le fait de faire croire à un serveur DNS qu’il reçoit une réponse valide à une requête qu’il effectue, alors qu’elle est frauduleuse. Cette attaque permet notamment la redirection d’un utilisateur vers un faux site ou une application malveillante.
 
 Le **déni de service** consiste à inonder le serveur de requêtes afin de le rendre inefficace. De ce fait, les autres utilisateurs ne pourront l'utiliser. 
  
