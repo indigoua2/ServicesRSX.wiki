@@ -18,6 +18,7 @@
 * (15) : https://thekelleys.org.uk/dnsmasq/doc.html
 * (16) : https://fr.wikipedia.org/wiki/BIND
 * (17) : https://ns1.com/resources/bind-dns-pros-cons-and-alternatives
+* (18) : https://www.ovh.com/fr/domaines/service_dnssec.xml
 
 
 ## Installation Bind9
