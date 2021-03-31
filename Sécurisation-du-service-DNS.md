@@ -13,11 +13,13 @@ Le **déni de service** consiste à inonder le serveur de requêtes afin de le r
  
 ## Contre-mesures possibles pour sécuriser le service 
 
-La sécurisation d’un serveur DNS, passe essentiellement par le paramétrage des restrictions/autorisations des requêtes client, concernant le transfert de zone. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
+La sécurisation d’un serveur DNS, passe essentiellement par le paramétrage des restrictions/autorisations des requêtes client. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
 
 Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
+
+Afin d'éviter le cache poisoning, l'utilisation de **DNSSEC** est nécessaire. Ce service va sécuriser l'authenticité des réponses DNS. Lorsque le navigateur envoie une requête, celle-ci revient avec une clef d'authentification qui atteste que l'IP renvoyée est la bonne.[*](https://www.ovh.com/fr/domaines/service_dnssec.xml) L'utilisateur aura alors la certitude qu'il accède au bon site lorsqu'il reçoit une IP validée par DNSSEC.
 
 ## Justification et contre-mesures mises en place
 
