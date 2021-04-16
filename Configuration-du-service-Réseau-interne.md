@@ -60,18 +60,18 @@ Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contie
 
 ```shell	
 options {
-	//Le serveur écoute les requêtes depuis n'importe quelle interface en IPv6
+	#Le serveur écoute les requêtes depuis n'importe quelle interface en IPv6
 	listen-on-v6 { any; };
-	//Le serveur écoute les requêtes uniquement depuis les 2 interfaces précisées ci-dessous
+	#Le serveur écoute les requêtes uniquement depuis les 2 interfaces précisées ci-dessous
 	listen-on { 
 		127.0.0.1;
 		172.16.0.2;
 	};
 
-	//Le serveur refuse la récursion (pourquoi?)
+	#Le serveur refuse la récursion (pourquoi?)
 	recursion no;
 			
-	//Autorise uniquement les requêtes depuis le réseau interne
+	#Autorise uniquement les requêtes depuis le réseau interne
 	allow-query  {
 		172.16.0.0/24;
 		192.168.1.0/24;
@@ -83,17 +83,17 @@ options {
 	}; 
 };
 
-//Zone interne du réseau
+#Zone interne du réseau
 zone "intranet.ephec-ti.be"{
 	type master;
-	/précise l'endroit où l'on peut retrouver le fichier de zone
+	#précise l'endroit où l'on peut retrouver le fichier de zone
 	file "/etc/bind/master/intranet.ephec-ti.be";
 };
 
-//Zone reverse de la zone interne
+#Zone reverse de la zone interne
 zone "0.16.172.in-addr.arpa" {
 	type master;
-	//précise l'endroit où l'on peut retrouver le fichier de zone
+	#précise l'endroit où l'on peut retrouver le fichier de zone
 	file "/etc/bind/master/0.16.172.in-addr.arpa";
 };
         
@@ -108,13 +108,13 @@ Dans un premier temps, nous avons crée le fichier de zone `intranet.ephec-ti.be
 $ORIGIN intranet.ephec-ti.be.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                2001062501 ; serial
-                                21600      ; refresh after 6 hours
-                                3600       ; retry after 1 hour
-                                604800     ; expire after 1 week
-                                86400 )    ; minimum TTL of 1 day
+                                2001062501 # ; serial
+                                21600      # ; refresh after 6 hours
+                                3600       # ; retry after 1 hour
+                                604800     # ; expire after 1 week
+                                86400 )    # ; minimum TTL of 1 day
 
-@                IN     NS       ns.intranet.ephec-ti.be. ; représente le serveur dns de la zone
+@                IN     NS       ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
 
 resolv  IN      A               172.16.0.1
 ns      IN      A               172.16.0.2
@@ -128,13 +128,13 @@ Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 $ORIGIN 0.16.172.in-addr.arpa.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                1 ; serial
-                                3600      ; refresh after 6 hours
-                                600       ; retry after 1 hour
-                                86400     ; expire after 1 week
-                                86400 )    ; minimum TTL of 1 day
+                                1 # ; serial
+                                3600      # ; refresh after 6 hours
+                                600       # ; retry after 1 hour
+                                86400     # ; expire after 1 week
+                                86400 )   # ; minimum TTL of 1 day
 
-@       IN     NS     	ns.intranet.ephec-ti.be. ; représente le serveur dns de la zone
+@       IN     NS     	ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
 
 1		PTR		resolv.intranet.ephec-ti.be.
 2		PTR		ns.intranet.ephec-ti.be.
@@ -185,14 +185,14 @@ Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivan
 Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivantes :
 
 ```shell
-// Zone interne ==> Envoie requete au SOA
+#Zone interne ==> Envoie requete au SOA
 zone "intranet.ephec-ti.be" {
 	type forward;
 	forwarders {172.16.0.2;};
 	forward only;
 };
 
-// Zone reverse ==> Envoie la requete inverse au SOA  
+#Zone reverse ==> Envoie la requete inverse au SOA  
 zone "0.16.172.in-addr.arpa" {                                                                  
         type forward;                                                                   
         forwarders {172.16.0.2;};                                                      
