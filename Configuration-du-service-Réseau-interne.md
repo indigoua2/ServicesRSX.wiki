@@ -60,15 +60,19 @@ Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contie
 
 ```shell	
 options {
-        listen-on-v6 { any; };
-    	listen-on { 
+	//Le serveur écoute les requêtes depuis n'importe quelle interface en IPv6
+	listen-on-v6 { any; };
+	//Le serveur écoute les requêtes uniquement depuis les 2 interfaces précisées ci-dessous
+	listen-on { 
 		127.0.0.1;
 		172.16.0.2;
-    	};
+	};
 
-        recursion no;
-        # Uniquement les requêtes autorisé le réseau interne
-        allow-query  {
+	//Le serveur refuse la récursion (pourquoi?)
+	recursion no;
+			
+	//Autorise uniquement les requêtes depuis le réseau interne
+	allow-query  {
 		172.16.0.0/24;
 		192.168.1.0/24;
 		192.168.2.0/24;
@@ -76,19 +80,21 @@ options {
 		192.168.4.0/24;
 		192.168.5.0/24;
 		127.0.0.1;
-        }; 
+	}; 
 };
 
-// ZONE INTERNE
+//Zone interne du réseau
 zone "intranet.ephec-ti.be"{
-        type master;
-        file "/etc/bind/master/intranet.ephec-ti.be";
+	type master;
+	/précise l'endroit où l'on peut retrouver le fichier de zone
+	file "/etc/bind/master/intranet.ephec-ti.be";
 };
 
-// ZONE REVERSE DE LA ZONE INTERNE
+//Zone reverse de la zone interne
 zone "0.16.172.in-addr.arpa" {
-        type master;
-        file "/etc/bind/master/0.16.172.in-addr.arpa";
+	type master;
+	//précise l'endroit où l'on peut retrouver le fichier de zone
+	file "/etc/bind/master/0.16.172.in-addr.arpa";
 };
         
 ```
@@ -108,11 +114,11 @@ $TTL 86400
                                 604800     ; expire after 1 week
                                 86400 )    ; minimum TTL of 1 day
 
-@                IN     NS       ns.intranet.ephec-ti.be. 
+@                IN     NS       ns.intranet.ephec-ti.be. ; représente le serveur dns de la zone
 
-erp     IN      A               172.16.0.3 
-ns      IN      A               172.16.0.2
 resolv  IN      A               172.16.0.1
+ns      IN      A               172.16.0.2
+erp     IN      A               172.16.0.3 
 db	IN      A	        172.16.0.4
 ``` 
 
@@ -128,7 +134,7 @@ $TTL 86400
                                 86400     ; expire after 1 week
                                 86400 )    ; minimum TTL of 1 day
 
-@       IN     NS     	ns.intranet.ephec-ti.be.
+@       IN     NS     	ns.intranet.ephec-ti.be. ; représente le serveur dns de la zone
 
 1		PTR		resolv.intranet.ephec-ti.be.
 2		PTR		ns.intranet.ephec-ti.be.
@@ -173,19 +179,20 @@ Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivan
 	}; 
 	listen-on port 53 {any;}; 
 	listen-on-v6 { none; };
+
 ```
 
 Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivantes :
 
 ```shell
-// ZONE INTERNE ==> Envoie requete au SOA
+// Zone interne ==> Envoie requete au SOA
 zone "intranet.ephec-ti.be" {
 	type forward;
 	forwarders {172.16.0.2;};
 	forward only;
 };
 
-// ZONE REVERSE ==> Envoie la requete inverse au SOA  
+// Zone reverse ==> Envoie la requete inverse au SOA  
 zone "0.16.172.in-addr.arpa" {                                                                  
         type forward;                                                                   
         forwarders {172.16.0.2;};                                                      
@@ -197,7 +204,7 @@ zone "0.16.172.in-addr.arpa" {
 ***
 
 
-Après avoir modifié ce fichiers, il est maintenant possible de lancer le service bind en mode résolveur grâce à la commande suivante :
+Après avoir modifié ce fichier, il est maintenant possible de lancer le service bind en mode résolveur grâce à la commande suivante :
 
 ```shell
 bind# named -c /etc/bind/named.conf -g
