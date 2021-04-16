@@ -52,3 +52,9 @@
 * (35) : https://hub.docker.com/_/mysql
 * (36) : https://wkrzywiec.medium.com/database-in-a-docker-container-how-to-start-and-whats-it-about-5e3ceea77e50
 * (37) : https://chartio.com/resources/tutorials/how-to-grant-all-privileges-on-a-database-in-mysql/
+
+
+## Installation intranet 
+
+* (38) : https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-20-04-quickstart-fr
+* (39) : https://httpd.apache.org/docs/2.4/howto/access.html
