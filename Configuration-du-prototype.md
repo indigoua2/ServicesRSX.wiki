@@ -168,7 +168,13 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 
 ## Organisation du travail
 
-Le responsable du prototype décrit, dans une section spécifique du wiki, la manière dont le groupe s’est organisé et analyse ce fonctionnement à plusieurs reprises au fil du projet, en proposant à chaque fois des modifications permettant d’augmenter l’efficacité du groupe.   Il indique si ces modifications ont été profitables ou pas après leur mise en place. 
+Pour ce projet nous avons décidé de travailler majoritairement via des réunions Discord en plus des heures de TP. En effet, nous préférons configurer les services toutes ensemble afin que chacune ait une bonne compréhension de la matière. Cela nous permet également de partager notre savoir sur les différents points qui, pour certaines, peuvent être plus compliqués.
+ 
+Concernant l'analyse des différents services, nous avons préférés réaliser ceci chacune individuellement car ce travail se réalise plus ou moins rapidement et la relecture des analyses des autres membres du groupe ont permis la finalisation rapide de cette étape.
+ 
+Pour ce projet nous avons donc commencé par réaliser toutes les analyses afin de pouvoir ensuite se plonger dans la configuration du réseau, ce choix a aussi été motivé par le fait que nous n'avions plus accès aux VPS pendant quelques semaines. Cet incident à fait que nous avons du commencer la configuration en local pour ensuite la transposer sur nos VPS.
+
+*Le responsable du prototype décrit, dans une section spécifique du wiki, la manière dont le groupe s’est organisé et analyse ce fonctionnement à plusieurs reprises au fil du projet, en proposant à chaque fois des modifications permettant d’augmenter l’efficacité du groupe.   Il indique si ces modifications ont été profitables ou pas après leur mise en place. *
 
 ### Bilan 1 au x/x/x
 	Ce qui fonctionne dans notre méthode 
