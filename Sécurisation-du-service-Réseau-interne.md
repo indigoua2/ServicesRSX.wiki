@@ -1,23 +1,33 @@
 # Analyse de sécurité
 
-## Identification des risques
+## Identification des risques pour le service DNS INTERNE et ERP (WEB)
 
-On retrouve plusieurs attaques contre les serveurs DNS : 
+<details> 
+<summary>DNS INTERNE</summary>
+
+On retrouve plusieurs types d'attaques contre les serveurs DNS **INTERNE**  : 
 
 Les attaques de type **'Man in the Middle'**. Dans ces types d'attaques, les pirates manipulent les entrées du cache d'un serveur DNS afin de les persuader de répondre aux demandes avec de fausses adresses de destination. 
-
  
 Le **DNS ID spoofing** consiste à récupérer le numéro d’identification d’une requête DNS soit en écoutant le réseau ou en utilisant une faille sur le serveur permettant la prédiction de ce numéro. Avec ce numéro, l’usurpateur va répondre à la requête du client DNS en faussant la réponse. Cela causera le fait que le client utilisera l’IP du pirate.
 
-  > Ursupation DNS
-
-Le **DNS Poisoning** consiste à forcer un serveur DNS à mettre en cache des records malfaisants. Anciennement, il n'y avait pas de vérification du lien entre requête et réponse ce qui permettait une attaque 'facile'. Actuellement il y a cette vérification nécéssaire mais il y a encore la possibilité de forcer des utilisateurs à effectuer la requête (lien dans un mail) ou de deviner l'identifiant de celle-ci.
-
-  > Empoisonnement DNS
+  > Ursupation DNS **INTERNE** 
 
 Le **déni de service** consiste à inonder le serveur de requêtes afin de le rendre inefficace. En d'autres mots, il surcharge le serveur l'empêchant de répondre aux requêtes et, de ce fait, les utilisateurs ne pourront l'utiliser. 
  
-## Contre-mesures possibles pour sécuriser le service 
+   > Une attaque DDoS réussie contre un serveur DNS peut provoquer une panne, ce qui rend les utilisateurs incapables de naviguer sur le Web (entre autres).
+
+</details>
+
+<details> 
+<summary>WEB</summary>
+
+</details>
+
+## Contre-mesures possibles pour sécuriser les services
+
+<details> 
+<summary>DNS INTERNE</summary>
 
 Avant tout et pour éviter des grands risques, nous avons décidé de séparer la répartition des serveurs en deux zones. Une zone **INTERNE** contenant tous les services qui ne doivent être accessible que depuis "l'intérieur" et cela nous permet de paramétrer des restrictions/autorisations des requêtes. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
 
@@ -30,10 +40,14 @@ Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind 
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
 
+</details>
 
-## Justification et contre-mesures mises en place
+## Justification et contre-mesures mises en place pour DNS INTERNE
 
-D'abord, pour sécuriser notre DNS, il est nécessaire d'utiliser la dernière version de BIND.
+<details> 
+<summary>DNS INTERNE</summary>
+
+D'abord, pour sécuriser notre DNS INTERNE, il est nécessaire d'utiliser la dernière version de BIND.
 
 De plus et comme indiqué dans les [Contre-mesures possibles](#contre-mesures), il est nécessaire de mettre en place `DNSSec` nous permettant ainsi de pouvoir gérer la protection des données et des enregistrements DNS. Il sera donc indispensable d'activer `dnssec-validation` qui permet de signer les paquets afin d'éviter l'usurpation d'identité.
 
@@ -55,7 +69,9 @@ version "Inconnu";
 ```
  
  
-_Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones. On modifie également le fichier **named.conf.options** :_
+Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones. On modifie également le fichier **named.conf.options** :_
 ``` 
 allow-transfer { none; };
 ```
+
+</details>
