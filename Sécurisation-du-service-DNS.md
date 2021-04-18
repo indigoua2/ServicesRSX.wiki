@@ -31,3 +31,4 @@ Lorsque l'on possède un serveur DNS unique, il est également important de n'au
 ``` 
 allow-transfer { none; };
 ```
+"DNSSEC" : mis automatiquement dans ficheir de configuration *à édirer*
