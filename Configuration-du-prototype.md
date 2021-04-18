@@ -85,7 +85,7 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S8 22/03</th>
-		<td></td>
+		<td>Configuration du SOA externe</td>
 		<td></td>
 		<td></td>
 		<td>/</td>
@@ -94,18 +94,18 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S9 29/03</th>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Partage des données pour la délégation + Présentation avancement DNS ainsi que documentation et sécurisation</td>
+		<td>Création de la base de données + Implémentation du serveur web Apache2 (création des sites)</td>
+		<td>/</td>
 		<td>/</td>
 		<td>/</td>
 		<td>/</td>
 	</tr>
 	<tr>
 		<th>S10 05/04</th>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Modifications du DNS suite aux remarques + Debugging</td>
+		<td>Début de l'implémentation https des sites</td>
+		<td>/</td>
 		<td>/</td>
 		<td>/</td>
 		<td>/</td>
