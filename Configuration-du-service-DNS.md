@@ -38,16 +38,12 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 ## Fichiers de configuration
 
 ### Organisation des fichiers
-Les fichiers de configuration pour ce service se trouvent dans les répertoires [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-INTERNE) et [RESOLVER](https://github.com/indigoua2/ServicesRSX/tree/main/Services/RESOLVER) .
+Les fichiers de configuration pour ce service se trouvent dans les répertoires [DMZ](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ).
 
 Ils sont organisés de la manière suivante : 
-* Les fichiers de configuration du **_SOA-INTERNE_** se retrouvent dans le répertoire **_SOA-INTERNE_**.
-   1. Le fichier **named.conf** qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA INTERNE*.
-   2. Un répertoire **_master_** qui contient les fichiers des zones (zone INTERNE et la zone REVERSE associée).
-
-* Les fichiers de configuration du **_RESOLVER_** se retrouvent dans le répertoire **_RESOLVER_**.
-   1. Le fichier named.conf qui contient la configuration générale du **_RESOLVER_**
-
+* Les fichiers de configuration du **_SOA-EXTERNE_** se retrouvent dans le répertoire **_DMZ_**.
+   1. Le fichier **named.conf** qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA EXTERNE*.
+   2. Le fichier des zone pour la zone EXTERNE.
 
 ### Fichiers pour le SOA-EXTERNE
 
@@ -87,7 +83,7 @@ zone "l2-1.ephec-ti.be"{
 
 
 ### Fichiers de zones
-Dans un premier temps, nous avons crée le fichier de zone `l2-1.ephec-ti.be`.
+Nous avons crée le fichier de zone `l2-1.ephec-ti.be`.
 
 
 ```shell
