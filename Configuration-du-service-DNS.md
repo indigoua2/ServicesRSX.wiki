@@ -13,32 +13,26 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 <details>
 <summary>Voir plus</summary>
 
-- [x] Installer Bind9
+- [X] Créer un container docker pour héberger le service et donc implémenter les informations nécessaires (dockercompose, dockerfile, ...)
+- [X] Installer Bind9
+- [X] Implémenter Bind9 en tant que SOA externe 
+    - [X] Adapter les fichiers de configuration pour accueillir les nouvelles zones et répondre aux requêtes adéquates
+    - [X] Fichier de zone 
+        - [X] RR NS
+        - [X] RR des sites web publics
+        - [X] RR MX (pour le mail)
+        - [X] RR SRV (pour le VoIP)
 
-- [x] Implémenter Bind en tant que SOA interne (avec les différents fichiers de configurations et de zones)
-   - [x] Modifier le fichier named.conf.options en précisant les instructions adéquates
-   - [x] Créer le fichier de zone intranet.ephec-ti.be dans le répertoire master et y mettre les instructions adéquates
-   - [x] Créer le fichier reverse 0.16.172.in-addr.arpa dans le répertoire master et y mettre les instructions adéquates
-   - [x] Préciser les deux fichiers de zone créés dans le named.conf
+- [X] Configurer la délégation au niveau de la zone parent en envoyant les informations nécessaires au professeur (NS du SOA + gluerecord)
+- [X] Le NS est joignable sur le port 53 (TCP/UDP)
+- [X] Le NS répond aux requêtes DNS sur la zone l2-1
+- [X] Le NS ne répond pas aux requêtes DNS pour d’autres zones
+- [ ] Le DNS fonctionne aussi en IPv6
 
-- [x] Implémenter Bind en tant que résolveur
-   - [x] Paramétrage de named.conf avec les zones (intranet.ephec-ti.be et 0.16.172.in-addr)
-
-- [ ] Implémenter le site intranet
-
-- [x] Modéliser un nombre représentatif de postes utilisateurs (via docker)
-
-</details>
-
-### Fonctionnalités qui ne fonctionnent pas :
-
-<details>
-<summary>Voir plus</summary>
-
-- [x] **Fonctionnalité "résolveur" au 21-03-2021** : répond bien au "dig ns.intranet.ephec-ti.be" mais pas au "dig 172.168.0.2". <br>
-**Pistes suivies** : Chercher des fautes de syntaxe dans les différents fichiers (de zones et de configuration du résolveur et du soa interne)
+> L'implémentation du IPv6 se fera ultérieurement
 
 </details>
+
 
 
 ## Fichiers de configuration
@@ -65,87 +59,64 @@ Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contie
 
 ```shell	
 options {
-	#Le serveur écoute les requêtes depuis n'importe quelle interface en IPv6
-	listen-on-v6 { any; };
-	#Le serveur écoute les requêtes uniquement depuis les 2 interfaces précisées ci-dessous
-	listen-on { 
-		127.0.0.1;
-		172.16.0.2;
-	};
+    directory "/var/cache/bind";
 
-	#Le serveur refuse la récursion (pourquoi?)
-	recursion no;
-			
-	#Autorise uniquement les requêtes depuis le réseau interne
-	allow-query  {
-		172.16.0.0/24;
-		192.168.1.0/24;
-		192.168.2.0/24;
-		192.168.3.0/24;
-		192.168.4.0/24;
-		192.168.5.0/24;
-		127.0.0.1;
-	}; 
+    listen-on-v6 { none; };
+    listen-on { any;};
+
+    dnssec-validation auto;
+    allow-query  {any;};
+
+    allow-transfer { none; };
+
+    pid-file "/var/run/named/named.pid";
+
+    allow-recursion { none; };
+    recursion no;
 };
 
-#Zone interne du réseau
-zone "intranet.ephec-ti.be"{
-	type master;
-	#précise l'endroit où l'on peut retrouver le fichier de zone
-	file "/etc/bind/master/intranet.ephec-ti.be";
+// ZONE INTERNE
+zone "l2-1.ephec-ti.be"{
+        type master;
+        file "/etc/bind/l2-1.ephec-ti.be";
 };
 
-#Zone reverse de la zone interne
-zone "0.16.172.in-addr.arpa" {
-	type master;
-	#précise l'endroit où l'on peut retrouver le fichier de zone
-	file "/etc/bind/master/0.16.172.in-addr.arpa";
-};
+
         
 ```
 
 
 ### Fichiers de zones
-Dans un premier temps, nous avons crée le fichier de zone `intranet.ephec-ti.be`.
+Dans un premier temps, nous avons crée le fichier de zone `l2-1.ephec-ti.be`.
 
 
 ```shell
-$ORIGIN intranet.ephec-ti.be.
+$ORIGIN l2-1.ephec-ti.be.
 $TTL 86400
-@               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                2001062501 # ; serial
-                                21600      # ; refresh after 6 hours
-                                3600       # ; retry after 1 hour
-                                604800     # ; expire after 1 week
-                                86400 )    # ; minimum TTL of 1 day
+@               IN     SOA      ns.l2-1.ephec-ti.be.     l2-1.ephec-ti.be. (
+                               	1 ; serial
+                                3600      ; refresh after 6 hours
+                                600       ; retry after 1 hour
+                                86400     ; expire after 1 week
+                                86400)    ; minimum TTL of 1 day
+	IN     NS              ns.l2-1.ephec-ti.be.
+ns      IN      A              135.125.101.200
 
-@                IN     NS       ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
+	IN	MX	10	mail
+; WEB
+b2b     IN      A              135.125.101.200
+www	IN      A              135.125.101.200
 
-resolv  IN      A               172.16.0.1
-ns      IN      A               172.16.0.2
-erp     IN      A               172.16.0.3 
-db	IN      A	        172.16.0.4
+; MAIL
+mail	IN	A	       135.125.101.200
+smtp	IN	CNAME	       mail
+
+; VOIP
+sip	IN      A              135.125.101.200
+_sip._tcp 	SRV     0       0       5060        sip
+_sip._udp	SRV     0       0       5060        sip
 ``` 
 
-Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
-
-```shell
-$ORIGIN 0.16.172.in-addr.arpa.
-$TTL 86400
-@               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                1 # ; serial
-                                3600      # ; refresh after 6 hours
-                                600       # ; retry after 1 hour
-                                86400     # ; expire after 1 week
-                                86400 )   # ; minimum TTL of 1 day
-
-@       IN     NS     	ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
-
-1		PTR		resolv.intranet.ephec-ti.be.
-2		PTR		ns.intranet.ephec-ti.be.
-3		PTR		erp.intranet.ephec-ti.be.
-4		PTR		db.intranet.ephec-ti.be.
-``` 
 
 ***
 
@@ -158,62 +129,6 @@ bind# named -c /etc/bind/named.conf -g
 </details>
 
 
-### Fichiers pour le RESOLVER
-
-<details>
-<summary>Voir plus</summary>
-
-Le **_RESOLVER _** ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
-
-Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
-
-```shell
-	allow-recursion {
-		127.0.0.1/32;
-		172.16.0.0/24;
-		192.168.1.0/24;
-		192.168.2.0/24;
-		192.168.3.0/24;
-		192.168.4.0/24;
-		192.168.5.0/24;
-	};
-
-	listen-on { 
-		127.0.0.1; 
-		172.16.0.1; 
-	}; 
-	listen-on port 53 {any;}; 
-	listen-on-v6 { none; };
-
-```
-
-Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivantes :
-
-```shell
-#Zone interne ==> Envoie requete au SOA
-zone "intranet.ephec-ti.be" {
-	type forward;
-	forwarders {172.16.0.2;};
-	forward only;
-};
-
-#Zone reverse ==> Envoie la requete inverse au SOA  
-zone "0.16.172.in-addr.arpa" {                                                                  
-        type forward;                                                                   
-        forwarders {172.16.0.2;};                                                      
-        forward only;                                                                   
-}; 
-``` 
 
 
-***
-
-
-Après avoir modifié ce fichier, il est maintenant possible de lancer le service bind en mode résolveur grâce à la commande suivante :
-
-```shell
-bind# named -c /etc/bind/named.conf -g
-```
-
-</details>
 
