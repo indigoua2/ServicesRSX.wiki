@@ -143,4 +143,4 @@ Pour l'intranet, celui-ci va être implémenté par Apache (plus d'informations 
    - [ ] Création de la zone de recherche inversée fresh.local
    - [ ] Paramétrage de named.conf.local avec les zones
 
-<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-R%C3%A9seau-interne]].</h6>
+<h6>Toutes les sources peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Web#installation-apache]].</h6>
