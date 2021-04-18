@@ -9,5 +9,20 @@
 * http://www.jdfineart.com/avantages-et-inconvenients-a-chargement-du-serveur-apache-24.html
 
 
-## Installation Apache
+## Installation + configuration Apache
 * https://www.findip-address.com/
+* https://www.xmodulo.com/apache-error-log-location-linux.html
+* https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond
+* https://cwiki.apache.org/confluence/display/httpd/RewriteRule
+* https://httpd.apache.org/docs/2.4/rewrite/remapping.html
+* https://www.cl.cam.ac.uk/~jw35/courses/apache/html/c791.htm
+
+* https://fr.wikipedia.org/wiki/Enregistrement_de_service (?)
+
+
+## Création certificat SSL
+* https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr
+
+
+
+* https://httpd.apache.org/docs/2.4/rewrite/remapping.html
