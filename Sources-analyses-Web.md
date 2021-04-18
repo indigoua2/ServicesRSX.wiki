@@ -16,13 +16,9 @@
 * https://cwiki.apache.org/confluence/display/httpd/RewriteRule
 * https://httpd.apache.org/docs/2.4/rewrite/remapping.html
 * https://www.cl.cam.ac.uk/~jw35/courses/apache/html/c791.htm
-
 * https://fr.wikipedia.org/wiki/Enregistrement_de_service (?)
 
 
 ## Création certificat SSL
 * https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr
 
-
-
-* https://httpd.apache.org/docs/2.4/rewrite/remapping.html
