@@ -1,7 +1,8 @@
 # Configuration
 
 ## Etat de fonctionnement
-Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|https://github.com/clementinesacre/AdminReseauxII/wiki/Analyse-du-service-R%C3%A9seau-interne#etapes-de-configuration]]). 
+Cette page parle des différentes fonctionnalités configurées (cfr [[https://github.com/indigoua2/ServicesRSX/wiki/Analyse-du-service-R%C3%A9seau-interne#etapes-de-configuration]]). 
+
 
 ### Fonctionnalités qui fonctionnent :
 
