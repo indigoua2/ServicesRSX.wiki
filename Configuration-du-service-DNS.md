@@ -57,21 +57,21 @@ Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contie
 options {
     directory "/var/cache/bind";
 
-    listen-on-v6 { none; };
-    listen-on { any;};
+    listen-on-v6 { none; };  //Spécifie l'adresse IPv6 sur laquelle écouter, ici aucune
+    listen-on { any;}; //Spécifie quels clients sont autorisés à demander des informations sur une zone. Par défaut, toutes les demandes d'information sont autorisées.
 
     dnssec-validation auto;
-    allow-query  {any;};
+    allow-query  {any;}; // Par défaut, tous les hôtes sont autorisés à effectuer des requêtes.
 
-    allow-transfer { none; };
+    allow-transfer { none; }; 
 
-    pid-file "/var/run/named/named.pid";
+    pid-file "/var/run/named/named.pid"; //Spécifie l'emplacement du fichier PID créé par named.
 
-    allow-recursion { none; };
+    allow-recursion { none; }; // Elle s'applique aux requêtes récursives. 
     recursion no;
 };
 
-// ZONE INTERNE
+// ZONE EXTERNE
 zone "l2-1.ephec-ti.be"{
         type master;
         file "/etc/bind/l2-1.ephec-ti.be";
