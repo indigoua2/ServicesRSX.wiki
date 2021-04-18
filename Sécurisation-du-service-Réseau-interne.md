@@ -22,6 +22,17 @@ Le **déni de service** consiste à inonder le serveur de requêtes afin de le r
 <details> 
 <summary>WEB</summary>
 
+On retrouve plusieurs types d'attaques contre les services WEB  : 
+
+**L'injection SQL** est une vulnérabilité qui permet à l'attaquant d'envoyer ou d'"injecter" des instructions SQL de manière malveillante et malencontreuse dans le code SQL programmé pour la manipulation de la base de données, ce qui mettrait en danger toutes les données stockées. L'objectif de cette attaque est de pouvoir modifier le comportement de nos requêtes par le biais de paramètres indésirables, ce qui permet de falsifier des identités, d'obtenir et de divulguer des informations de la base de données.
+
+**Cross-Site Scripting (XSS)**, il s'agit d'une vulnérabilité ou, plutôt, d'un ensemble de vulnérabilités, qui permettent, en utilisant les paramètres d'entrée de l'application, de modifier et d'ajouter du code à celle-ci.
+
+> Ces vulnérabilités se trouvent sur le serveur, mais sont destinées à attaquer le client.
+
+> En général, il est nécessaire que le client suive un lien dans l'application, dans lequel un paramètre a été modifié, pour permettre l'ajout de code, qui sera exécuté dans le navigateur du client.
+
+
 </details>
 
 ## Contre-mesures possibles pour sécuriser les services
