@@ -343,3 +343,5 @@ Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représe
 ```
 
 </details>
+
+<h6>Toutes les sources utiles à la compréhension et l'installation des différents éléments présents dans le service soa interne, résolveur, et site web intranet peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-R%C3%A9seau-interne#installation-bind9]].</h6>
