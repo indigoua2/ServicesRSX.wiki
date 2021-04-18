@@ -57,17 +57,19 @@ Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contie
 options {
     directory "/var/cache/bind";
 
-    listen-on-v6 { none; };  //Spécifie l'adresse IPv6 sur laquelle écouter, ici aucune
-    listen-on { any;}; //Spécifie quels clients sont autorisés à demander des informations sur une zone. Par défaut, toutes les demandes d'information sont autorisées.
+    listen-on-v6 { none; }; #Le serveur n'écoute pas les requêtes depuis n'importe quelle interface en IPv6
+
+    listen-on { any;}; #Le serveur écoute les requêtes depuis toutes les interfaces 
 
     dnssec-validation auto;
-    allow-query  {any;}; // Par défaut, tous les hôtes sont autorisés à effectuer des requêtes.
+    allow-query  {any;}; #Autorise les requêtes depuis n'importe qu'elle interface
+	
 
     allow-transfer { none; }; 
 
-    pid-file "/var/run/named/named.pid"; //Spécifie l'emplacement du fichier PID créé par named.
+    pid-file "/var/run/named/named.pid"; 
 
-    allow-recursion { none; }; // Elle s'applique aux requêtes récursives. 
+    allow-recursion { none; }; 
     recursion no;
 };
 
