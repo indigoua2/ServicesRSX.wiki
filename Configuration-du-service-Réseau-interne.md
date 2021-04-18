@@ -40,15 +40,23 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 ## Fichiers de configuration
 
 ### Organisation des fichiers
-Les fichiers de configuration pour ce service se trouvent dans les répertoires [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-INTERNE) et [RESOLVER](https://github.com/indigoua2/ServicesRSX/tree/main/Services/RESOLVER) .
+Les fichiers de configuration pour ce service se trouvent dans les répertoires [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-INTERNE), [RESOLVER](https://github.com/indigoua2/ServicesRSX/tree/main/Services/RESOLVER), [[DB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/DB]] et [[ERP|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/ERP]].
 
 Ils sont organisés de la manière suivante : 
 * Les fichiers de configuration du **_SOA-INTERNE_** se retrouvent dans le répertoire **_SOA-INTERNE_**.
-   1. Le fichier **named.conf** qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA INTERNE*.
-   2. Un répertoire **_master_** qui contient les fichiers des zones (zone INTERNE et la zone REVERSE associée).
+   1. Le fichier named.conf qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA INTERNE*.
+   2. Un répertoire master qui contient les fichiers des zones (zone INTERNE et la zone REVERSE associée).
 
 * Les fichiers de configuration du **_RESOLVER_** se retrouvent dans le répertoire **_RESOLVER_**.
-   1. Le fichier named.conf qui contient la configuration générale du **_RESOLVER_**
+   1. Le fichier named.conf qui contient la configuration générale du *RESOLVER*.
+
+* Les fichiers de configuration de la **_DB_** se retrouvent dans le répertoire **_DB_**.
+   1. Le fichier db.sql qui contient la configuration générale de la *DB*.
+
+* Les fichiers de configuration de l'**_ERP_** se retrouvent dans le répertoire **_ERP_**.
+   1. Le fichier apache2.conf qui contient la configuration générale de apache.
+   2. Le fichier intranet.conf qui contient la configuration générale de l'*ERP*.
+   3. Le fichier index.php qui contient la page html dynamique de l'*ERP*.
 
 
 ### Fichiers pour le SOA-INTERNE
