@@ -56,7 +56,7 @@ Ils sont organisés de la manière suivante :
 <details>
 <summary>Voir plus</summary>
 
-Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
+Le **_SOA-INTERNE_** contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
 
 
 ```shell	
@@ -159,7 +159,7 @@ bind# named -c /etc/bind/named.conf -g
 <details>
 <summary>Voir plus</summary>
 
-Le **_RESOLVER _** ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
+Le **_RESOLVER_** ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
 
 Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
 
@@ -209,6 +209,129 @@ Après avoir modifié ce fichier, il est maintenant possible de lancer le servic
 
 ```shell
 bind# named -c /etc/bind/named.conf -g
+```
+
+</details>
+
+
+### Fichiers pour la DB
+
+<details>
+<summary>Voir plus</summary>
+
+La **_DB_** contient d'abord un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans la DB.
+Il faut donc y ajouter les lignes suivantes ;
+
+
+```shell
+#Création des différents utilisateurs qui pourront accéder à la DB
+CREATE USER 'wtl2-1'@'localhost' IDENTIFIED BY 'vps-ikram';
+CREATE USER 'wtl2-1'@'172.16.0.1' IDENTIFIED BY 'vps-ikram';
+CREATE USER 'wtl2-1'@'51.210.44.174' IDENTIFIED BY 'vps-ikram';
+CREATE USER 'wtl2-1'@'172.16.0.3' IDENTIFIED BY 'vps-ikram';
+CREATE USER 'wtl2-1'@'135.125.101.200' IDENTIFIED by 'vps-ikram';
+
+#Création DB
+CREATE DATABASE db_wt;
+
+#Distribution des permissions à ces différents utilisateurs (toutes les permissions sont données dans notre cas)
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'172.16.0.1';
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'localhost';
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'51.210.44.174';
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'172.16.0.3';
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'135.125.101.200';
+
+#Lorsque les gens voudront accéder à la DB, ils accèderont directement à la bonne DB.
+USE db_wt;
+
+#Données injectées dans la DB
+CREATE TABLE jeux(
+    id_jeu INTEGER NOT NULL AUTO_INCREMENT,
+    nom_jeu CHAR(40) NOT NULL,
+    prix DECIMAL(5,2) NOT NULL,
+    PRIMARY KEY(id_jeu)
+
+);
+
+INSERT INTO jeux (nom_jeu, prix)
+VALUES ("cheval en bois", 32.50),
+       ("guitarre", 43.00),
+       ("arc a fleches", 9.99);
+
+```
+
+</details>
+
+
+### Fichiers pour le ERP
+
+<details>
+<summary>Voir plus</summary>
+
+Le **_ERP_** contient d'abord un premier fichier `apache2.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Nous n'avons modifié aucune des informations contenues dans celui-ci.
+
+Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préciser différentes informations importantes.
+
+```shell
+#Permet le Virtual Hosting
+<VirtualHost *:80>
+    ServerAdmin c.sacre@students.ephec.be
+    ServerName erp.intranet.ephec-ti.be
+
+    Redirect permanent / https://erp.intranet.ephec-ti.be/
+    DocumentRoot /var/www/intranet
+    <Directory />
+        Options FollowSymLinks
+        AllowOverride all
+    </Directory>
+
+    <Directory /var/www/intranet/>
+        Options Indexes FollowSymLinks MultiViews
+        AllowOverride all
+        Require all denied
+        Require ip 172.16.0.0/24
+        Require ip 192.168.3.0/24
+        Require ip 192.168.4.0/24
+        Require ip 192.168.5.0/24
+        Require ip 192.168.1.0/24
+        Require ip 192.168.2.0/24
+    </Directory>
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+```
+
+Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représente la page qui sera renvoyée aux personnes qui veulent accéder au site intranet. Cette page html utilise le php pour aller chercher des données dans la base de données **_DB_** de la zone interne.
+
+```shell
+  
+<?php
+	$connexion = mysqli_connect('172.16.0.4:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
+	#Précise l'ip sur laquelle aller chercher la DB, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
+?>
+<html>
+	<head>
+	
+	</head>
+        <body>
+                <h1> ERP </h1>
+			<?php
+			        $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
+				#requete1 contient la reponse à la requête
+				while($result = mysqli_fetch_row($requete1)) {
+					 print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>'; 
+				};
+       				
+				 mysqli_close($connexion);
+			?>
+        </body>
+</html>
+
 ```
 
 </details>
