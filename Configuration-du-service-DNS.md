@@ -3,7 +3,7 @@
 
 ## Etat de fonctionnement
 
-Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github.com/clementinesacre/AdminReseauxII/wiki/Analyse-du-service-DNS#etapes-de-configuration]]).
+Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github.com/indigoua2/ServicesRSX/wiki/Analyse-du-service-DNS]]).
 # Configuration
 
 
