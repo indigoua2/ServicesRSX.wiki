@@ -118,25 +118,31 @@ On retrouve également le fichier `www.conf`. Ce dernier permet de définir des 
 <VirtualHost *:80>
 	ServerAdmin c.sacre@students.ephec.be
         ServerName www.l2-1.ephec-ti.be
+	#Précision du dossier contenant les fichiers utiles à l'affichage du site
 	DocumentRoot /var/www/
+	#Adresse vers laquelle sera redirigé le lien utilisé
 	Redirect permanent / https://www.l2-1.ephec-ti.be/
 
     <Directory /var/www/>
-        Options -Indexes +FollowSymLinks
-        AllowOverride all
+        Options -Indexes +FollowSymLinks #active l'option précisée, qui signifie que le serveur suivra tout lien symbolique (1)
+        AllowOverride all 
         Order allow,deny
         allow from all
     </Directory>
 
+	#Préciser les fichiers de log des erreurs Apache (2)
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-
-RewriteEngine on
-RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be
-RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+	RewriteEngine on #On active la redirection
+	RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (3)
+	RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (4)
 </VirtualHost>
 ```
+([1](https://www.cl.cam.ac.uk/~jw35/courses/apache/html/c791.htm))
+([2](https://www.xmodulo.com/apache-error-log-location-linux.html))
+([3](https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond))
+([4](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
 
 <br>
 
@@ -161,15 +167,16 @@ Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce derni
         <VirtualHost _default_:443>
                 ServerAdmin c.sacre@students.ephec.be
                 ServerName www.l2-1.ephec-ti.be
-                DocumentRoot /var/www/
+                DocumentRoot /var/www/ #Repertoire à partir duquel les fichiers seront services
 
                 ErrorLog ${APACHE_LOG_DIR}/error.log
                 CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-
+                #Options SSL nécessaires pour faire pointer Apache vers notre certificat et notre clé (1)
                 SSLEngine on
                 SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
                 SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+
                 <Directory /var/www/>
                         Options -Indexes +FollowSymLinks
                         AllowOverride all
@@ -182,6 +189,7 @@ Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce derni
         </VirtualHost>
 </IfModule>
 ```
+([[1|https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr]])
 
 </details>
 
