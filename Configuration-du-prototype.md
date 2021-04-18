@@ -173,6 +173,8 @@ Pour ce projet nous avons décidé de travailler majoritairement via des réunio
 Concernant l'analyse des différents services, nous avons préférés réaliser ceci chacune individuellement car ce travail se réalise plus ou moins rapidement et la relecture des analyses des autres membres du groupe ont permis la finalisation rapide de cette étape.
  
 Pour ce projet nous avons donc commencé par réaliser toutes les analyses afin de pouvoir ensuite se plonger dans la configuration du réseau, ce choix a aussi été motivé par le fait que nous n'avions plus accès aux VPS pendant quelques semaines. Cet incident à fait que nous avons du commencer la configuration en local pour ensuite la transposer sur nos VPS.
+ 
+Nous réalisons au moins une réunion par semaine en plus des heures de TP afin de pouvoir avancer convenablement sur ce projet.
 
 *Le responsable du prototype décrit, dans une section spécifique du wiki, la manière dont le groupe s’est organisé et analyse ce fonctionnement à plusieurs reprises au fil du projet, en proposant à chaque fois des modifications permettant d’augmenter l’efficacité du groupe.   Il indique si ces modifications ont été profitables ou pas après leur mise en place. *
 
