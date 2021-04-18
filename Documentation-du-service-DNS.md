@@ -39,6 +39,21 @@ zone "l2-1.ephec-ti.be"{
         file "/etc/bind/l2-1.ephec-ti.be";
 };
 ```
+## Rajout / modification d'éléments pour ce service
+
+Pour ajouter des nouveaux RR pour ce service, il suffit d'aller modifier le fichier `l2-1.ephec-ti.be`.
+
+Par exemple, l'ajout d'un nouveau site web `exemple`, il faut aller dans le fichier `l2-1.ephec-ti.be` et dans la section appelé `WEB` du fichier, il faut ajouté ceci :
+
+```shell
+; WEB
+b2b     IN      A              135.125.101.200
+www	IN      A              135.125.101.200
+exemple IN      A              135.125.101.200
+```
+> IMPORTANT : Il faut que le site web existe précédemment et soit configuré correctement (VOIR WEB)
+
+Une fois ceci est fait, il suffit de relancer le service et automatiquement vous devriez avoir accès au site.
 
 ## Mise à jour de BIND
 
@@ -56,6 +71,7 @@ Si vous voulez le mettre à jour :
 $ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt-get install bind9 bind9-doc dnsutils
 ```
+
 
 ## Troubleshooting
 
