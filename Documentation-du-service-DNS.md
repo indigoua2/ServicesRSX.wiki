@@ -6,7 +6,7 @@ Les configurations se retrouvent dans [SOA-EXTERNE](https://github.com/indigoua2
 Dans ce répertoire vous allez trouver :
 
 * Le fichier `named.conf` contenant les directives de notre SOA.
-* Le fichier `wtl2-1.ephec-ti.be` qui contient les RR de la zone ainsi que les informations nécéssaire pour la délégation.
+* Le fichier `l2-1.ephec-ti.be` qui contient les RR de la zone ainsi que les informations nécéssaire pour la délégation.
 
 > Il est important d'indiquer qu'il n'y a pas de zone reverse en SOA (externe) puisque les adresses IP ne nous appartiennent pas et nous les connaissons pas !
 
@@ -15,22 +15,28 @@ Dans ce répertoire vous allez trouver :
 Dans le `named.conf`, **DANS** la section `options`, il faut modifier les lignes suivantes:
 
 ```shell
-listen-on {any;};
-listen-on-v6 {none;};
+listen-on-v6 { none; };
+    listen-on { any;};
 
-allow-query {any;}; 
-allow-recursion {any;};
-recursion no;
+    dnssec-validation auto;
+    allow-query  {any;};
+
+    allow-transfer { none; };
+
+    pid-file "/var/run/named/named.pid";
+
+    allow-recursion { none; };
+    recursion no;
 ```
 
 
 Puis, dans le `named.conf`, **APRÈS** la section `options`, il faut ajouter la zone respective:
 
 ```shell
-// ZONE INTERNE
-zone "wtl2-1.ephec-ti.be"{
+// ZONE EXTERNE
+zone "l2-1.ephec-ti.be"{
         type master;
-        file "/etc/bind/master/wtl2-1.ephec-ti.be";
+        file "/etc/bind/l2-1.ephec-ti.be";
 };
 ```
 
@@ -86,7 +92,7 @@ Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le
 
 **CONSULTATION DES LOGS**
 
-En cas de dysfonctionnement, n'hésitez pas à consulter le répertoire `var/log/`.
+En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `history.log` se trouvant dans le répertoire `var/log/`.
 
 ### ERREURS FRÉQUENTES
 
