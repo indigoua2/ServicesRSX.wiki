@@ -112,12 +112,12 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S11 12/04</th>
-		<td></td>
+		<td>/</td>
 		<td>Configuration du web en https</td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
 	</tr>
 	<tr>
 		<th>S12 19/04</th>
