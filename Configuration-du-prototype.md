@@ -67,48 +67,48 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S6 08/03</th>
-		<td>Finalisation et validation de l'analyse</td>
-		<td>Finalisation et validation de l'analyse</td>
-		<td>Finalisation et validation de l'analyse, Essai d’écriture d’une image : en cours</td>
-		<td>Finalisation et validation de l'analyse</td>
-		<td>Finalisation et validation de l'analyse</td>
-		<td>Finalisation et validation de l'analyse, prototype schéma réseau : ok</td>
+		<td>Analyse en cours</td>
+		<td>Analyse en cours</td>
+		<td>Analyse en cours + Essai d’écriture d’une image : en cours</td>
+		<td>Analyse en cours</td>
+		<td>Analyse en cours</td>
+		<td>Prototype schéma réseau : presque ok</td>
 	</tr>
 	<tr>
 		<th>S7 15/03</th>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Finalisation et validation de l'analyse + Début de configuration du DNS</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse + Début de configuration du DNS interne</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse</td>
 	</tr>
 	<tr>
 		<th>S8 22/03</th>
 		<td></td>
 		<td></td>
 		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
 	</tr>
 	<tr>
 		<th>S9 29/03</th>
 		<td></td>
 		<td></td>
 		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
 	</tr>
 	<tr>
 		<th>S10 05/04</th>
 		<td></td>
 		<td></td>
 		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
 	</tr>
 	<tr>
 		<th>S11 12/04</th>
