@@ -67,12 +67,12 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S6 08/03</th>
-		<td></td>
-		<td>/</td>
-		<td>Essai d’écriture d’une image : en cours</td>
-		<td>/</td>
-		<td>/</td>
-		<td>prototype schéma réseau : presque ok</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse, Essai d’écriture d’une image : en cours</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse</td>
+		<td>Finalisation et validation de l'analyse, prototype schéma réseau : ok</td>
 	</tr>
 	<tr>
 		<th>S7 15/03</th>
