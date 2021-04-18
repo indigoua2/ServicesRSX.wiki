@@ -31,4 +31,7 @@ Lorsque l'on possède un serveur DNS unique, il est également important de n'au
 ``` 
 allow-transfer { none; };
 ```
-"DNSSEC" : mis automatiquement dans ficheir de configuration *à édirer*
+Comme indiqué plus haut, l'utilisation de **DNSSEC** est nécessaire afin d'empêcher le cache poisoning et de protéger les données DNS. Nous retrouvons donc dans le fichier **named.conf** la mise en place de DNSSEC avec la ligne : 
+```
+dnssec-validation auto;
+```
