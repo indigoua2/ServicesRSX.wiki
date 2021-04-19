@@ -102,3 +102,14 @@ allow-transfer { none; };
 ```
 
 </details>
+
+<details> 
+<summary>WEB</summary>
+
+Pour le web, l'utilisation de HTTPS est indispensable.
+
+L'utilisation de HTTPS ne nécessite pas l'installation de logiciels supplémentaires. Cela signifie qu'il peut être utilisé sans restriction par n'importe qui. L'authentification par un certificat inspire également confiance aux clients potentiels.
+
+> Nous avons dû créer les certificats nous-mêmes.
+
+</details>
