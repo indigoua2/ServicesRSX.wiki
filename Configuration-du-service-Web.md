@@ -68,16 +68,16 @@ Ensuite, le second fichier qu'on y retrouve est le `b2b.conf`. Ce dernier permet
 <VirtualHost *:80>
 	ServerAdmin c.sacre@students.ephec.be
         ServerName b2b.l2-1.ephec-ti.be
-	DocumentRoot /var/www/b2b/
+	DocumentRoot /var/www/b2b/ #Précision du dossier contenant les fichiers utiles à l'affichage du site
 
+	<Directory /var/www/b2b/>
+		Options -Indexes +FollowSymLinks
+		AllowOverride all
+		Order allow,deny
+		allow from all
+	</Directory>
 
-    <Directory /var/www/b2b/>
-        Options -Indexes +FollowSymLinks
-        AllowOverride all
-        Order allow,deny
-        allow from all
-    </Directory>
-
+	#Préciser les fichiers de log des erreurs Apache
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 
@@ -91,6 +91,7 @@ Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML
 ```shell	
 <?php
     $connexion = mysqli_connect('51.210.44.174:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
+    #Précise l'ip sur laquelle aller chercher la DB, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
 ?>
 
 <html>
@@ -100,6 +101,7 @@ Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML
         <h1> B2B </h1>
             <?php
                 $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
+                #requete1 contient la reponse à la requête
                 while($result = mysqli_fetch_row($requete1)) {
                     print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>';
                 };
@@ -118,10 +120,8 @@ On retrouve également le fichier `www.conf`. Ce dernier permet de définir des 
 <VirtualHost *:80>
 	ServerAdmin c.sacre@students.ephec.be
         ServerName www.l2-1.ephec-ti.be
-	#Précision du dossier contenant les fichiers utiles à l'affichage du site
-	DocumentRoot /var/www/
-	#Adresse vers laquelle sera redirigé le lien utilisé
-	Redirect permanent / https://www.l2-1.ephec-ti.be/
+	DocumentRoot /var/www/ #Précision du dossier contenant les fichiers utiles à l'affichage du site
+	Redirect permanent / https://www.l2-1.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
 
     <Directory /var/www/>
         Options -Indexes +FollowSymLinks #active l'option précisée, qui signifie que le serveur suivra tout lien symbolique (1)
