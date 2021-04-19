@@ -32,6 +32,9 @@ On retrouve plusieurs types d'attaques contre les services WEB  :
 
 > En général, il est nécessaire que le client suive un lien dans l'application, dans lequel un paramètre a été modifié, pour permettre l'ajout de code, qui sera exécuté dans le navigateur du client.
 
+Lors de la navigation sur des pages **HTTP**, toutes les informations échangées entre notre appareil et le serveur du site peuvent être interceptées. Cela signifie que lors de la saisie de noms d'utilisateur, de mots de passe ou du remplissage de formulaires, par exemple, toutes ces données peuvent être compromises.
+
+Une page HTTP ne chiffre pas le contenu. Tout ce qui est envoyé est exposé à l'interception par des intrus disposant des connaissances nécessaires. Logiquement, cela affecte notre vie privée et notre sécurité.
 
 </details>
 
@@ -50,6 +53,19 @@ La sécurisation de ce service passera aussi par l'utilisation de `DNSSec`, qui 
 Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
+
+</details>
+
+<details>
+<summary>WEB</summary>
+
+**Attribution de droits minimums à l'utilisateur qui se connectera à la base de données.**
+
+L'utilisateur que nous utilisons pour nous connecter à la base de données à partir de notre code doit avoir les bons privilèges pour effectuer les actions dont nous avons besoin. N'utilisez jamais un utilisateur root ayant accès à toutes les bases de données, car cela faciliterait l'accès des pirates à toutes les informations.
+
+**Une connexion HTTP standard sur Internet** peut facilement être détournée. L'objectif d'une connexion HTTPS est d'empêcher cela : crypter les données pour garantir une transmission sécurisée des données. La transmission est cryptée et le serveur est authentifié.
+
+Lorsqu'un utilisateur clique sur un lien ou confirme une entrée URL dans la barre d'adresse avec le bouton Enter, le navigateur établit une connexion. Le serveur présente un certificat qui l'authentifie comme un fournisseur authentique et de confiance. Une fois que le client a vérifié l'authenticité, il envoie une clé de session qui ne peut être lue que par le serveur. Sur la base de ces données clés, le cryptage peut maintenant être effectué. Normalement, un certificat SSL est utilisé.
 
 </details>
 
