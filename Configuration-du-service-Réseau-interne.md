@@ -77,7 +77,7 @@ options {
 		172.16.0.2;
 	};
 
-	#Le serveur refuse la récursion (pourquoi?)
+	#Le serveur refuse la récursion par raison de sécurité
 	recursion no;
 			
 	#Autorise uniquement les requêtes depuis le réseau interne
