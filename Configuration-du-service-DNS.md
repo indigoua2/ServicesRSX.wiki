@@ -50,7 +50,7 @@ Ils sont organisés de la manière suivante :
 <details>
 <summary>Voir plus</summary>
 
-Le SOA-INTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
+Le SOA-EXTERNE contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
 
 
 ```shell	
@@ -63,11 +63,6 @@ options {
 
     dnssec-validation auto;
     allow-query  {any;}; #Autorise les requêtes depuis n'importe qu'elle interface
-	
-
-    allow-transfer { none; }; 
-
-    pid-file "/var/run/named/named.pid"; 
 
     allow-recursion { none; }; 
     recursion no;
