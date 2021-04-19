@@ -112,4 +112,5 @@ L'utilisation de HTTPS ne nécessite pas l'installation de logiciels supplément
 
 > Nous avons dû créer les certificats nous-mêmes.
 
+Au niveau de la base de données, les accès donnés aux utilisateurs sont MINIMAUX, afin de protéger les données de ces derniers.
 </details>
