@@ -1,5 +1,5 @@
 * <a href="https://github.com/indigoua2/ServicesRSX/wiki/Sch%C3%A9ma-r%C3%A9seau">Schéma réseau</a>
-* <a href="https://github.com/indigoua2/ServicesRSX/wiki/Plan-de-travail>Plan de travail</a>
+* <a href="https://github.com/indigoua2/ServicesRSX/wiki/Plan-de-travail">Plan de travail</a>
 
 # Service DNS
 * <a href="https://github.com/indigoua2/ServicesRSX/wiki/Analyse-du-service-DNS">Analyse service DNS</a>
