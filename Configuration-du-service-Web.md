@@ -11,21 +11,13 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 
 - [x] Installer Apache avec php5 (module PHP), php5-dev (fichiers de développements nécessaires pour certains modules), php5-gd (librairie GD, pour manipuler les images) et apache2-utils (quelques utilitaires)[*](http://fabienveyrat.fr/serveur/configurer-serveur-web-debian/)
 
-- [ ] Configurer Apache :
-  - [ ] Adresses et ports
-  - [ ] Sécurité
+- [x] Configurer Apache :
+  - [x] Adresses et ports
+  - [x] Sécurité
   - [x] Virtual hosts
 
-- [ ] Installer et configurer le serveur SFTP (transfert de fichiers sécurisé)[*](https://memo-linux.com/mettre-en-place-un-serveur-sftp-sous-debian-8/)
-
 - [x] Installer et configurer le serveur MySQL
-  - [ ] Sécuriser l'installation :
-    - [x] Enlever l'accès anonyme
-    - [ ] Empêcher l'accès root depuis un autre ordinateur
-    - [x] Supprimer la base de donnée de test et son accès
-    - [x] Changer le mot de passe
-
-- [ ] Installer et configurer PhpMyAdmin (permet la création d'utilisateurs avec privilèges sur la base de données)[*](http://sdz.tdct.org/sdz/apprenez-a-installer-un-serveur-web-sous-debian.html)
+  - [ ] Sécuriser l'installation
 
 </details>
 
