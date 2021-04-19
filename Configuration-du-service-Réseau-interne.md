@@ -151,14 +151,6 @@ $TTL 86400
 4		PTR		db.intranet.ephec-ti.be.
 ``` 
 
-***
-
-
-Après avoir créé / modifié tous ces fichiers, il est maintenant possible de lancer le service bind en mode soa grâce à la commande suivante :
-
-```shell
-bind# named -c /etc/bind/named.conf -g
-```
 </details>
 
 
@@ -172,6 +164,7 @@ Le **_RESOLVER_** ne contient qu'un seul fichier, nommé `named.conf`. Sa config
 Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
 
 ```shell
+	#adresses ip autorisées à envoyer des requêtes
 	allow-recursion {
 		127.0.0.1/32;
 		172.16.0.0/24;
@@ -182,11 +175,12 @@ Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivan
 		192.168.5.0/24;
 	};
 
+	#sur quelles adresses (IPv4 et IPv6) et port le serveur écoute les requêtes
 	listen-on { 
 		127.0.0.1; 
 		172.16.0.1; 
 	}; 
-	listen-on port 53 {any;}; 
+	listen-on port 53 {any;};
 	listen-on-v6 { none; };
 
 ```
@@ -196,28 +190,19 @@ Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivan
 ```shell
 #Zone interne ==> Envoie requete au SOA
 zone "intranet.ephec-ti.be" {
-	type forward;
-	forwarders {172.16.0.2;};
-	forward only;
+	type forward; #Type de dns
+	forwarders {172.16.0.2;}; #Adresse à laquelle il transmet ses requêtes
+	forward only; #Le serveur ne transfère que les requêtes DNS (1)
 };
 
 #Zone reverse ==> Envoie la requete inverse au SOA  
 zone "0.16.172.in-addr.arpa" {                                                                  
         type forward;                                                                   
         forwarders {172.16.0.2;};                                                      
-        forward only;                                                                   
+        forward only;                                                       
 }; 
 ``` 
-
-
-***
-
-
-Après avoir modifié ce fichier, il est maintenant possible de lancer le service bind en mode résolveur grâce à la commande suivante :
-
-```shell
-bind# named -c /etc/bind/named.conf -g
-```
+([[1|https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/ref/statement/forward-only-edit-system.html]])
 
 </details>
 
@@ -228,7 +213,7 @@ bind# named -c /etc/bind/named.conf -g
 <summary>Voir plus</summary>
 
 La **_DB_** contient d'abord un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans la DB.
-Il faut donc y ajouter les lignes suivantes ;
+Il faut donc y écrire les lignes suivantes ;
 
 
 ```shell
@@ -249,8 +234,7 @@ GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'51.210.44.174';
 GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'172.16.0.3';
 GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'135.125.101.200';
 
-#Lorsque les gens voudront accéder à la DB, ils accèderont directement à la bonne DB.
-USE db_wt;
+USE db_wt; #Lorsque les gens voudront accéder à la DB, ils accèderont directement à la bonne DB.
 
 #Données injectées dans la DB
 CREATE TABLE jeux(
@@ -276,7 +260,8 @@ VALUES ("cheval en bois", 32.50),
 <details>
 <summary>Voir plus</summary>
 
-Le **_ERP_** contient d'abord un premier fichier `apache2.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Nous n'avons modifié aucune des informations contenues dans celui-ci.
+Le **_ERP_** contient d'abord un premier fichier `apache2.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur apache. Nous n'avons modifié aucune des informations contenues dans celui-ci.
+
 
 Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préciser différentes informations importantes.
 
@@ -286,10 +271,10 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
     ServerAdmin c.sacre@students.ephec.be
     ServerName erp.intranet.ephec-ti.be
 
-    Redirect permanent / https://erp.intranet.ephec-ti.be/
-    DocumentRoot /var/www/intranet
+    Redirect permanent / https://erp.intranet.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
+    DocumentRoot /var/www/intranet #Précision du dossier contenant les fichiers utiles à l'affichage du site
     <Directory />
-        Options FollowSymLinks
+        Options FollowSymLinks #active l'option précisée, qui signifie que le serveur suivra tout lien symbolique (1)
         AllowOverride all
     </Directory>
 
@@ -305,14 +290,20 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
         Require ip 192.168.2.0/24
     </Directory>
 
+    #Préciser les fichiers de log des erreurs Apache (2)
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-RewriteEngine on
-RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be
-RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+    RewriteEngine on #On active la redirection
+    RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (3)
+    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (4)
 </VirtualHost>
 ```
+([1](https://www.cl.cam.ac.uk/~jw35/courses/apache/html/c791.htm))
+([2](https://www.xmodulo.com/apache-error-log-location-linux.html))
+([3](https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond))
+([4](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
+
 
 Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représente la page qui sera renvoyée aux personnes qui veulent accéder au site intranet. Cette page html utilise le php pour aller chercher des données dans la base de données **_DB_** de la zone interne.
 
@@ -323,21 +314,20 @@ Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représe
 	#Précise l'ip sur laquelle aller chercher la DB, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
 ?>
 <html>
-	<head>
-	
-	</head>
-        <body>
-                <h1> ERP </h1>
-			<?php
-			        $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
-				#requete1 contient la reponse à la requête
-				while($result = mysqli_fetch_row($requete1)) {
-					 print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>'; 
-				};
+    <head>
+    </head>
+    <body>
+        <h1> ERP </h1>
+        <?php
+                $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
+                #requete1 contient la reponse à la requête
+                while($result = mysqli_fetch_row($requete1)) {
+                    print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>'; 
+                };
        				
-				 mysqli_close($connexion);
-			?>
-        </body>
+                mysqli_close($connexion);
+        ?>
+    </body>
 </html>
 
 ```
