@@ -62,10 +62,10 @@ options {
     listen-on { any;}; #Le serveur écoute les requêtes depuis toutes les interfaces 
 
     dnssec-validation auto;
-    allow-query  {any;}; #Autorise les requêtes depuis n'importe qu'elle interface
+    allow-query  {any;}; #Autorise les requêtes depuis n'importe quelle interface
 
     allow-recursion { none; }; 
-    recursion no;
+    recursion no; 
 };
 
 // ZONE EXTERNE
