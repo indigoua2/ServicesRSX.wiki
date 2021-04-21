@@ -262,21 +262,21 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
 
 ```shell
 #Permet le Virtual Hosting
-<VirtualHost *:80>
+<VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
     ServerAdmin c.sacre@students.ephec.be
     ServerName erp.intranet.ephec-ti.be
 
     Redirect permanent / https://erp.intranet.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
-    DocumentRoot /var/www/intranet #Précision du dossier contenant les fichiers utiles à l'affichage du site
+    DocumentRoot /var/www/intranet #Repertoire à partir duquel les fichiers du site seront servis
     <Directory />
-        Options FollowSymLinks #active l'option précisée, qui signifie que le serveur suivra tout lien symbolique (1)
-        AllowOverride all
+        Options FollowSymLinks 
+        AllowOverride all #permet de passer outre certains paramètres Apache via .htaccess (2)
     </Directory>
 
     <Directory /var/www/intranet/>
         Options Indexes FollowSymLinks MultiViews
         AllowOverride all
-        Require all denied
+        Require all denied #d'abord refuser tout le monde, ensuite préciser les adresses qu'on accepte
         Require ip 172.16.0.0/24
         Require ip 192.168.3.0/24
         Require ip 192.168.4.0/24
@@ -285,19 +285,20 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
         Require ip 192.168.2.0/24
     </Directory>
 
-    #Préciser les fichiers de log des erreurs Apache (2)
+    #Préciser les fichiers de log des erreurs Apache (3)
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 
     RewriteEngine on #On active la redirection
-    RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (3)
-    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (4)
+    RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (5)
+    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (5)
 </VirtualHost>
 ```
-([1](https://www.cl.cam.ac.uk/~jw35/courses/apache/html/c791.htm))
-([2](https://www.xmodulo.com/apache-error-log-location-linux.html))
-([3](https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond))
-([4](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
+([[1|https://stackoverflow.com/questions/51324958/what-is-the-meaning-of-star-in-virtualhost-80-in-apache]])
+([[2|https://ma.ttias.be/avoid-allowoverride-all-in-apache-to-limit-disk-io-access/]])
+([3](https://www.xmodulo.com/apache-error-log-location-linux.html))
+([4](https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond))
+([5](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
 
 
 Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représente la page qui sera renvoyée aux personnes qui veulent accéder au site intranet. Cette page html utilise le php pour aller chercher des données dans la base de données **_DB_** de la zone interne.
@@ -315,7 +316,7 @@ Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représe
         <h1> ERP </h1>
         <?php
                 $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
-                #requete1 contient la reponse à la requête
+                #requete1 contient la reponse de la requête faite à la DB
                 while($result = mysqli_fetch_row($requete1)) {
                     print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>'; 
                 };
