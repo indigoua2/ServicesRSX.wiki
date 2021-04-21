@@ -17,7 +17,12 @@
 * https://httpd.apache.org/docs/2.4/rewrite/remapping.html
 * https://www.cl.cam.ac.uk/~jw35/courses/apache/html/c791.htm
 * https://fr.wikipedia.org/wiki/Enregistrement_de_service (?)
+* https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94
 
+
+## PHP
+* https://www.vulgarisation-informatique.com/php-mysql.php
+* https://www.phpfacile.com/apprendre_le_php/executer_un_script_php
 
 ## Création certificat SSL
 * https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr
