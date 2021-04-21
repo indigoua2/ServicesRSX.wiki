@@ -60,7 +60,7 @@ Ensuite, le second fichier qu'on y retrouve est le `b2b.conf`. Ce dernier permet
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
 	ServerAdmin c.sacre@students.ephec.be
 	ServerName b2b.l2-1.ephec-ti.be
-	DocumentRoot /var/www/b2b/ #Repertoire à partir duquel les fichiers du site seront servise
+	DocumentRoot /var/www/b2b/ #Repertoire à partir duquel les fichiers du site seront servis
 
 	<Directory /var/www/b2b/>
 		Options -Indexes +FollowSymLinks 
