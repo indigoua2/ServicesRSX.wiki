@@ -24,6 +24,19 @@
 * https://www.vulgarisation-informatique.com/php-mysql.php
 * https://www.phpfacile.com/apprendre_le_php/executer_un_script_php
 
+
 ## Création certificat SSL
 * https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr
 
+
+## Commentaires scripts
+* (1) : https://stackoverflow.com/questions/51324958/what-is-the-meaning-of-star-in-virtualhost-80-in-apache
+* (2) : https://ma.ttias.be/avoid-allowoverride-all-in-apache-to-limit-disk-io-access/
+* (3) : https://serverfault.com/questions/310566/understanding-apache-order-and-allow-in-directory-directive
+* (4) : https://www.xmodulo.com/apache-error-log-location-linux.html
+* (5) : https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond
+* (6) : https://cwiki.apache.org/confluence/display/httpd/RewriteRule
+* (7) : https://serverfault.com/questions/810202/what-does-ifmodule-do-in-htaccess
+* (8) : https://httpd.apache.org/docs/current/mod/mod_ssl.html
+* (9) : https://httpd.apache.org/docs/current/vhosts/examples.html
+* (10) : https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr
