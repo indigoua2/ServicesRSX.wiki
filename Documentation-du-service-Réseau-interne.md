@@ -5,11 +5,14 @@
 ### Guide de maintenance
 
 Pour ajouter un nouveau siteweb :
+ > Créer un nouveau fichier `.`
+ >  
 
 Pour modifier un siteweb existant : 
+ > Il faut modifier le `index.php` de l'ERP.
 
 Pour supprimer un siteweb : 
-
+ > Supprimer le ``.
 
 ### Troubleshooting
 
