@@ -40,3 +40,23 @@
 * (8) : https://httpd.apache.org/docs/current/mod/mod_ssl.html
 * (9) : https://httpd.apache.org/docs/current/vhosts/examples.html
 * (10) : https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr
+
+
+## Analyse sécurité 
+* (1) https://actu.alfa-safety.fr/produit/hebergement-web-produit/comment-garantir-la-securite-dun-site-web/
+* (2) https://www.generali.fr/entreprise/risque-numerique-fiches-pratiques/6-securite-site-web/
+* (3) https://www.stackhawk.com/blog/what-is-sql-injection/
+* (4) https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html
+* (5) https://security.berkeley.edu/education-awareness/how-protect-against-sql-injection-attacks
+* (6) https://www.comptia.org/content/guides/what-is-a-ddos-attack-how-it-works
+* (7) https://www.blockdos.net/what-is-ddos-protection-secure-ddos-attacks/
+* (8) https://phoenixnap.com/blog/prevent-ddos-attacks
+* (9) https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/
+* (10) https://en.wikipedia.org/wiki/Website_defacement
+* (11) https://www.sitelock.com/blog/website-defacement-prevention/
+* (12) https://www.pandasecurity.com/fr/mediacenter/malware/attaques-informatiques-courantes/
+* (13) https://www.checkmarx.com/blog/3-ways-prevent-xss/
+* (14) https://medium.com/codelighthouse/xss-what-it-is-how-it-works-and-how-to-prevent-it-454629e3a0da
+* (15) https://en.wikipedia.org/wiki/Cybersquatting
+* (16) https://www.computerworld.com/article/2525768/7-ways-to-protect-your-brand-from-cybersquatters.html
+* (17) https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html
