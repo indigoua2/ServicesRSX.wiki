@@ -1,8 +1,10 @@
 # Documentation
 
-## ERP 
+## Guide de maintenance
 
-### Guide de maintenance
+Pour ajouter un nouveau sous-réseau : 
+  > Il faut modifier le `named.conf.options` du SOA-INTERNE et ajouter l'adresse du sous-réseau dans le allow-query. 
+  > Dans le cas du RESOLVER, il faut modifier le `named.conf` et ajouter l'adresse du sous-réseau dans le `allow-recursion`.
 
 Pour ajouter un nouveau siteweb :
  > Créer un nouveau fichier `.`
@@ -14,21 +16,9 @@ Pour modifier un siteweb existant :
 Pour supprimer un siteweb : 
  > Supprimer le ``.
 
-### Troubleshooting
+## Troubleshooting
 
-### Mettre à jour le service
-
-## DNS interne
-
-### Guide de maintenance
-
-Pour ajouter un nouveau sous-réseau : 
-  > Il faut modifier le `named.conf.options` du SOA-INTERNE et ajouter l'adresse du sous-réseau dans le allow-query. 
-  > Dans le cas du RESOLVER, il faut modifier le `named.conf` et ajouter l'adresse du sous-réseau dans le `allow-recursion`.
-
-### Troubleshooting
-
-**COMMANDES**
+### Commandes
 
 1. Utilisation de la commande `dig`.
    > Permet de faire des requêtes DNS à un résolveur DNS.
@@ -39,8 +29,7 @@ Pour ajouter un nouveau sous-réseau :
 4. Utilisation de l'outil [MX Toolbox](http://mxtoolbox.com)
    > Permet de vérifier le bon fonctionnement du service DNS.
 
-
-**VERIFICATION DE LA SYNTAXE DES FICHIERS**
+### Vérification de la syntaxe des fichiers
 
 #### 1. Afin de vérifier que les fichiers de zones sont bien rédigés et sans faute, veuillez utiliser la commande
 ```shell
@@ -59,11 +48,11 @@ bind# named-checkconf nomDuFichierDeConfiguration
 ``` 
 Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le cas contraire, vous obtiendrez une ligne indiquant où se situe la faute.
 
-**CONSULTATION DES LOGS**
+### Consultation des logs
 
 En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `var/log/syslog`.
 
-### ERREURS FRÉQUENTES
+### Erreurs fréquentes
 
 Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, voici une liste non-exhaustive.
 
