@@ -16,6 +16,8 @@ Pour supprimer un siteweb :
 
 ### Troubleshooting
 
+### Mettre à jour le service
+
 ## DNS interne
 
 ### Guide de maintenance
@@ -73,3 +75,5 @@ Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, 
     > Lisez attentivement la section 'Troubleshooting'
 
 </details>
+
+### Mettre à jour le service
