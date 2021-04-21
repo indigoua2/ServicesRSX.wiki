@@ -4,6 +4,13 @@
 
 ### Guide de maintenance
 
+Pour ajouter un nouveau siteweb :
+
+Pour modifier un siteweb existant : 
+
+Pour supprimer un siteweb : 
+
+
 ### Troubleshooting
 
 ## DNS interne
