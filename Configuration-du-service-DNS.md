@@ -103,7 +103,7 @@ $TTL 86400
 	IN     NS              ns.l2-1.ephec-ti.be.
 ns      IN      A              135.125.101.200
 
-	IN	MX	10	mail
+	IN	MX	10	mail ; Voir explication MAIL juste en-dessous
 ; RR pour service WEB
 b2b     IN      A              135.125.101.200
 www	IN      A              135.125.101.200
@@ -120,6 +120,10 @@ _sip._udp	SRV     0       0       5060        sip
 
 Comme il est indiqué précédemment, nous avons plusieurs Ressource Records, un par service.
 Pour la plupart d'entre, le RR sont de type A qui indique tout simplement l'adresse IPv4 du service indiqué.
+
+Pour les explications pour le serveur MAIL, quelques explications intéressantes : 
+> La répartition des courriers n'est pas égale, mais des priorités doivent être fixées. Le serveur dont le numéro est le plus bas a la plus haute priorité et c'est donc vers lui que la première tentative est dirigée. S'il n'est pas disponible, le serveur suivant ayant la valeur la plus basse sera choisi.
+> Dans notre cas, nous ne disposons actuellement que d'un seul serveur.
 
 Par contre, niveau VoIP, le RR pour le sip tcp et udp sont légèrement différent puisque c'est un RR de type SRV. Voilà quelques indications :
 
