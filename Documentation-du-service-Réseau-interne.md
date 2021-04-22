@@ -66,3 +66,24 @@ Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, 
 </details>
 
 ### Mettre à jour le service
+Pour voir l'état de **BIND9**, il suffit de faire : 
+
+```shell
+$ sudo service bind9 
+ * Usage: /etc/init.d/bind9 {start|stop|reload|restart|force-reload}
+```
+Comme vous pouvez le voir, vous avez plusieurs options en lien à votre service **bind9**
+
+Si vous voulez le mettre à jour : 
+
+```shell
+$ sudo apt-get update && sudo apt-get upgrade
+$ sudo apt-get install bind9 bind9-doc dnsutils
+```
+ Pour voir la version d'**Apache2** : 
+``
+sudo apache2ctl -v
+``
+Pour les mises à jour, la première étape consiste à lire l'annonce de la sortie de la nouvelle version et le fichier `CHANGES` dans la distribution des sources afin de déceler toutes les modifications qui pourraient affecter votre site.
+ 
+Pour une mise à jour mineure (peu de changement), il faut aller dans le répertoire `construction` puis dans le fichier `config.nice`
