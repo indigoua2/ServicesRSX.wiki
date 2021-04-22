@@ -22,6 +22,8 @@ Puis, pour le site vitrine "b2b.l2-1.ephec-ti.be"
 
 ### Configuration générale à respecter
 
+#### Page statique
+
 Pour la page `www.l2-1.ephec-ti.be`, nous avons, dans un premier temps, modifier le fichier `www.html` afin de lui ajouter les lignes suivantes : 
 
 ```shell
@@ -43,7 +45,7 @@ Puis, la création d'un fichier `www.conf` est nécessaire afin de créer le nou
 	ServerAdmin c.sacre@students.ephec.be
         ServerName www.l2-1.ephec-ti.be
 	DocumentRoot /var/www/
-	Redirect permanent / https://www.l2-1.ephec-ti.be/
+	
 
     <Directory /var/www/>
         Options -Indexes +FollowSymLinks
@@ -66,20 +68,89 @@ RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 Mais, comme il est possible de voir sur ce fichier ci, il y a une ligne `Redirect permanent / https://www.l2-1.ephec-ti.be/`, cette ligne est indispensable pour le passage de HTTP vers HTTPS.
 
 Pour le passage vers HTTPS, il est nécessaire créer un autre fichier nommé `www-ssl.conf`, mais avant cela, il faut créer un certificat 'auto-signé' comme suit : 
-```shell
- # openssl req -new -x509 -days 365 -nodes -out /etc/ssl/certs/mailserver.crt -keyout /etc/ssl/private/mailserver.key
-``` 
 
-```shell
-
+> openssl req -new -x509 -days 365 -nodes -out /etc/ssl/certs/mailserver.crt -keyout /etc/ssl/private/mailserver.key
+Quelques commentaires par rapport à ce certificat
+```
+openssl : c'est l'outil de base de la ligne de commande pour créer et gérer les certificats, les clés et autres fichiers OpenSSL.
+req : cette sous-commande spécifie que nous voulons utiliser la gestion des demandes de signature de certificats X.509 (CSR).
+-nodes : indique à OpenSSL d'omettre l'option permettant de protéger notre certificat avec une phrase de passe. Nous avons besoin qu'Apache soit capable de lire le fichier, sans intervention de l'utilisateur, au démarrage du serveur. 
+-days 365 : cette option définit la durée pendant laquelle le certificat sera considéré comme valide. 
+-newkey rsa:2048 : spécifie que nous voulons générer un nouveau certificat et une nouvelle clé en même temps.
+-keyout : cette ligne indique à OpenSSL où placer le fichier de clé privée que nous créons.
+-out : indique à OpenSSL où placer le certificat que nous avons créé.
 
 ```
+Ensuite, nous allons créer et modifier le fichier `www-ssl.conf`, le fichier d'hôte virtuel SSL pour notre site `www.l2-1.ephec-ti`. 
+
+```shell
+<IfModule mod_ssl.c>
+        <VirtualHost _default_:443>
+        ServerAdmin c.sacre@students.ephec.be
+        ServerName www.l2-1.ephec-ti.be
+        DocumentRoot /var/www/
+        SSLEngine on
+        SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
+        SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+    <Directory /var/www/>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Order allow,deny
+        allow from all
+    </Directory>
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+        </VirtualHost>
+</IfModule>
+```
+
 Voilà l'explication de quelques lignes dans ce fichier : 
 ```
-SSLCertificateFile : Chemin vers le certificat SSL de votre nom de domaine
+SSLCertificateFile : Chemin du fichier CRT du certificat téléchargé précédemment
 SSLCertificateKeyFile : Chemin vers la clé privée du certificat SSL de votre nom de domaine
-
 ```
+Dans son état actuel, le serveur fournira à la fois un trafic HTTP non crypté et un trafic HTTPS crypté. Pour plus de sécurité, nous avons décidé de rediriger automatiquement le protocole HTTP vers le protocole HTTPS.
+Pour ce faire, il suffit d'ajouter la ligne suivante dans le fichier `www.conf`: 
+> Redirect permanent / https://www.l2-1.ephec-ti.be/
+
+#### Page dynamique
+
+Pour la page `b2b.l2-1.ephec-ti.be`, il suffit de réaliser les mêmes étapes que précédemment pour les fichier `b2b.conf` et `b2b-ssl.conf`. La caractéristique de cette page est qu'elle est DYNAMIQUE.
+
+Dynamique veut simplement dire qu'elle fait appel à une DB.
+
+Pour ce faire, nous avons créer un fichier `b2b.php` ayant les caractéristiques : 
+```shell
+<?php
+	$connexion = mysqli_connect('51.210.44.174:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
+
+?>
+<html>
+	<head>
+
+	</head>
+        <body>
+                <h1> B2B </h1>
+			<?php
+			        $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
+				while($result = mysqli_fetch_row($requete1)) {
+					 print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>';
+				};
+
+				 mysqli_close($connexion);
+
+			?>
+        </body>
+</html>
+```
+
+Notre page réalise une connexion avec la DB et elle demande les informations depuis la table JEU. Cette connexion est réalisé à la deuxième ligne, elle nécessite l'adresse IP du VPS dans lequel se trouve la DB, le nom de l'utilisateur et son mot de passe.
+
+Sinon, pour le reste des étapes, veuillez regarder les étapes de [Page Statique](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-Web).
+
+
 ## Rajout / modification d'éléments pour ce service
 
 Pour ajouter des nouveaux RR pour ce service, il suffit d'aller modifier le fichier `l2-1.ephec-ti.be`.
@@ -98,19 +169,28 @@ Une fois ceci est fait, il suffit de relancer le service et automatiquement vous
 
 ## Mise à jour de APACHE2
 
-Pour voir l'état de BIND9, il suffit de faire : 
+Pour voir l'état de APACHE2, il suffit de faire : 
 
 ```shell
-$ sudo service bind9 
- * Usage: /etc/init.d/bind9 {start|stop|reload|restart|force-reload}
+$ sudo systemctl status apache2
+* apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor preset: enabled)
+     Active: active (running) since Thu 2021-04-23 22:36:30 UTC; 1h ago
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 29435 (apache2)
+      Tasks: 55 (limit: 1137)
+     Memory: 8.0M
+     CGroup: /system.slice/apache2.service
+             ├─29435 /usr/sbin/apache2 -k start
+             ├─29437 /usr/sbin/apache2 -k start
+             └─29438 /usr/sbin/apache2 -k start
 ```
-Comme vous pouvez le voir, vous avez plusieurs options en lien à votre service **bind9**
 
 Si vous voulez le mettre à jour : 
 
 ```shell
 $ sudo apt-get update && sudo apt-get upgrade
-$ sudo apt-get install bind9 bind9-doc dnsutils
+$ sudo apt install apache2
 ```
 
 
@@ -120,12 +200,12 @@ $ sudo apt-get install bind9 bind9-doc dnsutils
 
 1. Utilisation de la commande `dig`.
    > Permet de faire des requêtes DNS à un résolveur DNS.
-2. Utilisation de la commande `nmap`
-   > Permet de vérifier les ports ouverts.
-3. Utilisation de la commande `ping`
-   > Permet de vérifier la disponibilité d'un hôte.
+2. Utilisation de la commande `elinks`
+   > Permet de 'lancer' notre page depuis la ligne de commande
+3. Utilisation de la commande `curl`
+   > Permet de vérifier la connectivité aux URLs
 4. Utilisation de l'outil [MX Toolbox](http://mxtoolbox.com)
-   > Permet de vérifier le bon fonctionnement du service DNS.
+   > Permet de vérifier le bon fonctionnement des page HTTPS.
 
 
 **VERIFICATION DE LA SYNTAXE DES FICHIERS**
@@ -135,28 +215,26 @@ $ sudo apt-get install bind9 bind9-doc dnsutils
 apache2# apachectl configtest
 ``` 
 
-#### 2. Afin de vérifier que les fichiers de configuration sont bien rédigés et sans faute, veuillez utiliser la commande
+#### 2. Afin de relancer le serveur apache2
 ```shell
-bind# named-checkconf nomDuFichierDeConfiguration
+apache2# systemctl reload apache2
 ``` 
-Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le cas contraire, vous obtiendrez une ligne indiquant où se situe la faute.
+
 
 **CONSULTATION DES LOGS**
 
-En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `history.log` se trouvant dans le répertoire `var/log/`.
+En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `error.log` se trouvant dans le répertoire `var/log/apache2/`.
 
 ### ERREURS FRÉQUENTES
 
-Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, voici une liste non-exhaustive.
+Plusieurs erreurs peuvent provoquer que notre service WEB ne marche pas / plus, voici une liste non-exhaustive.
 
 <details>
 
-1. En utilisant un firewall, celui-ci bloque automatiquement le port 53. 
+1. En utilisant un firewall et qu'il est mal configuré, il peut bloqué les ports 80 et 443. 
     > Une bonne configuration du firewall est requise.
-2. Mauvaise configuration du fichier de zone
+2. Mauvaise configuration des fichiers de configuration pour les pages
     > Lisez attentivement la section 'Troubleshooting'
-3. Mauvaise écoute dans le fichier `named.conf`
-    > Si dans le fichier, le `listen-on` écoute sur 127.0.0.1, cela veut dire qu'il ne s'écoute qu'à lui même
-    
-    > Impérative de changer cela
+3. Ne pas avoir le bon certificat et donc, pas en HTTPS
+    > Impérative de changer cela pour la sécurité
 </details>
