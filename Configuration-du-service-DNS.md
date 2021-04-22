@@ -104,15 +104,15 @@ $TTL 86400
 ns      IN      A              135.125.101.200
 
 	IN	MX	10	mail
-; WEB
+; RR pour service WEB
 b2b     IN      A              135.125.101.200
 www	IN      A              135.125.101.200
 
-; MAIL
+; RR pour service MAIL
 mail	IN	A	       135.125.101.200
 smtp	IN	CNAME	       mail
 
-; VOIP
+; RR pour service VOIP
 sip	IN      A              135.125.101.200
 _sip._tcp 	SRV     0       0       5060        sip
 _sip._udp	SRV     0       0       5060        sip
