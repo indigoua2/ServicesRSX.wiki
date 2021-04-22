@@ -42,10 +42,11 @@ Les fichiers de configuration pour ce service se trouvent dans les répertoires 
 
 Ils sont organisés de la manière suivante : 
 * Les fichiers de configuration du **_SOA-EXTERNE_** se retrouvent dans le répertoire **_DMZ_**.
-   1. Le fichier **named.conf** qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA EXTERNE*.
+   1. Le fichier **named.conf** qui contient la configuration générale ainsi que la zone correspondantes au *SOA EXTERNE*.
    2. Le fichier des zone pour la zone EXTERNE.
 
 ### Fichiers pour le SOA-EXTERNE
+
 
 <details>
 <summary>Voir plus</summary>
