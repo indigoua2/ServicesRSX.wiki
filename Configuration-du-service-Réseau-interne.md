@@ -132,10 +132,10 @@ Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 $ORIGIN 0.16.172.in-addr.arpa.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                1 # ; serial
-                                3600      # ; refresh after 6 hours
-                                600       # ; retry after 1 hour
-                                86400     # ; expire after 1 week
+                                2001062501 # ; serial
+                                21600      # ; refresh after 6 hours
+                                3600       # ; retry after 1 hour
+                                604800     # ; expire after 1 week
                                 86400 )   # ; minimum TTL of 1 day
 
 @       IN     NS     	ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
