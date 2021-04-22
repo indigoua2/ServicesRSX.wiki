@@ -64,7 +64,7 @@ Ensuite, le second fichier qu'on y retrouve est le `b2b.conf`. Ce dernier permet
 
 	<Directory /var/www/b2b/>
 		Options -Indexes +FollowSymLinks 
-		AllowOverride all #permet de passer outre certains paramètres Apache via .htaccess (2)
+		AllowOverride None #(2)
 		Order allow,deny #précise que les règles allow seront traitées avant les règles deny (3)
 		allow from all #donc ici tout client peut accéder au serveur web (3)
 	</Directory>
@@ -121,7 +121,7 @@ On retrouve également le fichier `www.conf`. Ce dernier permet de définir des 
 
 	<Directory /var/www/>
 		Options -Indexes +FollowSymLinks 
-		AllowOverride all #permet de passer outre certains paramètres Apache via .htaccess (2)
+		AllowOverride None #(2)
 		Order allow,deny #précise que les règles allow seront traitées avant les règles deny (3)
 		allow from all #donc ici tout client peut accéder au serveur web (3)
 	</Directory>
@@ -164,25 +164,25 @@ Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce derni
 #IfModules permet de produire une configuration basée sur des conditions (est ce que le module mod_ssl est chargé par Apache httpd, si oui alors on exécute) (7)
 <IfModule mod_ssl.c> #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). (8)
 	<VirtualHost _default_:443> #en https cette fois / _default_ pour attraper les requêtes à destination d'une adresse non spécifiée (9)
-			ServerAdmin c.sacre@students.ephec.be
-			ServerName www.l2-1.ephec-ti.be
-			DocumentRoot /var/www/ #Repertoire à partir duquel les fichiers du site seront servis
+		ServerAdmin c.sacre@students.ephec.be
+		ServerName www.l2-1.ephec-ti.be
+		DocumentRoot /var/www/ #Repertoire à partir duquel les fichiers du site seront servis
 
-			#Options SSL nécessaires pour faire pointer Apache vers notre certificat et notre clé (10)
-			SSLEngine on
-			SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
-			SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+		#Options SSL nécessaires pour faire pointer Apache vers notre certificat et notre clé (10)
+		SSLEngine on
+		SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
+		SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
 
-			<Directory /var/www/>
-					Options -Indexes +FollowSymLinks 
-					AllowOverride all #permet de passer outre certains paramètres Apache via .htaccess (2)
-					Order allow,deny #précise que les règles allow seront traitées avant les règles deny (3)
-					allow from all #donc ici tout client peut accéder au serveur web (3)
-			</Directory>
+		<Directory /var/www/>
+			Options -Indexes +FollowSymLinks 
+			AllowOverride None #(2)
+			Order allow,deny #précise que les règles allow seront traitées avant les règles deny (3)
+			allow from all #donc ici tout client peut accéder au serveur web (3)
+		</Directory>
 			
-			#Préciser les fichiers de log des erreurs Apache (4)
-			ErrorLog ${APACHE_LOG_DIR}/error.log
-			CustomLog ${APACHE_LOG_DIR}/access.log combined
+		#Préciser les fichiers de log des erreurs Apache (4)
+		ErrorLog ${APACHE_LOG_DIR}/error.log
+		CustomLog ${APACHE_LOG_DIR}/access.log combined
 	</VirtualHost>
 </IfModule>
 ```
