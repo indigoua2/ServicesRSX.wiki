@@ -86,7 +86,7 @@ sudo apache2ctl -v
 ```
 Pour les mises à jour, la première étape consiste à lire l'annonce de la sortie de la nouvelle version et le fichier `CHANGES` dans la distribution des sources afin de déceler toutes les modifications qui pourraient affecter votre site.
  
-Pour une mise à jour mineure[*](http://httpd.apache.org/docs/current/fr/install.html) (peu de changement), il faut aller dans le répertoire `build` puis dans le fichier `config.nice`. Il vous suffit de copier le fichier `config.nice` dans l'arborescence des sources de la nouvelle version, de l'éditer pour effectuer toute modification souhaitée, et de lancer : 
+Pour une mise à jour mineure[*](http://httpd.apache.org/docs/current/fr/install.html) , il faut aller dans le répertoire `build` puis dans le fichier `config.nice`. Il vous suffit de copier le fichier `config.nice` dans l'arborescence des sources de la nouvelle version, de l'éditer pour effectuer toute modification souhaitée, et de lancer : 
 ```
 $ ./config.nice
 $ make
