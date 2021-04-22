@@ -61,6 +61,8 @@ Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le
 ### Consultation des logs
 
 En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `var/log/syslog`.
+ 
+Dans le cas d'Apache[*](https://www.digitalocean.com/community/tutorials/how-to-troubleshoot-common-apache-errors), grâce à la commande `journalctl` les logs d'Apache sont séparés des log d'erreur, toutes les erreurs concernant Apache sont alors reprises du démarrage jusqu'à l'arrêt du service.
 
 ### Erreurs fréquentes
 
@@ -73,6 +75,17 @@ Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, 
 2. Mauvaise configuration des fichiers de zones
     > Lisez attentivement la section 'Troubleshooting'
 
+</details>
+
+Plusieurs erreurs[*](https://www.acunetix.com/websitesecurity/troubleshooting-tips-for-apache/) peuvent provoquer un dysfonctionnement du serveur Apache : 
+ 
+<details>
+ 
+Une mauvaise configuration du fichier `httpd.conf` : 
+ > il suffit d'utiliser la commande `apachectl -configtest` pour un système Unix ou depuis le répertoire `bin` sur Windows exécuter `httpd.exe -t`. Si une erreur est détectée, la commande l'indiquera (orthographe, ...), une fois le problème réglé il est recommandé de relancer la commande afin de voir si aucune autre erreur n'est présente.
+ 
+L'utilisation d'une ancienne version d'Apache peut être obsolète. En effet, certaines anciennes versions contiennent des bugs et autres problèmes. Pour mettre à jour la version d'Apache veuillez vous référer à la section ci-dessous "Mettre à jour le service".
+ 
 </details>
 
 ### Mettre à jour le service
@@ -96,7 +109,9 @@ $ sudo apt-get install bind9 bind9-doc dnsutils
  
 </details>
  
+
 **Apache2 : **
+ 
  
 <details>
  
