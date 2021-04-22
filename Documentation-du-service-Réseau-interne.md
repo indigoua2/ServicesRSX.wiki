@@ -92,7 +92,9 @@ $ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt-get install bind9 bind9-doc dnsutils
 ```
 </details>
-**Apache2**
+
+**Apache2 : ** 
+
 <details>
  Pour voir la version d'**Apache2** : 
 ```
