@@ -51,7 +51,7 @@ Ils sont organisés de la manière suivante :
 <details>
 <summary>Voir plus</summary>
 
-Le **_WEB_** contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Nous l'avons repris de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
+Le **_WEB_** contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
 ```shell
 # The accept serialization lock file MUST BE STORED ON A LOCAL DISK.
