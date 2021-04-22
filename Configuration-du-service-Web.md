@@ -51,7 +51,7 @@ Ils sont organisés de la manière suivante :
 <details>
 <summary>Voir plus</summary>
 
-Le **_WEB_** contient d'abord un premier fichier `apache2.conf`. Celui-ci contient un certain nombre de directives permettant de définir le service apache.
+Le **_WEB_** contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Nous l'avons repris de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
 ```shell
 # The accept serialization lock file MUST BE STORED ON A LOCAL DISK.
@@ -168,7 +168,7 @@ IncludeOptional conf-enabled/*.conf
 IncludeOptional sites-enabled/*.conf
 ```
 
-Ensuite, le second fichier qu'on y retrouve est le `b2b.conf`. Ce dernier permet de définir des instructions concernant le site web *b2b.ephec-ti.be*.
+Ensuite, le second fichier qu'on retrouve est le `b2b.conf`. Celui-ci permet de définir des instructions concernant le site web *b2b.ephec-ti.be*.
 
 ```shell	
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
@@ -196,7 +196,7 @@ Ensuite, le second fichier qu'on y retrouve est le `b2b.conf`. Ce dernier permet
 
 <br>
 
-Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML qui sera renvoyée lorsque les utilisateurs joindront le site *b2b.ephec-ti.be*. Le HTML contient du PHP afin de pouvoir aller chercher dynamiquement des données dans la base de données dans la zone interne et d'afficher celles-ci.
+Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML qui sera renvoyée lorsque les utilisateurs joindront le site *b2b.ephec-ti.be*. Le HTML contient du PHP afin de pouvoir aller chercher dynamiquement des données dans la base de données, qui se trouve dans la zone interne, et d'afficher celles-ci.
 
 ```shell	
 <?php
@@ -224,7 +224,7 @@ Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML
 
 <br>
 
-On retrouve également le fichier `www.conf`. Ce dernier permet de définir des instructions concernant le site *www.ephec-ti.be*.
+On retrouve également le fichier `www.conf`. Ce fichier permet de définir des instructions concernant le site *www.ephec-ti.be*.
 
 ```shell
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
@@ -272,7 +272,7 @@ Ensuite, l'avant dernier fichier qu'on retrouve dans le **_WEB_** est le `www.ht
 
 <br>
 
-Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce dernier contient des instructions utiles à l'implémentation de l'https.
+Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce dernier contient des instructions utiles quant à l'implémentation de l'HTTPS pour le site *www.ephec-ti.be*.
 
 ```shell	
 #IfModules permet de produire une configuration basée sur des conditions (est ce que le module mod_ssl est chargé par Apache httpd, si oui alors on exécute) (7)
