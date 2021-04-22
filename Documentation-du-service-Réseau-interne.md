@@ -76,8 +76,9 @@ Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, 
 </details>
 
 ### Mettre à jour le service
+**Bind9 :**
+<details>
 Pour voir l'état de **BIND9**, il suffit de faire : 
-
 ```shell
 $ sudo service bind9 
  * Usage: /etc/init.d/bind9 {start|stop|reload|restart|force-reload}
@@ -90,6 +91,9 @@ Si vous voulez le mettre à jour :
 $ sudo apt-get update && sudo apt-get upgrade
 $ sudo apt-get install bind9 bind9-doc dnsutils
 ```
+</details>
+**Apache2**
+<details>
  Pour voir la version d'**Apache2** : 
 ```
 sudo apache2ctl -v
@@ -104,3 +108,4 @@ $ make install
 $ PREFIX/bin/apachectl -k graceful-stop
 $ PREFIX/bin/apachectl -k start
 ```
+<details>
