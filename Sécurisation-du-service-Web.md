@@ -130,11 +130,12 @@ Toutefois, la validation des entrées n'est pas une méthode de prévention prim
 - https
 - allowoverwrite none
 - Require all granted (à vérifier) et Require all denied
-- # The following lines prevent .htaccess and .htpasswd files from being
-# viewed by Web clients.
+- The following lines prevent .htaccess and .htpasswd files from being
+viewed by Web clients.
 <FilesMatch "^\.ht">
         Require all denied
 </FilesMatch>
+
 - voir les perms dans la db (les changer pour qu'elles soient moins dangereuses)
 - #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). (8)
 - ssl
