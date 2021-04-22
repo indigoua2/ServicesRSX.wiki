@@ -22,32 +22,63 @@ Puis, pour le site vitrine "b2b.l2-1.ephec-ti.be"
 
 ### Configuration générale à respecter
 
-Dans le `named.conf`, **DANS** la section `options`, il faut modifier les lignes suivantes:
+Pour la page `www.l2-1.ephec-ti.be`, nous avons, dans un premier temps, modifier le fichier `www.html` afin de lui ajouter les lignes suivantes : 
 
 ```shell
-listen-on-v6 { none; };
-    listen-on { any;};
-
-    dnssec-validation auto;
-    allow-query  {any;};
-
-    allow-transfer { none; };
-
-    pid-file "/var/run/named/named.pid";
-
-    allow-recursion { none; };
-    recursion no;
+<html>
+	<head>
+	</head>
+	<body>
+		<h1> WWW site statique </h1>
+	</body>
+</html>
 ```
 
+> Cette page est statique, elle ne fait pas appel à la DB.
 
-Puis, dans le `named.conf`, **APRÈS** la section `options`, il faut ajouter la zone respective:
+Puis, la création d'un fichier `www.conf` est nécessaire afin de créer le nouveau virtual host. Il suffit de recopier les lignes suivantes dans ce nouveau fichier : 
 
 ```shell
-// ZONE EXTERNE
-zone "l2-1.ephec-ti.be"{
-        type master;
-        file "/etc/bind/l2-1.ephec-ti.be";
-};
+<VirtualHost *:80>
+	ServerAdmin c.sacre@students.ephec.be
+        ServerName www.l2-1.ephec-ti.be
+	DocumentRoot /var/www/
+	Redirect permanent / https://www.l2-1.ephec-ti.be/
+
+    <Directory /var/www/>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Order allow,deny
+        allow from all
+    </Directory>
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+
+
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
+```
+
+Mais, comme il est possible de voir sur ce fichier ci, il y a une ligne `Redirect permanent / https://www.l2-1.ephec-ti.be/`, cette ligne est indispensable pour le passage de HTTP vers HTTPS.
+
+Pour le passage vers HTTPS, il est nécessaire créer un autre fichier nommé `www-ssl.conf`, mais avant cela, il faut créer un certificat 'auto-signé' comme suit : 
+```shell
+ # openssl req -new -x509 -days 365 -nodes -out /etc/ssl/certs/mailserver.crt -keyout /etc/ssl/private/mailserver.key
+``` 
+
+```shell
+
+
+```
+Voilà l'explication de quelques lignes dans ce fichier : 
+```
+SSLCertificateFile : Chemin vers le certificat SSL de votre nom de domaine
+SSLCertificateKeyFile : Chemin vers la clé privée du certificat SSL de votre nom de domaine
+
 ```
 ## Rajout / modification d'éléments pour ce service
 
@@ -65,7 +96,7 @@ exemple IN      A              135.125.101.200
 
 Une fois ceci est fait, il suffit de relancer le service et automatiquement vous devriez avoir accès au site.
 
-## Mise à jour de BIND
+## Mise à jour de APACHE2
 
 Pour voir l'état de BIND9, il suffit de faire : 
 
