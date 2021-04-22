@@ -58,3 +58,6 @@
 
 * (38) : https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-20-04-quickstart-fr
 * (39) : https://httpd.apache.org/docs/2.4/howto/access.html
+
+## Documentation
+* (40) : http://httpd.apache.org/docs/current/fr/install.html
