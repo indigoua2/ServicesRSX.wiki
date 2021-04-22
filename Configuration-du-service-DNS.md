@@ -37,6 +37,13 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 
 ## Fichiers de configuration
 
+Important : Nous avons transmis le Glue Record au NS parent
+```shell
+l2-1   IN  NS  ns.l2-1.ephec-ti.be.
+
+ns.l2-1.ephecti.be.  IN  A  135.125.101.200	
+```	
+
 ### Organisation des fichiers
 Les fichiers de configuration pour ce service se trouvent dans les répertoires [DMZ](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ).
 
