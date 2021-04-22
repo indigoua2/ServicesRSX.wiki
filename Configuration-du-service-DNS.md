@@ -123,18 +123,18 @@ Pour la plupart d'entre, le RR sont de type A qui indique tout simplement l'adre
 
 Par contre, niveau VoIP, le RR pour le sip tcp et udp sont légèrement différent puisque c'est un RR de type SRV. Voilà quelques indications :
 
-```shell
+```
 
-Service: le nom symbolique (commençant généralement par un symbole de soulignement) du service concerné (par exemple _sip).
-Protocole : généralement, c'est soit "_tcp" pour TCP, soit "_udp" pour UDP.
-Nom de domaine: le domaine de validité de l'enregistrement (pleinement qualifié au format FQDN ou local à la zone DNS en cours de définition pour la même autorité d'origine).
-TTL : champ standard DNS indiquant la durée de validité (Time-To-Live, durée de vie) de la réponse (en secondes).
-Classe : champ standard DNS indiquant la classe d'adressage (c'est toujours IN pour Internet).
-Type : l'identifiant du type d'enregistrement DNS (toujours SRV ici pour un enregistrement de service)
-Priorité : la priorité du serveur cible (valeur entière non négative, plus elle est faible, plus ce serveur sera utilisé s'il est disponible)
-Poids : poids relatif pour les enregistrements de même priorité 
-Port : le numéro de port (TCP ou UDP selon le protocole ci-dessus) où le service est disponible.
-Cible : le nom du serveur qui fournit le service concerné (doit être résolu en adresse IPv4 ou IPv6 par d'autres requêtes DNS sur les enregistrements A ou AAAA du nom de service cible) avec le protocole et sur le port indiqué.
+ * Service: le nom symbolique (commençant généralement par un symbole de soulignement) du service concerné (par exemple _sip).
+ * Protocole : généralement, c'est soit "_tcp" pour TCP, soit "_udp" pour UDP.
+ * Nom de domaine: le domaine de validité de l'enregistrement (pleinement qualifié au format FQDN ou local à la zone DNS en cours de  définition pour la même autorité d'origine).
+ * TTL : champ standard DNS indiquant la durée de validité (Time-To-Live, durée de vie) de la réponse (en secondes).
+ * Classe : champ standard DNS indiquant la classe d'adressage (c'est toujours IN pour Internet).
+ * Type : l'identifiant du type d'enregistrement DNS (toujours SRV ici pour un enregistrement de service)
+ * Priorité : la priorité du serveur cible (valeur entière non négative, plus elle est faible, plus ce serveur sera utilisé s'il est disponible)
+ * Poids : poids relatif pour les enregistrements de même priorité 
+ * Port : le numéro de port (TCP ou UDP selon le protocole ci-dessus) où le service est disponible.
+ * Cible : le nom du serveur qui fournit le service concerné (doit être résolu en adresse IPv4 ou IPv6 par d'autres requêtes DNS sur les enregistrements A ou AAAA du nom de service cible) avec le protocole et sur le port indiqué.
 ```
 
 
