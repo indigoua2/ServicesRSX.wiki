@@ -36,6 +36,8 @@ Lors de la navigation sur des pages **HTTP**, toutes les informations échangée
 
 Une page HTTP ne chiffre pas le contenu. Tout ce qui est envoyé est exposé à l'interception par des intrus disposant des connaissances nécessaires. Logiquement, cela affecte notre vie privée et notre sécurité.
 
+
+L'attaque **DDOS**, ou Déni de services est également un attaque que l'on peut retrouver à l'encontre des sites web. Le but de cette attaque est de rendre indisponible un service web en le surchargeant, soit en saturant sa bande passante, soit en épuisant ses ressources en lançant un très grand nombre de sessions, de requêtes, de traitements … Le site pourrait également servir de serveur de rebond pour attaquer la véritable cible, le site sera alors également impacté. 
 </details>
 
 ## Contre-mesures possibles pour sécuriser les services
@@ -58,6 +60,16 @@ Lorsque l'on possède un serveur DNS unique, il est également important de n'au
 
 <details>
 <summary>WEB</summary>
+
+Tout d'abord et concernant le SQL INJECTION, il est indispensable de répérer et traiter ce genre d'attaque.
+Voici une liste de solutions applicables :
+
+Une première solution serait d'implémenter un pare-feu d'application Web (WAF). Ce dernier peut détecter et bloquer les attaques par injection SQL de base. 
+On peut aussi mettre en place des systèmes de détection d'intrusion (IDS). Qu'ils soient basés sur le réseau ou sur l'hôte, ils peuvent être réglés pour détecter les attaques par injection SQL. Les IDS basés sur le réseau peuvent surveiller toutes les connexions au serveur de base de données et signaler toute activité suspecte. Un IDS basé sur l'hôte peut surveiller les journaux du serveur Web et alerter lorsque quelque chose d'étrange se produit. 
+
+Dans le cas d'un attaque DDoS, utiliser la géolocalisation et le bloquage d'IP par exemple.Les adresses IP sont l'identifiant unique donné à chaque appareil sur Internet.
+
+> Si une IP donnée visite votre site web des dizaines, des centaines ou des milliers de fois pendant une attaque active, il suffit de la bloquer. Il ne pourra alors plus faire de dégâts et sera simplement rejeté. De cette façon, vous pouvez régler une partie du problème vous-même.
 
 **Attribution de droits minimums à l'utilisateur qui se connectera à la base de données.**
 
