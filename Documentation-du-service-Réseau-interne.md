@@ -7,14 +7,24 @@ Pour ajouter un nouveau sous-réseau :
   > Dans le cas du RESOLVER, il faut modifier le `named.conf` et ajouter l'adresse du sous-réseau dans le `allow-recursion`.
 
 Pour ajouter un nouveau siteweb :
- > Créer un nouveau fichier `.`
- >  
+1. Créer un nouveau fichier `.php` ou `.html`.
+2. Créer son fichier de configuration `exemple.conf` en y précisant le chemin vers le site.
+3. Ajouter dans le fichier de zone l2-1.ephec-ti.be le RR pour le WEB : 
+```
+exemple IN     A      135.125.101.200
+```
+4. Relancer le service et le nouveau site sera accessible.
 
 Pour modifier un siteweb existant : 
- > Il faut modifier le `index.php` de l'ERP.
+ > Il suffit de modifier le `index.php` de l'ERP.
 
 Pour supprimer un siteweb : 
- > Supprimer le ``.
+1. Supprimer le fichier avec la page web `.php` ou `.html`.
+2. Supprimer son fichier `.conf`.
+3. Retirer son RR de la zone `l2-1.ephec-ti.be`.
+4. Le site est alors supprimé.
+
+Pour la configuration générale du DNS : voir la [documentation du DNS](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS).
 
 ## Troubleshooting
 
