@@ -112,11 +112,11 @@ Dans un premier temps, nous avons crée le fichier de zone `intranet.ephec-ti.be
 $ORIGIN intranet.ephec-ti.be.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                2001062501 # ; serial
-                                21600      # ; refresh after 6 hours
-                                3600       # ; retry after 1 hour
-                                604800     # ; expire after 1 week
-                                86400 )    # ; minimum TTL of 1 day
+                                2001062501 # ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
+                                21600      # ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (6)
+                                3600       # ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (6)
+                                604800     # ; si le NS maître n'a pas répondu à une requête de rafraîchissement avant que la durée précisée (ici 1 semaine), le NS esclave ne répond plus en tant qu'autorité pour les requêtes lié à cet espace de nom (6)
+                                86400 )    # ; demande que d'autres NS mettent en cache les informations pour cette zone pendant au moins la durée (ici 1 jour) (6)
 
 @                IN     NS       ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
 
@@ -125,6 +125,7 @@ ns      IN      A               172.16.0.2
 erp     IN      A               172.16.0.3 
 db	IN      A	        172.16.0.4
 ``` 
+([[6|http://web.mit.edu/rhel-doc/4/RH-DOCS/rhel-rg-fr-4/s1-bind-zone.html]])
 
 Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 
@@ -132,11 +133,11 @@ Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 $ORIGIN 0.16.172.in-addr.arpa.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
-                                2001062501 # ; serial
-                                21600      # ; refresh after 6 hours
-                                3600       # ; retry after 1 hour
-                                604800     # ; expire after 1 week
-                                86400 )   # ; minimum TTL of 1 day
+                                2001062501 # ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
+                                21600      # ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (1)
+                                3600       # ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (1)
+                                604800     # ; si le NS maître n'a pas répondu à une requête de rafraîchissement avant que la durée précisée (ici 1 semaine), le NS esclave ne répond plus en tant qu'autorité pour les requêtes lié à cet espace de nom (1)
+                                86400 )    # ; demande que d'autres NS mettent en cache les informations pour cette zone pendant au moins la durée (ici 1 jour) (1)
 
 @       IN     NS     	ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
 
@@ -145,6 +146,7 @@ $TTL 86400
 3		PTR		erp.intranet.ephec-ti.be.
 4		PTR		db.intranet.ephec-ti.be.
 ``` 
+([[1|http://web.mit.edu/rhel-doc/4/RH-DOCS/rhel-rg-fr-4/s1-bind-zone.html]])
 
 </details>
 
@@ -170,7 +172,7 @@ Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivan
 		192.168.5.0/24;
 	};
 
-	#sur quelles adresses (IPv4 et IPv6) et port le serveur écoute les requêtes
+	#sur quelles adresses (IPv4 et IPv6) et port(s) le serveur écoute les requêtes
 	listen-on { 
 		127.0.0.1; 
 		172.16.0.1; 
@@ -187,7 +189,7 @@ Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivan
 zone "intranet.ephec-ti.be" {
 	type forward; #Type de dns
 	forwarders {172.16.0.2;}; #Adresse à laquelle il transmet ses requêtes
-	forward only; #Le serveur ne transfère que les requêtes DNS (1)
+	forward only; #Le serveur ne transfère que les requêtes DNS (2)
 };
 
 #Zone reverse ==> Envoie la requete inverse au SOA  
@@ -197,7 +199,7 @@ zone "0.16.172.in-addr.arpa" {
         forward only;                                                       
 }; 
 ``` 
-([[1|https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/ref/statement/forward-only-edit-system.html]])
+([[2|https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/ref/statement/forward-only-edit-system.html]])
 
 </details>
 
@@ -262,7 +264,7 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
 
 ```shell
 #Permet le Virtual Hosting
-<VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
+<VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (3)
     ServerAdmin c.sacre@students.ephec.be
     ServerName erp.intranet.ephec-ti.be
 
@@ -270,12 +272,12 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
     DocumentRoot /var/www/intranet #Repertoire à partir duquel les fichiers du site seront servis
     <Directory />
         Options FollowSymLinks 
-        AllowOverride all #permet de passer outre certains paramètres Apache via .htaccess (2)
+        AllowOverride None # (4)
     </Directory>
 
     <Directory /var/www/intranet/>
         Options Indexes FollowSymLinks MultiViews
-        AllowOverride all
+        AllowOverride None
         Require all denied #d'abord refuser tout le monde, ensuite préciser les adresses qu'on accepte
         Require ip 172.16.0.0/24
         Require ip 192.168.3.0/24
@@ -285,20 +287,20 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
         Require ip 192.168.2.0/24
     </Directory>
 
-    #Préciser les fichiers de log des erreurs Apache (3)
+    #Préciser les fichiers de log des erreurs Apache (5)
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 
     RewriteEngine on #On active la redirection
-    RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (5)
-    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (5)
+    RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (6)
+    RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (6)
 </VirtualHost>
 ```
-([[1|https://stackoverflow.com/questions/51324958/what-is-the-meaning-of-star-in-virtualhost-80-in-apache]])
-([[2|https://ma.ttias.be/avoid-allowoverride-all-in-apache-to-limit-disk-io-access/]])
-([3](https://www.xmodulo.com/apache-error-log-location-linux.html))
-([4](https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond))
-([5](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
+([[3|https://stackoverflow.com/questions/51324958/what-is-the-meaning-of-star-in-virtualhost-80-in-apache]])
+([[4|https://ma.ttias.be/avoid-allowoverride-all-in-apache-to-limit-disk-io-access/]])
+([5](https://www.xmodulo.com/apache-error-log-location-linux.html))
+([6](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
+([7](https://cwiki.apache.org/confluence/display/HTTPD/RewriteCond))
 
 
 Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représente la page qui sera renvoyée aux personnes qui veulent accéder au site intranet. Cette page html utilise le php pour aller chercher des données dans la base de données **_DB_** de la zone interne.
