@@ -26,6 +26,49 @@ Pour supprimer un siteweb :
 
 Pour la configuration générale du DNS : voir la [documentation du DNS](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS).
 
+
+
+## Mettre à jour le service
+**Bind9 :**
+
+<details>
+ 
+Pour voir l'état de **BIND9**, il suffit de faire : 
+```shell
+$ sudo service bind9 
+ * Usage: /etc/init.d/bind9 {start|stop|reload|restart|force-reload}
+```
+Comme vous pouvez le voir, vous avez plusieurs options en lien à votre service **bind9**
+
+Si vous voulez le mettre à jour : 
+
+```shell
+$ sudo apt-get update && sudo apt-get upgrade
+$ sudo apt-get install bind9 bind9-doc dnsutils
+```
+ 
+</details>
+**Apache2 : **
+ 
+<details>
+ 
+ Pour voir la version d'**Apache2** : 
+```
+sudo apache2ctl -v
+```
+Pour les mises à jour, la première étape consiste à lire l'annonce de la sortie de la nouvelle version et le fichier `CHANGES` dans la distribution des sources afin de déceler toutes les modifications qui pourraient affecter votre site.
+ 
+Pour une mise à jour mineure[*](http://httpd.apache.org/docs/current/fr/install.html) , il faut aller dans le répertoire `build` puis dans le fichier `config.nice`. Il vous suffit de copier le fichier `config.nice` dans l'arborescence des sources de la nouvelle version, de l'éditer pour effectuer toute modification souhaitée, et de lancer : 
+```
+$ ./config.nice
+$ make
+$ make install
+$ PREFIX/bin/apachectl -k graceful-stop
+$ PREFIX/bin/apachectl -k start
+```
+
+</details>
+
 ## Troubleshooting
 
 ### Commandes
@@ -84,50 +127,6 @@ Plusieurs erreurs[*](https://www.acunetix.com/websitesecurity/troubleshooting-ti
 Une mauvaise configuration du fichier `httpd.conf` : 
  > il suffit d'utiliser la commande `apachectl -configtest` pour un système Unix ou depuis le répertoire `bin` sur Windows exécuter `httpd.exe -t`. Si une erreur est détectée, la commande l'indiquera (orthographe, ...), une fois le problème réglé il est recommandé de relancer la commande afin de voir si aucune autre erreur n'est présente.
  
-L'utilisation d'une ancienne version d'Apache peut être obsolète. En effet, certaines anciennes versions contiennent des bugs et autres problèmes. Pour mettre à jour la version d'Apache veuillez vous référer à la section ci-dessous "Mettre à jour le service".
+L'utilisation d'une ancienne version d'Apache peut être obsolète. En effet, certaines anciennes versions contiennent des bugs et autres problèmes. Pour mettre à jour la version d'Apache veuillez vous référer à la section ci-dessus "Mettre à jour le service".
  
-</details>
-
-### Mettre à jour le service
-**Bind9 :**
-
-<details>
- 
-Pour voir l'état de **BIND9**, il suffit de faire : 
-```shell
-$ sudo service bind9 
- * Usage: /etc/init.d/bind9 {start|stop|reload|restart|force-reload}
-```
-Comme vous pouvez le voir, vous avez plusieurs options en lien à votre service **bind9**
-
-Si vous voulez le mettre à jour : 
-
-```shell
-$ sudo apt-get update && sudo apt-get upgrade
-$ sudo apt-get install bind9 bind9-doc dnsutils
-```
- 
-</details>
- 
-
-**Apache2 : **
- 
- 
-<details>
- 
- Pour voir la version d'**Apache2** : 
-```
-sudo apache2ctl -v
-```
-Pour les mises à jour, la première étape consiste à lire l'annonce de la sortie de la nouvelle version et le fichier `CHANGES` dans la distribution des sources afin de déceler toutes les modifications qui pourraient affecter votre site.
- 
-Pour une mise à jour mineure[*](http://httpd.apache.org/docs/current/fr/install.html) , il faut aller dans le répertoire `build` puis dans le fichier `config.nice`. Il vous suffit de copier le fichier `config.nice` dans l'arborescence des sources de la nouvelle version, de l'éditer pour effectuer toute modification souhaitée, et de lancer : 
-```
-$ ./config.nice
-$ make
-$ make install
-$ PREFIX/bin/apachectl -k graceful-stop
-$ PREFIX/bin/apachectl -k start
-```
-
 </details>
