@@ -153,7 +153,7 @@ Sinon, pour le reste des étapes, veuillez regarder les étapes de [Page Statiqu
 
 ## Rajout / modification d'éléments pour ce service
 
-Pour ajouter des nouveaux RR pour ce service, il suffit d'aller modifier le fichier `l2-1.ephec-ti.be`.
+Pour ajouter des nouveaux RR pour ce service, il suffit d'aller modifier le fichier `l2-1.ephec-ti.be` du SOA (c'est bien la zone externe).
 
 Par exemple, l'ajout d'un nouveau site web `exemple`, il faut aller dans le fichier `l2-1.ephec-ti.be` et dans la section appelé `WEB` du fichier, il faut ajouté ceci :
 
@@ -223,7 +223,7 @@ apache2# systemctl reload apache2
 
 **CONSULTATION DES LOGS**
 
-En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `error.log` se trouvant dans le répertoire `var/log/apache2/`.
+En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `error.log` et le fichier `access.log` se trouvant tout les deux dans le répertoire `var/log/apache2/`.
 
 ### ERREURS FRÉQUENTES
 
