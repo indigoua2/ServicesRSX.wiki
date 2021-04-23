@@ -164,6 +164,7 @@ www	IN      A              135.125.101.200
 exemple IN      A              135.125.101.200
 ```
 > IMPORTANT : Il faut que le site web existe précédemment et soit configuré correctement (VOIR WEB)
+> L'adresse IP se trouvent à droite fait référence au VPS dans lequel est hébergé le serveur WEB
 
 Une fois ceci est fait, il suffit de relancer le service et automatiquement vous devriez avoir accès au site.
 
