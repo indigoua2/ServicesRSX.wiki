@@ -94,7 +94,7 @@ Nous avons crée le fichier de zone `l2-1.ephec-ti.be`.
 ```shell
 $ORIGIN l2-1.ephec-ti.be.
 $TTL 86400
-@               IN     SOA      ns.l2-1.ephec-ti.be.     ikram.ephec-ti.be. (
+@               IN     SOA      ns.l2-1.ephec-ti.be.     contact.l2-1.ephec-ti.be. (
                                	2001062501 ; serial
                                 21600      ; refresh after 6 hours
                                 3600       ; retry after 1 hour
