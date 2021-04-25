@@ -18,9 +18,9 @@ Les variables du serveur telles que les en-têtes HTTP peuvent aussi être utili
 
 
 <details> 
-<summary>&emsp; DDOS</summary> <br>
+<summary>&emsp; DDoS</summary> <br>
 
-> L'attaque **DDOS**, ou Déni de services est également un attaque que l'on peut retrouver à l'encontre des sites web. Le but de cette attaque est de rendre indisponible un service web en le surchargeant, soit en saturant sa bande passante, soit en épuisant ses ressources en lançant un très grand nombre de sessions, de requêtes, de traitements … Le site pourrait également servir de serveur de rebond pour attaquer la véritable cible, le site sera alors également impacté. ([[3|https://actu.alfa-safety.fr/produit/hebergement-web-produit/comment-garantir-la-securite-dun-site-web/]]) <br><br>
+> L'attaque **DDoS**, ou déni de service distribué est également un attaque que l'on peut retrouver à l'encontre des sites web. Le but de cette attaque est de rendre indisponible un service web en le surchargeant, soit en saturant sa bande passante, soit en épuisant ses ressources en lançant un très grand nombre de sessions, de requêtes, de traitements … Le site pourrait également servir de serveur de rebond pour attaquer la véritable cible, le site sera alors également impacté. ([[3|https://actu.alfa-safety.fr/produit/hebergement-web-produit/comment-garantir-la-securite-dun-site-web/]]) <br><br>
 Les attaques peuvent être effectuées de plusieurs manières différentes. Les botnets, qui sont de vastes réseaux d'ordinateurs, sont souvent utilisés pour mener des attaques DDoS. Ils sont généralement composés d'ordinateurs compromis (par exemple, des IoT, des serveurs, des stations de travail, des routeurs, ...) qui sont contrôlés par un serveur central. Les attaques DDoS peuvent également provenir de dizaines de milliers d'ordinateurs en réseau qui ne sont pas compromis. Au contraire, ils sont mal configurés ou simplement incités à participer à un botnet, alors qu'ils fonctionnent normalement. ([[4|https://www.comptia.org/content/guides/what-is-a-ddos-attack-how-it-works]])
 > 
 </details> 
@@ -69,18 +69,16 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 
 
 <details>
-<summary>&emsp; DDOS</summary> <br>
+<summary>&emsp; DDoS</summary> <br>
 
 > Voici une liste de choses à faire pour prévenir ce type d'attaque : 
 > 1. La première chose à faire, pour atteindre une atténuation des DDoS, serait de définir les conditions normales du trafic réseau en identifiant les "modèles de trafic" qui sont importants pour l'identification et l'alerte des menaces. L'atténuation des attaques DDoS implique également de distinguer le trafic entrant pour séparer le trafic humain des bots de type humain et des navigateurs Web piratés. Cette méthode est réalisée en comparant les signatures et en analysant divers attributs du trafic, notamment les adresses IP, les variantes de cookies, les en-têtes HTTP et les empreintes JavaScript. ([[11|https://www.blockdos.net/what-is-ddos-protection-secure-ddos-attacks/]]) Lorsque le DDoS frappe, il n'y a pas de temps pour réfléchir aux meilleures mesures à prendre. Celles-ci doivent être définies à l'avance, pour permettre des réactions rapides et éviter tout impact (faire donc, au préalable, une liste de contrôle des systèmes par exemple. Ou encore former une équipe d'intervention, féfinir les procédures de notification et d'escalade, inclure la liste des contacts internes et externes qui doivent être informés de l'attaque, ...). ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
 > 2. Ensuite, il faudrait sécuriser l'infrastructure réseau. Il s'agit notamment de systèmes avancés de prévention des intrusions et de gestion des menaces, qui combinent pare-feu, VPN, anti-spam, filtrage de contenu, équilibrage de charge et autres couches de techniques de défense contre les DDoS. Ensemble, ils permettent une protection constante et cohérente du réseau pour empêcher une attaque DDoS de se produire. ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
 > 3. De plus, il est essentiel de maintenir une architecture réseau solide. Les entreprises doivent créer des ressources réseau redondantes ; si un serveur est attaqué, les autres peuvent gérer le trafic réseau supplémentaire. Dans la mesure du possible, les serveurs de l'entreprise devraient être situés dans des endroits géographiquement différents. Les ressources dispersées sont plus difficiles à cibler pour les attaquants. ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
 > 4. L'exploitation du cloud peut également être une alternative pour parer à ce genre d'attaque. L'externalisation de la prévention DDoS auprès de fournisseurs de services basés sur le cloud présente plusieurs avantages (beaucoup de bande passante et de ressources, c'est une ressource diffuse (les applications peuvent absorber le trafic nuisible ou malveillant avant même qu'il n'atteigne sa destination), et surveiller par des ingénieurs logiciels dont le travail consiste à surveiller le Web). ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
-> 5. Une autre solution serait d'acheter plus de bande passante. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
-> 6. Il est également conseiller d'intégrer la redondance dans l'infrastructure. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
-> 7. On peut également configurer le matériel réseau contre les attaques DDoS, de déployer des modules matériels et logiciels anti-DDoS ou encore déployer un dispositif de protection contre les attaques DDoS. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
-> 8. Le dernier conseil serait bien protéger les serveurs DNS. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
-(DDoS signifie attaque par déni de service distribué ([[4|https://www.comptia.org/content/guides/what-is-a-ddos-attack-how-it-works]]))
+> 5. Une autre solution serait d'acheter plus de bande passante. Cela permet de s'assurer que la bande passante est suffisante pour gérer les pics de trafic qui peuvent être causés par une activité malveillante. Cette solution n'est bien sûre pas suffisante, mais cela va juste élever la barre que les attaquants doivent franchir avant de lancer une attaque DDoS réussie. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
+> 6. Il est également conseiller d'intégrer la redondance dans l'infrastructure. Il est intéressant de répartir les serveurs sur plusieurs centres de données avec un bon système d'équilibrage de charge pour distribuer le trafic entre eux (si possible, ces centres de données doivent se trouver dans différents pays, ou au moins différentes régions d'un même pays). Cela rend l'attaque plus difficile pour l'attaquant. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
+> 7. Enfin, on peut également configurer le matériel réseau contre les attaques DDoS, de déployer des modules matériels et logiciels anti-DDoS ou encore déployer un dispositif de protection contre les attaques DDoS. Il existe un certain nombre de modifications simples de la configuration matérielle qu'on peut apporter pour aider à prévenir une attaque DDoS. Comme la configuration du pare-feu ou du routeur pour qu'ils laissent tomber les paquets ICMP entrants, ou bloquent les réponses DNS provenant de l'extérieur du réseau à protéger. Ou  encore l'installation de pare-feu de réseau et de pare-feu d'application web plus spécialisés. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
 > 
 </details>
 
@@ -139,7 +137,7 @@ viewed by Web clients.
 - voir les perms dans la db (les changer pour qu'elles soient moins dangereuses)
 - #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). (8)
 - ssl
-- # Permet d'éviter que les fichiers .htaccess et .htpasswd ne soient visualisés par les clients Web
+- #Permet d'éviter que les fichiers .htaccess et .htpasswd ne soient visualisés par les clients Web
 <FilesMatch "^\.ht">
         Require all denied
 </FilesMatch>
