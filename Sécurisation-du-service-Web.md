@@ -150,9 +150,10 @@ Et pour finir, il est nécessaire de préciser dans le fichier www.conf que la r
 Redirect permanent / https://www.l2-1.ephec-ti.be/
 	
 RewriteEngine on #On active la redirection
-RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site ([19](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
-RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également ([19](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
+RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (19)
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (19)
 ```
+([19](https://cwiki.apache.org/confluence/display/httpd/RewriteRule))
 
 </details>
 
