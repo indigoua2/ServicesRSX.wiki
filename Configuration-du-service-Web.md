@@ -37,7 +37,7 @@ _rien_
 Les fichiers de configuration pour ce service se trouvent dans le répertoire [WEB](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/WEB).
 
 Ils sont organisés de la manière suivante : 
-* Les fichiers de configuration du **_WEB_** se retrouvent dans le répertoire **_WEB_**.
+* Les fichiers de configuration du **_WEB_**, qui se retrouvent dans le répertoire [[WEB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/WEB]].
    1. Le fichier [[apache2.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/apache2.conf]] contient la configuration générale de apache.
    2. Le fichier [[b2b.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.conf]] contient la configuration générale pour le site de *B2B*.
    3. Le fichier [[b2b.php|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.php]] contient le code html du site *B2B* ainsi que le php afin de rendre le html dynamique.
@@ -45,13 +45,17 @@ Ils sont organisés de la manière suivante :
    5. Le fichier [[www.html|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/www.html]] contient le code du site *WWW*.
    6. Le fichier [[www-ssl.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/www-ssl.conf]] contient la configuration générale pour rendre le site *WWW* accessible en https.
 
+*  Les fichiers de configuration de la **_DB_**, qui se retrouvent dans le répertoire [[DB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/DB]]
+   1. Le fichier [[db.sql|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/DB/db.sql]] contient la configuration générale de la base de données.
+
 
 ### Fichiers pour le WEB
 
 <details>
 <summary>Voir plus</summary>
 
-Le **_WEB_** contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
+Le **_WEB_** est configuré dans la DMZ. <br><br>
+Il contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
 ```shell
 # The accept serialization lock file MUST BE STORED ON A LOCAL DISK.
@@ -308,6 +312,47 @@ Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce derni
 ([[8|https://httpd.apache.org/docs/current/mod/mod_ssl.html]])
 ([[9|https://httpd.apache.org/docs/current/vhosts/examples.html]])
 ([[10|https://www.digitalocean.com/community/tutorials/how-to-create-a-self-signed-ssl-certificate-for-apache-in-ubuntu-20-04-fr]])
+
+</details>
+
+
+### Fichiers pour la DB
+
+<details>
+<summary>Voir plus</summary>
+
+La **_DB_** utilisée par le Web est une base de données partagée avec l'Intranet. La BDD se trouve donc en zone interne, contrairemenet au Web. <br><br>
+Elle comporte un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans cette DB.
+Il faut donc y écrire les lignes suivantes ;
+
+
+```shell
+#Création des différents (5) utilisateurs qui pourront accéder à la DB (on ne voit ici que la structure utilisée, par soucis de sécurité on ne voit pas les informations confidentielles)
+CREATE USER 'username'@'address' IDENTIFIED BY 'password';
+
+#Création DB
+CREATE DATABASE db_wt;
+
+#Distribution des permissions à ces différents utilisateurs (toutes les permissions sont données dans notre cas, pour l'instant) (ce sont les mêmes adresses que précisées ci-dessus, mais encore une fois nous ne mettons que la strucure utilisée par soucis de sécurité)
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'username'@'address';
+
+USE db_wt; #Lorsque les utilisateurs veulent accéder à la DB, ils accèdent directement à la bonne DB.
+
+#Données injectées dans la DB
+CREATE TABLE jeux(
+    id_jeu INTEGER NOT NULL AUTO_INCREMENT,
+    nom_jeu CHAR(40) NOT NULL,
+    prix DECIMAL(5,2) NOT NULL,
+    PRIMARY KEY(id_jeu)
+
+);
+
+INSERT INTO jeux (nom_jeu, prix)
+VALUES ("cheval en bois", 32.50),
+       ("guitarre", 43.00),
+       ("arc a fleches", 9.99);
+
+```
 
 </details>
 
