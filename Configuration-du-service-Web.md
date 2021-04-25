@@ -35,7 +35,7 @@ _rien_
 
 ### Organisation des fichiers
 
-Les fichiers de configuration pour le service Web sont organisés de la manière suivante : 
+Les fichiers de configuration pour le service _Web_ sont organisés de la manière suivante : 
 * Les fichiers de configuration du **_WEB_**, qui se trouvent dans le répertoire [[WEB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/WEB]].
    1. Le fichier [[apache2.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/apache2.conf]] contient la configuration générale de apache.
    2. Le fichier [[b2b.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.conf]] contient la configuration générale pour le site de *B2B*.
