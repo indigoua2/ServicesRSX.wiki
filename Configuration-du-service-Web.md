@@ -34,10 +34,9 @@ _rien_
 ## Fichiers de configuration
 
 ### Organisation des fichiers
-Les fichiers de configuration pour ce service se trouvent dans le répertoire [WEB](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/WEB).
 
-Ils sont organisés de la manière suivante : 
-* Les fichiers de configuration du **_WEB_**, qui se retrouvent dans le répertoire [[WEB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/WEB]].
+Les fichiers de configuration pour le service Web sont organisés de la manière suivante : 
+* Les fichiers de configuration du **_WEB_**, qui se trouvent dans le répertoire [[WEB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/WEB]].
    1. Le fichier [[apache2.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/apache2.conf]] contient la configuration générale de apache.
    2. Le fichier [[b2b.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.conf]] contient la configuration générale pour le site de *B2B*.
    3. Le fichier [[b2b.php|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.php]] contient le code html du site *B2B* ainsi que le php afin de rendre le html dynamique.
@@ -45,7 +44,7 @@ Ils sont organisés de la manière suivante :
    5. Le fichier [[www.html|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/www.html]] contient le code du site *WWW*.
    6. Le fichier [[www-ssl.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/www-ssl.conf]] contient la configuration générale pour rendre le site *WWW* accessible en https.
 
-*  Les fichiers de configuration de la **_DB_**, qui se retrouvent dans le répertoire [[DB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/DB]]
+*  Les fichiers de configuration de la **_DB_**, qui se trouvent dans le répertoire [[DB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/DB]]
    1. Le fichier [[db.sql|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/DB/db.sql]] contient la configuration générale de la base de données.
 
 
