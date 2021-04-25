@@ -111,7 +111,7 @@ Dans un premier temps, nous avons crée le fichier de zone `intranet.ephec-ti.be
 ```shell
 $ORIGIN intranet.ephec-ti.be.
 $TTL 86400
-@               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
+@               IN     SOA      ns.intranet.ephec-ti.be.     contact.l2-1.ephec-ti.be. (
                                 2001062501 # ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
                                 21600      # ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (6)
                                 3600       # ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (6)
@@ -132,7 +132,7 @@ Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 ```shell
 $ORIGIN 0.16.172.in-addr.arpa.
 $TTL 86400
-@               IN     SOA      ns.intranet.ephec-ti.be.     intranet.ephec.be. (
+@               IN     SOA      ns.intranet.ephec-ti.be.     contact.l2-1.ephec-ti.be. (
                                 2001062501 # ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
                                 21600      # ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (1)
                                 3600       # ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (1)
