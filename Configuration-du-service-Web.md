@@ -57,118 +57,61 @@ Le **_WEB_** est configuré dans la DMZ. <br><br>
 Il contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
 ```shell
-# The accept serialization lock file MUST BE STORED ON A LOCAL DISK.
-Mutex file:${APACHE_LOCK_DIR} default
+Mutex file:${APACHE_LOCK_DIR} default #Stockage du fichier de verouillage de sérialisation de l'acceptation sur un disque local
+PidFile ${APACHE_PID_FILE} #Fichier dans lequel le serveur doit enregistrer son n° d'identification de processus quand il démarre (doit être défini dans le fichier /etc/apache2/envvars)
+Timeout 300 #Nombre de secondes avant le dépassement du délai de réception et d'envoi
+KeepAlive On #Autorise les connexions persistantes (plus d'une demande par connexion)
+MaxKeepAliveRequests 100 #Nombre max de requêtes à autoriser pendant une connexion persistante. (nombre élevé = performances maximales)
+KeepAliveTimeout 5 #Nombre de secondes à attendre pour la prochaine requête du même client sur la même connexion
 
-# PidFile: The file in which the server should record its process
-# identification number when it starts.
-# This needs to be set in /etc/apache2/envvars
-PidFile ${APACHE_PID_FILE}
-
-# Timeout: The number of seconds before receives and sends time out.
-Timeout 300
-
-# KeepAlive: Whether or not to allow persistent connections (more than
-# one request per connection). Set to "Off" to deactivate.
-KeepAlive On
-
-# MaxKeepAliveRequests: The maximum number of requests to allow
-# during a persistent connection. Set to 0 to allow an unlimited amount.
-# We recommend you leave this number high, for maximum performance.
-MaxKeepAliveRequests 100
-
-# KeepAliveTimeout: Number of seconds to wait for the next request from the
-# same client on the same connection.
-KeepAliveTimeout 5
-
-# These need to be set in /etc/apache2/envvars
+#Paramètres définis dans le fichier /etc/apache2/envvars
 User ${APACHE_RUN_USER}
 Group ${APACHE_RUN_GROUP}
 
-# HostnameLookups: Log the names of clients or just their IP addresses
-# e.g., www.apache.org (on) or 204.62.129.132 (off).
-# The default is off because it'd be overall better for the net if people
-# had to knowingly turn this feature on, since enabling it means that
-# each client request will result in AT LEAST one lookup request to the
-# nameserver.
-HostnameLookups Off
+HostnameLookups Off #Enregistre seulement les adresses IP des clients (pas leurs noms)
+ErrorLog ${APACHE_LOG_DIR}/error.log #Emplacement du fichier journal des erreurs si il n'y en a pas de précisé dans "<VirtualHost>"
+LogLevel warn #Contrôle la sévérité des messages enregistrés dans le journal d'erreurs
 
-# ErrorLog: The location of the error log file.
-# If you do not specify an ErrorLog directive within a <VirtualHost>
-# container, error messages relating to that virtual host will be
-# logged here.  If you *do* define an error logfile for a <VirtualHost>
-# container, that host's errors will be logged there and not here.
-ErrorLog ${APACHE_LOG_DIR}/error.log
-
-# LogLevel: Control the severity of messages logged to the error_log.
-# Available values: trace8, ..., trace1, debug, info, notice, warn,
-# error, crit, alert, emerg.
-# It is also possible to configure the log level for particular modules, e.g.
-# "LogLevel info ssl:warn"
-LogLevel warn
-
-# Include module configuration:
+#Inclut la configuration du module
 IncludeOptional mods-enabled/*.load
 IncludeOptional mods-enabled/*.conf
 
-# Include list of ports to listen on
-Include ports.conf
+Include ports.conf #Inclut la liste des ports à écouter
 
-# Sets the default security model of the Apache2 HTTPD server. It does
-# not allow access to the root filesystem outside of /usr/share and /var/www.
-# The former is used by web applications packaged in Debian,
-# the latter may be used for local directories served by the web server. If
-# your system is serving content from a sub-directory in /srv you must allow
-# access here, or in any related virtual host.
+#Définit le modèle de sécurité par défaut du serveur Apache2 HTTPD. 
 <Directory />
         Options FollowSymLinks
         AllowOverride None
         Require all denied
 </Directory>
 
-<Directory /usr/share>
+<Directory /usr/share> #dossié utilisé par les applications web empaquetées dans Debian
         AllowOverride None
         Require all granted
 </Directory>
 
-<Directory /var/www/>
+<Directory /var/www/> #dossié qui peut être utilisé pour les répertoires locaux servis par le serveur web
         Options Indexes FollowSymLinks
         AllowOverride None
         Require all granted
 </Directory>
 
-# AccessFileName: The name of the file to look for in each directory
-# for additional configuration directives.  See also the AllowOverride
-# directive.
-AccessFileName .htaccess
+AccessFileName .htaccess #Nom du fichier à rechercher dans chaque répertoire pour des directives de configuration supplémentaires
 
-# The following lines prevent .htaccess and .htpasswd files from being
-# viewed by Web clients.
+#Permet d'éviter que les fichiers .htaccess et .htpasswd ne soient visualisés par les clients Web
 <FilesMatch "^\.ht">
         Require all denied
 </FilesMatch>
 
-# The following directives define some format nicknames for use with
-# a CustomLog directive.
-#
-# These deviate from the Common Log Format definitions in that they use %O
-# (the actual bytes sent including headers) instead of %b (the size of the
-# requested file), because the latter makes it impossible to detect partial
-# requests.
-#
-# Note that the use of %{X-Forwarded-For}i instead of %h is not recommended.
-# Use mod_remoteip instead.
+#Définition de certains surnoms de format à utiliser avec une directive CustomLog
 LogFormat "%v:%p %h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" vhost_combined
 LogFormat "%h %l %u %t \"%r\" %>s %O \"%{Referer}i\" \"%{User-Agent}i\"" combined
 LogFormat "%h %l %u %t \"%r\" %>s %O" common
 LogFormat "%{Referer}i -> %U" referer
 LogFormat "%{User-agent}i" agent
 
-# Include generic snippets of statements
-IncludeOptional conf-enabled/*.conf
-
-# Include the virtual host configurations:
-IncludeOptional sites-enabled/*.conf
+IncludeOptional conf-enabled/*.conf #Inclut des extraits génériques de déclarations
+IncludeOptional sites-enabled/*.conf #Inclut les configurations des hôtes virtuels
 ```
 
 Ensuite, le second fichier qu'on retrouve est le `b2b.conf`. Celui-ci permet de définir des instructions concernant le site web *b2b.ephec-ti.be*.
