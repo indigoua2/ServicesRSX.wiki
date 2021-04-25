@@ -115,7 +115,7 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 		<td>/</td>
 		<td>Configuration du web en https</td>
 		<td>/</td>
-		<td>/</td>
+		<td>Début de configuration (création DB + container Docker)</td>
 		<td>/</td>
 		<td>/</td>
 	</tr>
