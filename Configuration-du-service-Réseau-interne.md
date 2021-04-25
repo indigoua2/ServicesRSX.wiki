@@ -161,7 +161,7 @@ Le **_RESOLVER_** ne contient qu'un seul fichier, nommé `named.conf`. Sa config
 Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
 
 ```shell
-	#adresses ip autorisées à envoyer des requêtes
+	#adresses ip autorisées à envoyer des requêtes récursives
 	allow-recursion {
 		127.0.0.1/32;
 		172.16.0.0/24;
@@ -172,7 +172,7 @@ Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivan
 		192.168.5.0/24;
 	};
 
-	#sur quelles adresses (IPv4 et IPv6) et port(s) le serveur écoute les requêtes
+	#configure sur quelles adresses (IPv4 et IPv6) et port(s) écouter les requêtes
 	listen-on { 
 		127.0.0.1; 
 		172.16.0.1; 
@@ -214,24 +214,16 @@ Il faut donc y écrire les lignes suivantes ;
 
 
 ```shell
-#Création des différents utilisateurs qui pourront accéder à la DB
-CREATE USER 'wtl2-1'@'localhost' IDENTIFIED BY 'vps-ikram';
-CREATE USER 'wtl2-1'@'172.16.0.1' IDENTIFIED BY 'vps-ikram';
-CREATE USER 'wtl2-1'@'51.210.44.174' IDENTIFIED BY 'vps-ikram';
-CREATE USER 'wtl2-1'@'172.16.0.3' IDENTIFIED BY 'vps-ikram';
-CREATE USER 'wtl2-1'@'135.125.101.200' IDENTIFIED by 'vps-ikram';
+#Création des différents (5) utilisateurs qui pourront accéder à la DB (on ne voit ici que la structure utilisée, par soucis de sécurité on ne voit pas les informations confidentielles)
+CREATE USER 'username'@'address' IDENTIFIED BY 'password';
 
 #Création DB
 CREATE DATABASE db_wt;
 
-#Distribution des permissions à ces différents utilisateurs (toutes les permissions sont données dans notre cas)
-GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'172.16.0.1';
-GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'localhost';
-GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'51.210.44.174';
-GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'172.16.0.3';
-GRANT ALL PRIVILEGES ON db_wt.*  TO 'wtl2-1'@'135.125.101.200';
+#Distribution des permissions à ces différents utilisateurs (toutes les permissions sont données dans notre cas, pour l'instant) (ce sont les mêmes adresses que précisées ci-dessus, mais encore une fois nous ne mettons que la strucure utilisée par soucis de sécurité)
+GRANT ALL PRIVILEGES ON db_wt.*  TO 'username'@'address';
 
-USE db_wt; #Lorsque les gens voudront accéder à la DB, ils accèderont directement à la bonne DB.
+USE db_wt; #Lorsque les utilisateurs veulent accéder à la DB, ils accèdent directement à la bonne DB.
 
 #Données injectées dans la DB
 CREATE TABLE jeux(
@@ -383,7 +375,7 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
     ServerName erp.intranet.ephec-ti.be
 
     Redirect permanent / https://erp.intranet.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
-    DocumentRoot /var/www/intranet #Repertoire à partir duquel les fichiers du site seront servis
+    DocumentRoot /var/www/intranet #Répertoire à partir duquel les fichiers du site seront servis
     <Directory />
         Options FollowSymLinks 
         AllowOverride None # (4)
@@ -392,7 +384,7 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
     <Directory /var/www/intranet/>
         Options Indexes FollowSymLinks MultiViews
         AllowOverride None
-        Require all denied #d'abord refuser tout le monde, ensuite préciser les adresses qu'on accepte
+        Require all denied #d'abord refuser tout le monde, ensuite préciser les adresses qu'on accepte (ci_dessous)
         Require ip 172.16.0.0/24
         Require ip 192.168.3.0/24
         Require ip 192.168.4.0/24
@@ -405,7 +397,7 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
     ErrorLog ${APACHE_LOG_DIR}/error.log
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 
-    RewriteEngine on #On active la redirection
+    RewriteEngine on #Activer la redirection
     RewriteCond %{SERVER_NAME} =erp.intranet.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (6)
     RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (6)
 </VirtualHost>
@@ -422,8 +414,9 @@ Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représe
 ```shell
   
 <?php
-	$connexion = mysqli_connect('172.16.0.4:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
+	$connexion = mysqli_connect('ip', 'username', 'password', 'db_wt') or die('Erreur de connexion');
 	#Précise l'ip sur laquelle aller chercher la DB, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
+	#Par soucis de sécurité, les informations confidentielles ne sont pas divulguées ici, juste la structure utilisée
 ?>
 <html>
     <head>
@@ -434,7 +427,7 @@ Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représe
                 $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
                 #requete1 contient la reponse de la requête faite à la DB
                 while($result = mysqli_fetch_row($requete1)) {
-                    print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>'; 
+                        print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>'; 
                 };
        				
                 mysqli_close($connexion);
