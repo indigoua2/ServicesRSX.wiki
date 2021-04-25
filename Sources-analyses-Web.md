@@ -61,3 +61,8 @@
 * (15) https://www.computerworld.com/article/2525768/7-ways-to-protect-your-brand-from-cybersquatters.html
 * (16) https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html
 * (17) https://medium.com/codelighthouse/xss-what-it-is-how-it-works-and-how-to-prevent-it-454629e3a0da
+* (18) https://httpd.apache.org/docs/current/mod/mod_ssl.html
+* ((19) https://cwiki.apache.org/confluence/display/httpd/RewriteRule
+* ((21) https://www.getastra.com/blog/cms/htaccess-is-important/
+* ((22) https://en.wikipedia.org/wiki/Flat-file_database
+* ((23) https://en.wikipedia.org/wiki/.htpasswd
