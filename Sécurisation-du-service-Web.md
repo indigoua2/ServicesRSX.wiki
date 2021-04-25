@@ -139,3 +139,7 @@ viewed by Web clients.
 - voir les perms dans la db (les changer pour qu'elles soient moins dangereuses)
 - #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). (8)
 - ssl
+- # Permet d'éviter que les fichiers .htaccess et .htpasswd ne soient visualisés par les clients Web
+<FilesMatch "^\.ht">
+        Require all denied
+</FilesMatch>
