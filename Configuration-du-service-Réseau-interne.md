@@ -40,20 +40,19 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 ## Fichiers de configuration
 
 ### Organisation des fichiers
-Les fichiers de configuration pour ce service se trouvent dans les répertoires [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-INTERNE), [RESOLVER](https://github.com/indigoua2/ServicesRSX/tree/main/Services/RESOLVER), [[DB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/DB]] et [[ERP|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/ERP]].
 
-Ils sont organisés de la manière suivante : 
-* Les fichiers de configuration du **_SOA-INTERNE_** se retrouvent dans le répertoire **_SOA-INTERNE_**.
+Les fichiers de configuration pour le service _Réseau interne_ sont organisés de la manière suivante : 
+* Les fichiers de configuration du **_SOA-INTERNE_**, qui se trouvent dans le répertoire [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/SOA-INTERNE).
    1. Le fichier named.conf qui contient la configuration générale ainsi que les différentes zones correspondantes au *SOA INTERNE*.
    2. Un répertoire master qui contient les fichiers des zones (zone INTERNE et la zone REVERSE associée).
 
-* Les fichiers de configuration du **_RESOLVER_** se retrouvent dans le répertoire **_RESOLVER_**.
+* Les fichiers de configuration du **_RESOLVER_**, qui se trouvent dans le répertoire [RESOLVER](https://github.com/indigoua2/ServicesRSX/tree/main/Services/RESOLVER).
    1. Le fichier named.conf qui contient la configuration générale du *RESOLVER*.
 
-* Les fichiers de configuration de la **_DB_** se retrouvent dans le répertoire **_DB_**.
+* Les fichiers de configuration de la **_DB_**, qui se trouvent dans le répertoire [[DB|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/DB]].
    1. Le fichier db.sql qui contient la configuration générale de la *DB*.
 
-* Les fichiers de configuration de l'**_ERP_** se retrouvent dans le répertoire **_ERP_**.
+* Les fichiers de configuration de l'**_ERP_**, qui se trouvent dans le répertoire [[ERP|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/ERP]].
    1. Le fichier apache2.conf qui contient la configuration générale de apache.
    2. Le fichier intranet.conf qui contient la configuration générale de l'*ERP*.
    3. Le fichier index.php qui contient la page html dynamique de l'*ERP*.
@@ -64,7 +63,8 @@ Ils sont organisés de la manière suivante :
 <details>
 <summary>Voir plus</summary>
 
-Le **_SOA-INTERNE_** contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
+Le **_SOA-INTERNE_** se situe en zone interne. <br><br>
+Il contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
 
 
 ```shell	
@@ -156,7 +156,8 @@ $TTL 86400
 <details>
 <summary>Voir plus</summary>
 
-Le **_RESOLVER_** ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
+Le **_RESOLVER_** se situe également en zone interne. <br><br>
+Il ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
 
 Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
 
@@ -209,7 +210,8 @@ zone "0.16.172.in-addr.arpa" {
 <details>
 <summary>Voir plus</summary>
 
-La **_DB_** contient d'abord un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans la DB.
+La **_DB_** se place également en zone interne. <br><br>
+Elle comporte un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans la DB.
 Il faut donc y écrire les lignes suivantes ;
 
 
@@ -249,7 +251,8 @@ VALUES ("cheval en bois", 32.50),
 <details>
 <summary>Voir plus</summary>
 
-Le **_ERP_** contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
+Le **_ERP_** se situe, tout comme les autres services ci-dessus, en zone interne. <br><br>
+Elle contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
 ```shell
 # The accept serialization lock file MUST BE STORED ON A LOCAL DISK.
