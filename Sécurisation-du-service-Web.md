@@ -125,19 +125,100 @@ Toutefois, la validation des entrées n'est pas une méthode de prévention prim
 
 ## Justification et contre-mesures mises en place pour le service WEB
 
-- https
-- allowoverwrite none
-- Require all granted (à vérifier) et Require all denied
-- The following lines prevent .htaccess and .htpasswd files from being
-viewed by Web clients.
-<FilesMatch "^\.ht">
-        Require all denied
-</FilesMatch>
+Plusieurs éléments ont été mis en place afin d'assurer la sécurité de notre service web. Cela va de scripts complets implémentés à de simples instructions placées dans les fichiers de configuration.
 
-- voir les perms dans la db (les changer pour qu'elles soient moins dangereuses)
-- #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). (8)
-- ssl
-- #Permet d'éviter que les fichiers .htaccess et .htpasswd ne soient visualisés par les clients Web
+<details>
+<summary>&emsp; HTTPS</summary><br>
+
+L'étape la plus importante afin de sécuriser notre site web est de notre mettre en place l'HTTPS.
+Pour ce faire, nous avons utilisé le module mode_ssl.c, qui permet une cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). Ce module assure la prise en charge de SSL v3 et TLS v1.x pour le serveur HTTP Apache. Il s'appuie sur OpenSSL pour fournir le moteur de cryptographie.(1)
+
+Tout premièrement, un contrat SSL est généré grâce à blabla.
+
+Ensuite, nous avons écrit les instructions permettant de préciser le chemin du contrat SSL généré ci_dessus :
+```shell
+SSLEngine on
+SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
+SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+```
+
+(Instruction que l'on peut retrouver dans le fichier www.ssl.conf (mettre le path))
+
+Et pour finir, il est nécessaire de préciser dans le fichier www.conf que la redirection est activée, ainsi que l'adresse vers laquelle les utilisateurs seront redirigés :
+
+```shell
+Redirect permanent / https://www.l2-1.ephec-ti.be/
+	
+RewriteEngine on #On active la redirection
+RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (5)
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent] #Précise l'ancienne chaine de caractère qui sera substituée par la nouvelle chaine de caractère précisée également (6)
+```
+(1) https://httpd.apache.org/docs/current/mod/mod_ssl.html
+
+</details>
+
+
+<details>
+<summary>&emsp; Accès sur les fichiers / dossiers</summary>
+
+#### Dans un premier temps :
+Dans les fichiers de configuration apache2.conf ([[web|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/apache2.conf]] et [[intranet|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/ERP/apache2.conf]]), nous retrouvons les instructions suivantes : 
+```shell
 <FilesMatch "^\.ht">
         Require all denied
 </FilesMatch>
+```
+Celles-ci permettent d'éviter que les fichiers _.htaccess_ et _.htpasswd_ ne soient visualisés par les clients Web.
+
+
+Le fichier **_.htaccess_** est un simple fichier texte qui est utilisé pour configurer les serveurs web. Ce fichier permet de contrôler l'accès aux fichiers et aux dossiers.
+Lorsqu'un serveur web comme Apache détecte un fichier htaccess, il l'exécute et donne accès aux fichiers et aux dossiers selon les règles énoncées dans ce fichier. 
+Le fichier '.htaccess' peut sembler très banal mais il contrôle certains des aspects les plus importants d'un site web (notamment les redirections, les contrôles d'accès, la réécriture d'URL, etc.).
+Si ce fichier est absent ou mal configuré, les attaquants peuvent causer beaucoup de dégâts à votre site Web (ex. : rediriger les visiteurs vers des sites web malveillants ou des logiciels malveillants, rediriger les utilisateurs sur des pages d'erreur vers des sites nuisibles, ajouter des logiciels malveillants à votre site Web, accéder à des fichiers, s'ils ne sont pas protégés, Voler la bande passante de votre serveur, Lister tous les fichiers importants, tenter des attaques par injection SQL en utilisant des caractères spéciaux, ...). ([[21|https://www.getastra.com/blog/cms/htaccess-is-important/]])
+
+**_.htpasswd_**, quant à lui, est un fat-file (= base de données stockée dans un fichier ([[22|https://en.wikipedia.org/wiki/Flat-file_database]])) utilisé pour stocker les noms d'utilisateur et les mots de passe pour l'authentification de base sur un serveur HTTP Apache. Ce fichier est constitué de lignes, où chaque ligne correspondant à un nom d'utilisateur, suivi d'un deux-points, suivi d'une chaîne contenant le mot de passe haché éventuellement précédé d'un spécificateur d'algorithme ("$2y$", "$apr1$" ou "{SHA}") et/ou d'un sel. ([[23|https://en.wikipedia.org/wiki/.htpasswd]])
+
+
+Il est dès lors important de limiter l'accès à ces fichiers sensibles et puissants, et les instruction précisées ci-dessus nous aide à atteindre cet objectif.
+
+***
+
+#### Dans un second temps : 
+
+De plus, toujours dans les fichiers de configuration apache2.conf ([[web|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/apache2.conf]] et [[intranet|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/ERP/apache2.conf]]), dans le modèle de sécurité par défaut du serveur Apache2 HTTPD, nous n'autorisons pas l'accès au système de fichiers racine en dehors de /usr/share et /var/www ;
+```shell
+<Directory />
+	Options FollowSymLinks
+	AllowOverride None
+	Require all denied
+</Directory>
+
+<Directory /usr/share> #dossié utilisé par les applications web empaquetées dans Debian
+	AllowOverride None
+	Require all granted
+</Directory>
+
+<Directory /var/www/> #dossié qui peut être utilisé pour les répertoires locaux servis par le serveur web
+	Options Indexes FollowSymLinks
+	AllowOverride None
+	Require all granted
+</Directory>
+```
+
+Cela limite donc, une fois de plus, les accès aux différents fichiers / dossiers.
+
+</details>
+
+<details>
+<summary>&emsp; Permissions DB</summary><br>
+
+Au niveau de la base de données, l'instruction suivante a été mise en place :
+```shell
+GRANT SELECT ON db_wt.* TO 'username'@'address';
+```
+
+Elle permet d'attribuer les permissions aux différents utilisateurs. Dans notre cas, la lecture est la seule permission donnée. Cela permet, d'une part,  d'éviter que des données soient insérées dans la base de données par qui que ce soit. Et de plus, les utilisateurs ne font que lire les données de la base de données, une permission minimale est donc adéquate et suffisante.
+
+Une autre solution de sécurité pour la base de données est la mise en place de mots de passe forts. Pour l'instant, ils restent assez simples, afin de faciliter l'implémentation, mais il est prévu de mettre en place des mots de passe forts, et différents pour chaque utilisateur.
+
+</details>
