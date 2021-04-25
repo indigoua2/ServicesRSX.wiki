@@ -16,7 +16,7 @@ Il est donc conseillé de désactiver l'accès à cet utilisateur root grâce à
 Fail2ban est une application qui analyse les logs des différents services. Fail2ban va chercher des tentatives répétées de connexions infructueuses dans les fichiers journaux et procéder à un bannissement en ajoutant une règle au pare-feu en bannissant l'IP de la source.[*](https://docs.ovh.com/fr/vps/conseils-securisation-vps/)
 
 ### UFW
-UFW fournit un moyen de créer un pare-feu basé sur un hôte IPv4 ou IPv6. Avec UFW, nous allons autoriser les connexions grâce aux numéros de port des différents protocoles et interdire le protocole HTTP.
+UFW fournit un moyen de créer un pare-feu basé sur un hôte IPv4 ou IPv6. Avec UFW, nous allons autoriser les connexions grâce aux numéros de port des différents protocoles et interdire le protocole HTTP.[*](https://doc.ubuntu-fr.org/ufw)
 
 ## Justification et contre-mesures mises en place
 
