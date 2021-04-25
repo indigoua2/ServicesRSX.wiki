@@ -155,16 +155,71 @@ Sinon, pour le reste des étapes, veuillez regarder les étapes de [Page Statiqu
 
 Pour ajouter des nouveaux RR pour ce service, il suffit d'aller modifier le fichier `l2-1.ephec-ti.be` du SOA (c'est bien la zone externe).
 
-Par exemple, l'ajout d'un nouveau site web `exemple`, il faut aller dans le fichier `l2-1.ephec-ti.be` et dans la section appelé `WEB` du fichier, il faut ajouté ceci :
+Par exemple, l'ajout d'un nouveau site web `www.exemple.ephec-ti.be`, il suffit de créer un premier fichier `index.html` contenant la page que vous souhaitez afficher. Par exemple : 
+```shell
+<html>
+   <head>
+   </head>
+   <body>
+       <h1> Je suis la page EXEMPLE.</h1>
+   </body>
+</html>
+```
+Après cette étape, il suffit tout simplement de créer un virtualhost pour la page `www.exemple.ephec-ti.be`. Pour ce faire, il suffit d'ajouter ces éléments ci au fichier 
+ `exemple.conf` :
 
 ```shell
-; WEB
-b2b     IN      A              135.125.101.200
-www	IN      A              135.125.101.200
-exemple IN      A              135.125.101.200
+<VirtualHost *:80>
+	ServerAdmin c.sacre@students.ephec.be
+        ServerName www.exemple.ephec-ti.be
+	DocumentRoot /var/www/
+	
+
+    <Directory /var/www/>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Order allow,deny
+        allow from all
+    </Directory>
+
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+
+
+RewriteEngine on
+RewriteCond %{SERVER_NAME} =www.exemple.ephec-ti.be
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
+</VirtualHost>
 ```
-> IMPORTANT : Il faut que le site web existe précédemment et soit configuré correctement (VOIR WEB)
-> L'adresse IP se trouvent à droite fait référence au VPS dans lequel est hébergé le serveur WEB
+Cette étape, nous permet de créer ce site web mais il ne sera fonctionnel que en HTTP, ce qui veut dire que ce n'est pas du tout sécurisée.
+Pour rendre ce site en HTTPS et donc, sécurité, la création d'un fichier `exemple-ssl.conf` et d'ajouter les lignes suivantes : 
+
+```shell
+<IfModule mod_ssl.c>
+        <VirtualHost _default_:443>
+        ServerAdmin c.sacre@students.ephec.be
+        ServerName www.exemple.ephec-ti.be
+        DocumentRoot /var/www/
+        SSLEngine on
+        SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
+        SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
+    <Directory /var/www/>
+        Options -Indexes +FollowSymLinks
+        AllowOverride None
+        Order allow,deny
+        allow from all
+    </Directory>
+
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+
+        </VirtualHost>
+</IfModule>
+```
+La finition de cette étape permettera de rendre notre site exemple.ephec-ti.be plus sécurisé puisqu'il sera en HTTPS.
+
+> Il est imperative d'ajouter l'adresse IP du serveur dans lequel est hébergé ce site site dans le fichier de zone correspondant (Voir SOA-EXTERNE) 
 
 Une fois ceci est fait, il suffit de relancer le service et automatiquement vous devriez avoir accès au site.
 
