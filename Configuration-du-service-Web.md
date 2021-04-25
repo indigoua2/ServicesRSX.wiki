@@ -174,7 +174,7 @@ Ensuite, le second fichier qu'on retrouve est le `b2b.conf`. Celui-ci permet de 
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
 	ServerAdmin c.sacre@students.ephec.be
 	ServerName b2b.l2-1.ephec-ti.be
-	DocumentRoot /var/www/b2b/ #Repertoire à partir duquel les fichiers du site seront servis
+	DocumentRoot /var/www/b2b/ #Répertoire à partir duquel les fichiers du site seront servis
 
 	<Directory /var/www/b2b/>
 		Options -Indexes +FollowSymLinks 
@@ -200,8 +200,9 @@ Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML
 
 ```shell	
 <?php
-    $connexion = mysqli_connect('51.210.44.174:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
-    #Précise l'ip sur laquelle aller chercher la DB, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
+	$connexion = mysqli_connect('ip', 'username', 'password', 'db_wt') or die('Erreur de connexion');
+	#Précise l'ip sur laquelle aller chercher la DB + le port si nécessaire, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
+	#Par soucis de sécurité, les informations confidentielles ne sont pas divulguées ici, juste la structure utilisée
 ?>
 
 <html>
@@ -209,15 +210,15 @@ Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML
     </head>
     <body>
         <h1> B2B </h1>
-            <?php
-                $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
-                #requete1 contient la reponse de la requête faite à la DB
-                while($result = mysqli_fetch_row($requete1)) {
-                    print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>';
-                };
+        <?php
+            $requete1 = mysqli_query($connexion,'SELECT * FROM jeux;');
+            #requete1 contient la reponse de la requête faite à la DB
+            while($result = mysqli_fetch_row($requete1)) {
+                print '<div>Titre : '.$result[0].'. Prix : '.$result[1].'</div>';
+            };
 
-                mysqli_close($connexion);
-            ?>
+             mysqli_close($connexion);
+        ?>
     </body>
 </html>
 ```
@@ -230,7 +231,7 @@ On retrouve également le fichier `www.conf`. Ce fichier permet de définir des 
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
 	ServerAdmin c.sacre@students.ephec.be
 	ServerName www.l2-1.ephec-ti.be
-	DocumentRoot /var/www/ #Repertoire à partir duquel les fichiers du site seront servis
+	DocumentRoot /var/www/ #Répertoire à partir duquel les fichiers du site seront servis
 	Redirect permanent / https://www.l2-1.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
 
 	<Directory /var/www/>
@@ -276,11 +277,11 @@ Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce derni
 
 ```shell	
 #IfModules permet de produire une configuration basée sur des conditions (est ce que le module mod_ssl est chargé par Apache httpd, si oui alors on exécute) (7)
-<IfModule mod_ssl.c> #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). (8)
+<IfModule mod_ssl.c> #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS) (8)
 	<VirtualHost _default_:443> #en https cette fois / _default_ pour attraper les requêtes à destination d'une adresse non spécifiée (9)
 		ServerAdmin c.sacre@students.ephec.be
 		ServerName www.l2-1.ephec-ti.be
-		DocumentRoot /var/www/ #Repertoire à partir duquel les fichiers du site seront servis
+		DocumentRoot /var/www/ #Répertoire à partir duquel les fichiers du site seront servis
 
 		#Options SSL nécessaires pour faire pointer Apache vers notre certificat et notre clé (10)
 		SSLEngine on
