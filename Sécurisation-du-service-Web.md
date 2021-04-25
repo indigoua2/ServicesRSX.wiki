@@ -147,7 +147,7 @@ SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
 Et pour finir, il est nécessaire de préciser dans le fichier www.conf que la redirection est activée, ainsi que l'adresse vers laquelle les utilisateurs seront redirigés :
 
 ```shell
-Redirect permanent / https://www.l2-1.ephec-ti.be/
+Redirect permanent / https://www.l2-1.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
 	
 RewriteEngine on #On active la redirection
 RewriteCond %{SERVER_NAME} =www.l2-1.ephec-ti.be #Créer une variable globale qui contient l'adresse de notre site (19)
