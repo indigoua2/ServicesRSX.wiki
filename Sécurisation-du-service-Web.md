@@ -54,7 +54,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 ## Contre-mesures possibles pour sécuriser le service WEB
 
 <details>
-<summary>&emsp; Injection SQL</summary> <br>
+<summary>&emsp; Contre-mesure Injection SQL</summary> <br>
 
 > Il est très important de pouvoir prévenir ce type d'attaques. L'atténuation des attaques par injection SQL n'est pas très difficile à atteindre, contrairement à d'autres types d'attaques. Voici une liste de solutions / conseils applicables :
 > 1. Une première solution serait d'implémenter un pare-feu d'application Web (WAF). Ce dernier peut détecter et bloquer les attaques par injection SQL de base. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
@@ -69,7 +69,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 
 
 <details>
-<summary>&emsp; DDoS</summary> <br>
+<summary>&emsp; Contre-mesure DDoS</summary> <br>
 
 > Voici une liste de choses à faire pour prévenir ce type d'attaque : 
 > 1. La première chose à faire, pour atteindre une atténuation des DDoS, serait de définir les conditions normales du trafic réseau en identifiant les "modèles de trafic" qui sont importants pour l'identification et l'alerte des menaces. L'atténuation des attaques DDoS implique également de distinguer le trafic entrant pour séparer le trafic humain des bots de type humain et des navigateurs Web piratés. Cette méthode est réalisée en comparant les signatures et en analysant divers attributs du trafic, notamment les adresses IP, les variantes de cookies, les en-têtes HTTP et les empreintes JavaScript. ([[11|https://www.blockdos.net/what-is-ddos-protection-secure-ddos-attacks/]]) Lorsque le DDoS frappe, il n'y a pas de temps pour réfléchir aux meilleures mesures à prendre. Celles-ci doivent être définies à l'avance, pour permettre des réactions rapides et éviter tout impact (faire donc, au préalable, une liste de contrôle des systèmes par exemple. Ou encore former une équipe d'intervention, féfinir les procédures de notification et d'escalade, inclure la liste des contacts internes et externes qui doivent être informés de l'attaque, ...). ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
@@ -84,7 +84,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 
 
 <details>
-<summary>&emsp; Defacing</summary> <br>
+<summary>&emsp; Contre-mesure Defacing</summary> <br>
 
 > Solutions :
 > 1. L'un des moyens d'éviter la dégradation des sites Web consiste à choisir soigneusement les plug-ins et applications. Il est important de s'assurer que chacun d'entre eux apporte une valeur ajoutée au site Web et ne soit utilisé que ce qui est nécessaire. ([[14|https://www.sitelock.com/blog/website-defacement-prevention/]])
@@ -96,7 +96,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 
 
 <details>
-<summary>&emsp; Cybersquat</summary> <br>
+<summary>&emsp; Contre-mesure Cybersquat</summary> <br>
 
 > Pour prévenir cela ;
 > 1. On peut commencer par établir une politique pour faire face au problème. Prendre le temps d'élaborer une politique détaillée, puis assurer le suivi par la surveillance et le contrôle. ([[15|https://www.computerworld.com/article/2525768/7-ways-to-protect-your-brand-from-cybersquatters.html]])
@@ -108,7 +108,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 
 
 <details>
-<summary>&emsp; Cross-site scripting</summary> <br>
+<summary>&emsp; Contre-mesure Cross-site scripting</summary> <br>
 
 > Les vulnérabilités XSS sont difficiles à prévenir, tout simplement parce qu'il existe de nombreux vecteurs où une attaque XSS peut être utilisée dans la plupart des applications. Comme XSS n'affecte que l'utilisateur du site Web, cela rend less vulnérabilités plus difficiles à détecter et encore plus difficiles à corriger. Il n'existe pas de norme ou de stratégie unique pour prévenir les attaques par script intersite. ([[9|https://www.checkmarx.com/blog/3-ways-prevent-xss/]]) Mais voici une liste non exhaustive de solutions à mettre en place pour prévenir les vulnérabilités au mieux :
 > 1. La première méthode à mettre en place est l'échappement des entrées utilisateur. L'échappement des données consiste à prendre les données reçues par une application et à s'assurer qu'elles sont sécurisées avant de les rendre à l'utilisateur final. En échappant les données de l'utilisateur, les caractères clés des données reçues par une page Web ne pourront pas être interprétés de manière malveillante. ([[9|https://www.checkmarx.com/blog/3-ways-prevent-xss/]])
@@ -121,6 +121,15 @@ Toutefois, la validation des entrées n'est pas une méthode de prévention prim
 > 
 </details>
 
+
+<details>
+<summary>&emsp; HTTPS</summary>
+
+> L'HyperText Transfer Protocol Secure (protocole de transfert hypertextuel sécurisé) est la combinaison du HTTP avec une couche de chiffrement comme SSL ou TLS, où ces derniers permettent donc de crypter les données. <br>
+HTTPS permet au visiteur de vérifier l'identité du site web auquel il accède, grâce à un certificat d'authentification émis par une autorité tierce, réputée fiable (et faisant généralement partie de la liste blanche des navigateurs internet). Il garantit théoriquement la confidentialité et l'intégrité des données envoyées par l'utilisateur (notamment des informations entrées dans les formulaires) et reçues du serveur. Il peut permettre de valider l'identité du visiteur, si celui-ci utilise également un certificat d'authentification client. ([[a|https://fr.wikipedia.org/wiki/HyperText_Transfer_Protocol_Secure]])
+>
+
+</details>
 
 
 ## Justification et contre-mesures mises en place pour le service WEB
