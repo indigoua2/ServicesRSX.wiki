@@ -15,24 +15,23 @@ Un Dockerfile est un document contenant des instructions pouvant être utilisée
 Pour indiquer un commentaire dans un Dockerfile, vous devez utiliser **#** en début de ligne. Ces lignes seront ignorées au moment de l’exécution des commandes du Dockerfile.
 
 ## Explication d'un docker-compose
+Coming soon
 
-
-
-## Différentes commandes possibles
-Le Docker container nous montre la liste des commandes qui peuvent être exécutées. Pour pouvoir l'exécuter, ce que vous devez entrer est docker container + COMMANDE
+## Différentes commandes possibles[*](https://www.digitalocean.com/community/tutorials/docker-explicado-como-crear-contenedores-de-docker-corriendo-en-memcached-es)
+Le Docker container nous montre la liste des commandes qui peuvent être exécutées. Pour pouvoir l'exécuter, ce que vous devez entrer est ```docker container + COMMANDE```.
 
 > Par exemple, les logs. Si vous voulez voir les logs, il vous suffit d'exécuter docker container logs.
 
-docker pull NOMIMAGE . Cette commande nous permet de télécharger une image prête à l'emploi et fonctionnelle.
+`docker pull NomImage` . Cette commande nous permet de télécharger une image prête à l'emploi et fonctionnelle.
 
-docker restart. Redémarrer un conteneur qui était déjà en cours d'exécution.
+`docker restart`. Redémarrer un conteneur qui était déjà en cours d'exécution.
 
-docker ps -a nous montre quels container sont créer et nous permet de voir le status du container. Cela ne veut pas dire qu’ils sont tous UP (en cours d'exécution) puisqu’il se peut que certains soient EXITED.
+`docker ps -a` nous montre quels containers sont créer et nous permet de voir le statut du container. Cela ne veut pas dire qu’ils sont tous UP (en cours d'exécution) puisqu’il se peut que certains soient EXITED.
 
-Docker rm NomContainer, il nous permet d’éliminer un ou plusieurs container (pour voir les containers crées, suffit d’écrire docker ps -a et puis de choisir le docker à éliminer)
+`docker rm NomContainer`, il nous permet d’éliminer un ou plusieurs container (pour voir les containers créés, il suffit d’écrire `docker ps -a` et puis de choisir le docker à éliminer)
 
-Pour voir les images crées, il faut éxecuter docker images
-Docker rmi NomImage, nous permet de supprimer une image déjà créer.
+Pour voir les images créées, il faut exécuter `docker images`
+`docker rmi NomImage` nous permet de supprimer une image déjà créée.
 
 
 
