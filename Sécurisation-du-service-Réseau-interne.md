@@ -2,10 +2,7 @@
 
 ## Identification des risques pour le service DNS INTERNE et ERP (WEB)
 
-<details> 
-<summary>DNS INTERNE</summary>
-
-On retrouve plusieurs types d'attaques contre les serveurs DNS **INTERNE**  : 
+#### Risque pour le DNS **INTERNE** 
 
 Les attaques de type **'Man in the Middle'**. Dans ces types d'attaques, les pirates manipulent les entrées du cache d'un serveur DNS afin de les persuader de répondre aux demandes avec de fausses adresses de destination. 
  
@@ -17,12 +14,8 @@ Le **déni de service** consiste à inonder le serveur de requêtes afin de le r
  
    > Une attaque DDoS réussie contre un serveur DNS peut provoquer une panne, ce qui rend les utilisateurs incapables de naviguer sur le Web (entre autres).
 
-</details>
 
-<details> 
-<summary>WEB</summary>
-
-On retrouve plusieurs types d'attaques contre les services WEB  : 
+#### Risque pour le site web
 
 **L'injection SQL** est une vulnérabilité qui permet à l'attaquant d'envoyer ou d'"injecter" des instructions SQL de manière malveillante et malencontreuse dans le code SQL programmé pour la manipulation de la base de données, ce qui mettrait en danger toutes les données stockées. L'objectif de cette attaque est de pouvoir modifier le comportement de nos requêtes par le biais de paramètres indésirables, ce qui permet de falsifier des identités, d'obtenir et de divulguer des informations de la base de données.
 
@@ -42,9 +35,7 @@ L'attaque **DDOS**, ou Déni de services est également un attaque que l'on peut
 
 ## Contre-mesures possibles pour sécuriser les services
 
-<details> 
-<summary>DNS INTERNE</summary>
-
+#### Justification et contre-mesures mises en place pour DNS INTERNE
 Avant tout et pour éviter des grands risques, nous avons décidé de séparer la répartition des serveurs en deux zones. Une zone **INTERNE** contenant tous les services qui ne doivent être accessible que depuis "l'intérieur" et cela nous permet de paramétrer des restrictions/autorisations des requêtes. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
 
    > La différenciation du DNS Interne et Externe est indispensable !
@@ -55,34 +46,6 @@ La sécurisation de ce service passera aussi par l'utilisation de `DNSSec`, qui 
 Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
-
-</details>
-
-<details>
-<summary>WEB</summary>
-
-Tout d'abord et concernant le SQL INJECTION, il est indispensable de répérer et traiter ce genre d'attaque.
-Voici une liste de solutions applicables :
-
-Une première solution serait d'implémenter un pare-feu d'application Web (WAF). Ce dernier peut détecter et bloquer les attaques par injection SQL de base. 
-On peut aussi mettre en place des systèmes de détection d'intrusion (IDS). Qu'ils soient basés sur le réseau ou sur l'hôte, ils peuvent être réglés pour détecter les attaques par injection SQL. Les IDS basés sur le réseau peuvent surveiller toutes les connexions au serveur de base de données et signaler toute activité suspecte. Un IDS basé sur l'hôte peut surveiller les journaux du serveur Web et alerter lorsque quelque chose d'étrange se produit. 
-
-Dans le cas d'un attaque DDoS, utiliser la géolocalisation et le bloquage d'IP par exemple.Les adresses IP sont l'identifiant unique donné à chaque appareil sur Internet.
-
-> Si une IP donnée visite votre site web des dizaines, des centaines ou des milliers de fois pendant une attaque active, il suffit de la bloquer. Il ne pourra alors plus faire de dégâts et sera simplement rejeté. De cette façon, vous pouvez régler une partie du problème vous-même.
-
-**Attribution de droits minimums à l'utilisateur qui se connectera à la base de données.**
-
-L'utilisateur que nous utilisons pour nous connecter à la base de données à partir de notre code doit avoir les bons privilèges pour effectuer les actions dont nous avons besoin. N'utilisez jamais un utilisateur root ayant accès à toutes les bases de données, car cela faciliterait l'accès des pirates à toutes les informations.
-
-**Une connexion HTTP standard sur Internet** peut facilement être détournée. L'objectif d'une connexion HTTPS est d'empêcher cela : crypter les données pour garantir une transmission sécurisée des données. La transmission est cryptée et le serveur est authentifié.
-
-Lorsqu'un utilisateur clique sur un lien ou confirme une entrée URL dans la barre d'adresse avec le bouton Enter, le navigateur établit une connexion. Le serveur présente un certificat qui l'authentifie comme un fournisseur authentique et de confiance. Une fois que le client a vérifié l'authenticité, il envoie une clé de session qui ne peut être lue que par le serveur. Sur la base de ces données clés, le cryptage peut maintenant être effectué. Normalement, un certificat SSL est utilisé.
-
-</details>
-
-#### Justification et contre-mesures mises en place pour DNS INTERNE
-
 
 D'abord, pour sécuriser notre DNS INTERNE, il est nécessaire d'utiliser la dernière version de BIND.
 
@@ -118,7 +81,9 @@ Plusieurs éléments ont été mis en place afin d'assurer la sécurité de notr
 <details>
 <summary>&emsp; HTTPS</summary><br>
 
-L'étape la plus importante afin de sécuriser notre site web est de notre mettre en place l'HTTPS.
+L'utilisateur que nous utilisons pour nous connecter à la base de données à partir de notre code doit avoir les bons privilèges pour effectuer les actions dont nous avons besoin. N'utilisez jamais un utilisateur root ayant accès à toutes les bases de données, car cela faciliterait l'accès des pirates à toutes les informations.
+
+L'étape la plus importante afin de sécuriser notre site web en interne est de notre mettre en place l'HTTPS.
 Pour ce faire, nous avons utilisé le module mode_ssl.c, qui permet une cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). Ce module assure la prise en charge de SSL v3 et TLS v1.x pour le serveur HTTP Apache. Il s'appuie sur OpenSSL pour fournir le moteur de cryptographie.([[18|https://httpd.apache.org/docs/current/mod/mod_ssl.html]])
 
 Tout premièrement, un contrat SSL est généré grâce à blabla.
