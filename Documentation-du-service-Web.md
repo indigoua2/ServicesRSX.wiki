@@ -124,7 +124,7 @@ Dynamique veut simplement dire qu'elle fait appel à une DB.
 Pour ce faire, nous avons créer un fichier `b2b.php` ayant les caractéristiques : 
 ```php
 <?php
-	$connexion = mysqli_connect('51.210.44.174:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
+	$connexion = mysqli_connect('IPduVPS:3306', 'nomUtilisateur', 'motDePasse', 'nomDB') or die('Erreur de connexion');
 
 ?>
 <html>
