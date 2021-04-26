@@ -1,12 +1,19 @@
-# Documentation
+# Guide de maintenance
+## Organisation des configurations
 
-## Guide de maintenance
+Pour la configuration générale du DNS : voir la [documentation du DNS](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS).
+
+## Modifier les éléments dans le service
+
+### DNS 
 
 Pour ajouter un nouveau sous-réseau : 
   > Il faut modifier le `named.conf.options` du SOA-INTERNE et ajouter l'adresse du sous-réseau dans le allow-query. 
   > Dans le cas du RESOLVER, il faut modifier le `named.conf` et ajouter l'adresse du sous-réseau dans le `allow-recursion`.
 
-Pour ajouter un nouveau siteweb :
+### Apache2
+
+Pour ajouter un nouveau site web :
 1. Créer un nouveau fichier `.php` ou `.html`.
 2. Créer son fichier de configuration `exemple.conf` en y précisant le chemin vers le site.
 3. Ajouter dans le fichier de zone l2-1.ephec-ti.be le RR pour le WEB : 
@@ -15,21 +22,18 @@ exemple IN     A      135.125.101.200
 ```
 4. Relancer le service et le nouveau site sera accessible.
 
-Pour modifier un siteweb existant : 
+Pour modifier un site web existant : 
  > Il suffit de modifier le `index.php` de l'ERP.
 
-Pour supprimer un siteweb : 
+Pour supprimer un site web : 
 1. Supprimer le fichier avec la page web `.php` ou `.html`.
 2. Supprimer son fichier `.conf`.
 3. Retirer son RR de la zone `l2-1.ephec-ti.be`.
 4. Le site est alors supprimé.
 
-Pour la configuration générale du DNS : voir la [documentation du DNS](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS).
-
-
-
 ## Mettre à jour le service
-**Bind9 :**
+
+### Bind9
 
 <details>
  
@@ -49,7 +53,7 @@ $ sudo apt-get install bind9 bind9-doc dnsutils
  
 </details>
  
-**Apache2 :**
+### Apache2
  
 <details>
  
@@ -76,6 +80,12 @@ $ sudo apt install apache2
 </details>
 
 ## Troubleshooting
+
+### Consultation des logs
+
+En cas de dysfonctionnement au niveau DNS, n'hésitez pas à consulter le fichier `var/log/syslog`.
+ 
+Dans le cas d'Apache[*](https://www.digitalocean.com/community/tutorials/how-to-troubleshoot-common-apache-errors), grâce à la commande `journalctl` les logs d'Apache sont séparés des log d'erreur, toutes les erreurs concernant Apache sont alors reprises du démarrage jusqu'à l'arrêt du service.
 
 ### Commandes
 
@@ -116,12 +126,6 @@ Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le
 apache2# apachectl configtest
 ``` 
 
-### Consultation des logs
-
-En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `var/log/syslog`.
- 
-Dans le cas d'Apache[*](https://www.digitalocean.com/community/tutorials/how-to-troubleshoot-common-apache-errors), grâce à la commande `journalctl` les logs d'Apache sont séparés des log d'erreur, toutes les erreurs concernant Apache sont alors reprises du démarrage jusqu'à l'arrêt du service.
-
 ### Erreurs fréquentes
 
 Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, voici une liste non-exhaustive.
@@ -139,9 +143,10 @@ Plusieurs erreurs[*](https://www.acunetix.com/websitesecurity/troubleshooting-ti
  
 <details>
  
-Une mauvaise configuration du fichier `httpd.conf` : 
+1. Une mauvaise configuration du fichier `httpd.conf` : 
  > il suffit d'utiliser la commande `apachectl -configtest` pour un système Unix ou depuis le répertoire `bin` sur Windows exécuter `httpd.exe -t`. Si une erreur est détectée, la commande l'indiquera (orthographe, ...), une fois le problème réglé il est recommandé de relancer la commande afin de voir si aucune autre erreur n'est présente.
  
-L'utilisation d'une ancienne version d'Apache peut être obsolète. En effet, certaines anciennes versions contiennent des bugs et autres problèmes. Pour mettre à jour la version d'Apache veuillez vous référer à la section ci-dessus "Mettre à jour le service".
+2. L'utilisation d'une ancienne version d'Apache peut être obsolète. En effet, certaines anciennes versions contiennent des bugs et autres problèmes. 
+ > Pour mettre à jour la version d'Apache veuillez vous référer à la section ci-dessus "Mettre à jour le service".
  
 </details>
