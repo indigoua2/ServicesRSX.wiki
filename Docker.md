@@ -1,1 +1,17 @@
-à remplir
+## Introduction à Docker 
+L'idée derrière Docker est de créer des conteneurs légers et portables pour les applications logicielles qui peuvent fonctionner sur n'importe quelle machine sur laquelle Docker est installé, quel que soit le système d'exploitation utilisé, ce qui facilite également les déploiements.[*](https://www.javiergarzas.com/2015/07/que-es-docker-sencillo.html)
+
+## Explication d'un Dockerfile[*](https://docs.docker.com/engine/reference/builder/)
+Un Dockerfile est un document contenant des instructions pouvant être utilisées en ligne de commande afin de créer une image Docker. Chaque commande du Dockerfile correspond à une “layer” permettant la construction de l’image Docker. Nous retrouvons différentes instructions telles que : USER, COPY, EXPOSE, FROM, CMD, WORKDIR, … [*](https://openclassrooms.com/fr/courses/2035766-optimisez-votre-deploiement-en-creant-des-conteneurs-avec-docker/6211517-creez-votre-premier-dockerfile)
+
+* Un Dockerfile doit absolument commencer par l’instruction ```FROM``` qui n’est utilisable qu’une fois, cette instruction permet de définir l’image parent que nous allons utiliser (debian, ubuntu, …). 
+* La commande ```RUN``` qui permet l’exécution d’une commande dans le conteneur au-dessus de l’image actuelle. 
+* ```COPY``` permet la copie/téléchargement de fichiers, répertoires ou URL de fichiers distants <src> et de les ajouter à l’image au chemin <dest>. 
+* Avec ```WORKDIR``` on peut changer le répertoire courant, cela correspond au ```cd``` en ligne de commande.
+* ```EXPOSE``` est utilisé pour indiquer le/les port(s) sur lequel l’application écoute.
+* ```USER``` cette commande définit le nom de l’utilisateur/groupe d’utilisateur à utiliser pour toutes les instructions exécutées dans le Dockerfile.
+* La dernière commande d’un Dockerfile qui doit également toujours être présente c’est l’instruction ```CMD``` qui indique au conteneur docker quelle commande exécuter lors de son démarrage.
+ 
+Pour indiquer un commentaire dans un Dockerfile, vous devez utiliser **#** en début de ligne. Ces lignes seront ignorées au moment de l’exécution des commandes du Dockerfile.
+
+
