@@ -29,7 +29,7 @@ EXPOSE 53/udp 53/tcp
 ## Explication d'un docker-compose
 
 **Docker Compose** est un outil qui permet de décrire et gérer (en ligne de commande) plusieurs conteneurs comme un ensemble de services inter-connectés. Le fichier dans le quel sont écrit les instructions est de type YAML (.yml).
-Pour mieux illustrer mes explications, j'ai décidé de prendre une partie du docker-compose consacrée au DNS public.
+Pour mieux illustrer mes explications, j'ai décidé de prendre une partie du [[docker-compose|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/docker-compose.yml]] consacrée au DNS public.
 
 * La première ligne que nous retrouvons dans un docker-compose est l'instruction `version`, qui représente la version de la syntaxe du fichier docker-compose.
 ```yml
