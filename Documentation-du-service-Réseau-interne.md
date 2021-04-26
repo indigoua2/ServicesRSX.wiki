@@ -67,6 +67,11 @@ $ make install
 $ PREFIX/bin/apachectl -k graceful-stop
 $ PREFIX/bin/apachectl -k start
 ```
+Une autre façon de mettre à jour Apache2 : 
+```
+$ sudo apt-get update && sudo apt-get upgrade
+$ sudo apt install apache2
+```
 
 </details>
 
@@ -75,13 +80,17 @@ $ PREFIX/bin/apachectl -k start
 ### Commandes
 
 1. Utilisation de la commande `dig`.
-   > Permet de faire des requêtes DNS à un résolveur DNS.
+   > Permet de faire des requêtes DNS à un résolveur DNS
 2. Utilisation de la commande `nmap`
-   > Permet de vérifier les ports ouverts.
+   > Permet de vérifier les ports ouverts
 3. Utilisation de la commande `ping`
-   > Permet de vérifier la disponibilité d'un hôte.
+   > Permet de vérifier la disponibilité d'un hôte
 4. Utilisation de l'outil [MX Toolbox](http://mxtoolbox.com)
-   > Permet de vérifier le bon fonctionnement du service DNS.
+   > Permet de vérifier le bon fonctionnement du service DNS
+5. Utilisation de la commande `elinks`
+   > Permet de lancer la page web depuis la ligne de commande
+6. Utilisation de `curl`
+   > Permet de vérifier la connectivité aux URLs
 
 ### Vérification de la syntaxe des fichiers
 
@@ -101,6 +110,11 @@ OK
 bind# named-checkconf nomDuFichierDeConfiguration
 ``` 
 Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le cas contraire, vous obtiendrez une ligne indiquant où se situe la faute.
+
+#### 3. Vérifier la syntaxe des fichiers Apache2
+```shell
+apache2# apachectl configtest
+``` 
 
 ### Consultation des logs
 
