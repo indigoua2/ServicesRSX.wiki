@@ -38,11 +38,80 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 
 ## Contre-mesures possibles pour sécuriser les services
 
+#### Pour DNS
 Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
 
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
 
 Afin d'éviter le cache poisoning, l'utilisation de **DNSSEC** est nécessaire. Ce service va sécuriser l'authenticité des réponses DNS. Lorsque le navigateur envoie une requête, celle-ci revient avec une clef d'authentification qui atteste que l'IP renvoyée est la bonne. C'est une signature cryptographique des enregistrement DNS.[*](https://www.ovh.com/fr/domaines/service_dnssec.xml) L'utilisateur aura alors la certitude qu'il accède au bon site lorsqu'il reçoit une IP validée par DNSSEC.
+
+
+#### Pour ERP
+
+##### Contre-mesure Injection SQL
+
+> Il est très important de pouvoir prévenir ce type d'attaques. L'atténuation des attaques par injection SQL n'est pas très difficile à atteindre, contrairement à d'autres types d'attaques. Voici une liste de solutions / conseils applicables :
+
+<pre>
+
+1. Une première solution serait d'implémenter un pare-feu d'application Web (WAF). Ce dernier peut détecter et bloquer les attaques par injection SQL de base. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
+2. On peut aussi mettre en place des systèmes de détection d'intrusion (IDS). Qu'ils soient basés sur le réseau ou sur l'hôte, ils peuvent être réglés pour détecter les attaques par injection SQL. Les IDS basés sur le réseau peuvent surveiller toutes les connexions au serveur de base de données et signaler toute activité suspecte. Un IDS basé sur l'hôte peut surveiller les journaux du serveur Web et alerter lorsque quelque chose d'étrange se produit. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
+3. C'est également important de nettoyer les entrées de la base de données. Toute entrée dans la base de données de l'application Web doit être considérée comme indigne de confiance et traitée en conséquence. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
+4. De plus, il est primordial de limiter les privilèges des comptes. De donner à l'application web les privilèges minimums dont elle a besoin pour fonctionner. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]]) Si un site Wev n'a besoin que d'extraire du contenu web d'une base de données à l'aide de l'instruction SELEC, il est inutile de donner aux identifiants de connexion à la base de données du site Web d'autres privilèges comme les privilèges INSERT, UPDATE ou DELETE. Dans de nombreux cas, ces privilèges peuvent être gérés à l'aide de rôles de base de données appropriés pour les comptes.  Ne surtout pas permettre à l'application Web de se connecter à la base de données avec des privilèges d'administrateur. ([[10|https://security.berkeley.edu/education-awareness/how-protect-against-sql-injection-attacks]])
+5. Bien sur, il va de soi qu'il faut maintenir  à jour tous les composants logiciels des applications Web, que ce soit les bibliothèques, les plug-ins, les frameworks, les logiciels de serveur Web ou encore de serveur de base de données, avec les derniers correctifs de sécurité disponibles auprès des fournisseurs. ([[10|https://security.berkeley.edu/education-awareness/how-protect-against-sql-injection-attacks]])
+6. Il est également judicieux d'éviter d'utiliser des comptes de base de données partagés entre différents sites ou applications Web. 
+7. Pour finir, un dernier conseil serait de configurer des rapports et des traitements d'erreurs appropriés sur le serveur web et dans le code, afin que les messages d'erreur de la base de données ne soient jamais envoyés au navigateur web du client. Les attaquants peuvent exploiter les détails techniques des messages d'erreur verbeux pour ajuster leurs requêtes en vue d'une exploitation réussie. ([[10|https://security.berkeley.edu/education-awareness/how-protect-against-sql-injection-attacks]])
+
+</pre>
+
+
+##### Contre-mesure DDoS
+
+> Voici une liste de choses à faire pour prévenir ce type d'attaque : 
+<pre>
+
+1. La première chose à faire, pour atteindre une atténuation des DDoS, serait de définir les conditions normales du trafic réseau en identifiant les "modèles de trafic" qui sont importants pour l'identification et l'alerte des menaces. L'atténuation des attaques DDoS implique également de distinguer le trafic entrant pour séparer le trafic humain des bots de type humain et des navigateurs Web piratés. Cette méthode est réalisée en comparant les signatures et en analysant divers attributs du trafic, notamment les adresses IP, les variantes de cookies, les en-têtes HTTP et les empreintes JavaScript. ([[11|https://www.blockdos.net/what-is-ddos-protection-secure-ddos-attacks/]]) Lorsque le DDoS frappe, il n'y a pas de temps pour réfléchir aux meilleures mesures à prendre. Celles-ci doivent être définies à l'avance, pour permettre des réactions rapides et éviter tout impact (faire donc, au préalable, une liste de contrôle des systèmes par exemple. Ou encore former une équipe d'intervention, féfinir les procédures de notification et d'escalade, inclure la liste des contacts internes et externes qui doivent être informés de l'attaque, ...). ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
+2. Ensuite, il faudrait sécuriser l'infrastructure réseau. Il s'agit notamment de systèmes avancés de prévention des intrusions et de gestion des menaces, qui combinent pare-feu, VPN, anti-spam, filtrage de contenu, équilibrage de charge et autres couches de techniques de défense contre les DDoS. Ensemble, ils permettent une protection constante et cohérente du réseau pour empêcher une attaque DDoS de se produire. ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
+3. De plus, il est essentiel de maintenir une architecture réseau solide. Les entreprises doivent créer des ressources réseau redondantes ; si un serveur est attaqué, les autres peuvent gérer le trafic réseau supplémentaire. Dans la mesure du possible, les serveurs de l'entreprise devraient être situés dans des endroits géographiquement différents. Les ressources dispersées sont plus difficiles à cibler pour les attaquants. ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
+4. L'exploitation du cloud peut également être une alternative pour parer à ce genre d'attaque. L'externalisation de la prévention DDoS auprès de fournisseurs de services basés sur le cloud présente plusieurs avantages (beaucoup de bande passante et de ressources, c'est une ressource diffuse (les applications peuvent absorber le trafic nuisible ou malveillant avant même qu'il n'atteigne sa destination), et surveiller par des ingénieurs logiciels dont le travail consiste à surveiller le Web). ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
+5. Une autre solution serait d'acheter plus de bande passante. Cela permet de s'assurer que la bande passante est suffisante pour gérer les pics de trafic qui peuvent être causés par une activité malveillante. Cette solution n'est bien sûre pas suffisante, mais cela va juste élever la barre que les attaquants doivent franchir avant de lancer une attaque DDoS réussie. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
+6. Il est également conseiller d'intégrer la redondance dans l'infrastructure. Il est intéressant de répartir les serveurs sur plusieurs centres de données avec un bon système d'équilibrage de charge pour distribuer le trafic entre eux (si possible, ces centres de données doivent se trouver dans différents pays, ou au moins différentes régions d'un même pays). Cela rend l'attaque plus difficile pour l'attaquant. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
+7. Enfin, on peut également configurer le matériel réseau contre les attaques DDoS, de déployer des modules matériels et logiciels anti-DDoS ou encore déployer un dispositif de protection contre les attaques DDoS. Il existe un certain nombre de modifications simples de la configuration matérielle qu'on peut apporter pour aider à prévenir une attaque DDoS. Comme la configuration du pare-feu ou du routeur pour qu'ils laissent tomber les paquets ICMP entrants, ou bloquent les réponses DNS provenant de l'extérieur du réseau à protéger. Ou  encore l'installation de pare-feu de réseau et de pare-feu d'application web plus spécialisés. ([[13|https://www.esecurityplanet.com/networks/how-to-prevent-ddos-attacks-tips-to-keep-your-website-safe/]])
+
+</pre>
+
+#### Contre-mesure Cybersquat
+
+> Pour prévenir cela :
+<pre>
+
+1. On peut commencer par établir une politique pour faire face au problème. Prendre le temps d'élaborer une politique détaillée, puis assurer le suivi par la surveillance et le contrôle. ([[15|https://www.computerworld.com/article/2525768/7-ways-to-protect-your-brand-from-cybersquatters.html]])
+2. Bien sur, il faut avoir une marque déposée. C'est la première stratégie de protection, qui consiste à enregistrer la marque auprès de l'Office des brevets et des marques des États-Unis. ([[16|https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html]])
+3. C'est également intéressant d'acheter des variantes du nom de domaine en question. De disposer d'un portefeuille de noms de domaine. Le moyen le plus simple et le plus économique de protéger l'entreprise consiste à enregistrer les variations courantes du domaine avant que quelqu'un d'autre ne le fasse et avant que des dommages ne soient causés. Ce sera moins coûteux de payer pour enregistrer les variations du noms de domaines. ([[16|https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html]])
+4. Une autre solution consiste à obtenir plus d'une extension. Outre l'enregistrement des erreurs courantes, il est judicieux d'enregistrer toutes les versions courantes du domaine, (.com, .net .biz, .org, .info, ... ; si l'entreprise en question a des affaires en dehors du pays, on peut également acheter .uk par exemple). ([[16|https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html]])
+
+</pre>
+
+##### Contre-mesure Cross-site scripting
+
+> Les vulnérabilités XSS sont difficiles à prévenir, tout simplement parce qu'il existe de nombreux vecteurs où une attaque XSS peut être utilisée dans la plupart des applications. Comme XSS n'affecte que l'utilisateur du site Web, cela rend less vulnérabilités plus difficiles à détecter et encore plus difficiles à corriger. Il n'existe pas de norme ou de stratégie unique pour prévenir les attaques par script intersite. ([[9|https://www.checkmarx.com/blog/3-ways-prevent-xss/]]) Mais voici une liste non exhaustive de solutions à mettre en place pour prévenir les vulnérabilités au mieux :
+<pre>
+
+1. La première méthode à mettre en place est l'échappement des entrées utilisateur. L'échappement des données consiste à prendre les données reçues par une application et à s'assurer qu'elles sont sécurisées avant de les rendre à l'utilisateur final. En échappant les données de l'utilisateur, les caractères clés des données reçues par une page Web ne pourront pas être interprétés de manière malveillante. ([[9|https://www.checkmarx.com/blog/3-ways-prevent-xss/]])
+2. Ensuite, il est intéressant de valider les données.  Il faut s'attendre à ce que toute donnée non fiable soit malveillante. Une donné non fiable est tout ce qui provient de l'extérieur du système et sur lequel nous n'avons pas un contrôle absolu (ex. : données de formulaire, chaînes de requête, cookies, autres en-têtes de requête, données provenant d'autres systèmes, ...).
+La validation des entrées consiste à s'assurer qu'une application rend les bonnes données et empêche les données malveillantes de nuire au site, à la base de données et aux utilisateurs. Bien que la liste blanche et la validation des entrées soient plus souvent associées à l'injection SQL, elles peuvent également être utilisées comme méthode supplémentaire de prévention des XSS. Alors que la liste noire, ou l'interdiction de certains caractères prédéterminés dans les entrées utilisateur, n'autorise que les mauvais caractères connus, la liste blanche n'autorise que les bons caractères connus et constitue une meilleure méthode de prévention des attaques XSS et autres. 
+Toutefois, la validation des entrées n'est pas une méthode de prévention primaire pour les vulnérabilités telles que le XSS et l'injection SQL, mais elle permet de réduire les effets si un attaquant découvre une telle vulnérabilité. ([[9|https://www.checkmarx.com/blog/3-ways-prevent-xss/]])
+3. Il faut coder les données en HTML à chaque fois que l'on rend des données fournies par l'utilisateur dans le corps du document. Cependant, cela n'empêche pas toujours le XSS si l'on place des données fournies par l'utilisateur dans des attributs de balises HTML. Si l'on veut placer des données fournies par l'utilisateur dans des attributs de balises HTML, il faut s'assurer de toujours utiliser des guillemets autour des attributs. ([[17|https://medium.com/codelighthouse/xss-what-it-is-how-it-works-and-how-to-prevent-it-454629e3a0da]])
+4. Il est également possible d'utiliser une bibliothèque de codage de sécurité. Pour de nombreux langages et frameworks, il existe des bibliothèques de codage de sécurité qui peuvent aider à prévenir les XSS. Par exemple, l'OWASP propose une telle bibliothèque pour Java. ([[17|https://medium.com/codelighthouse/xss-what-it-is-how-it-works-and-how-to-prevent-it-454629e3a0da]])
+5. Et enfin, on peut utiliser un pare-feu d'application Web. Cela peut sembler exagéré, mais il existe des pare-feu d'applications Web conçus pour prévenir spécifiquement les attaques Web courantes telles que les XSS et les injections SQL. L'utilisation d'un pare-feu d'application Web (WAF) n'est pas nécessaire pour la plupart des applications, mais pour les applications qui nécessitent une sécurité renforcée, ils peuvent constituer une ressource importante. ([[17|https://medium.com/codelighthouse/xss-what-it-is-how-it-works-and-how-to-prevent-it-454629e3a0da]])
+
+</pre>
+
+##### HTTPS
+
+> L'HyperText Transfer Protocol Secure (protocole de transfert hypertextuel sécurisé) est la combinaison du HTTP avec une couche de chiffrement comme SSL ou TLS, où ces derniers permettent donc de crypter les données. <br>
+HTTPS permet au visiteur de vérifier l'identité du site web auquel il accède, grâce à un certificat d'authentification émis par une autorité tierce, réputée fiable (et faisant généralement partie de la liste blanche des navigateurs internet). Il garantit théoriquement la confidentialité et l'intégrité des données envoyées par l'utilisateur (notamment des informations entrées dans les formulaires) et reçues du serveur. Il peut permettre de valider l'identité du visiteur, si celui-ci utilise également un certificat d'authentification client. ([[a|https://fr.wikipedia.org/wiki/HyperText_Transfer_Protocol_Secure]])
+
 
 ## Justification et contre-mesures mises
 #### Pour DNS INTERNE
