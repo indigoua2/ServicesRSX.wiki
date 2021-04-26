@@ -7,7 +7,7 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 ### Fonctionnalités qui fonctionnent :
 
 <details>
-<summary>Voir plus</summary><br>
+<summary>Voir plus</summary>
 
 - [x] Installer Apache avec php5 (module PHP), php5-dev (fichiers de développements nécessaires pour certains modules), php5-gd (librairie GD, pour manipuler les images) et apache2-utils (quelques utilitaires)[*](http://fabienveyrat.fr/serveur/configurer-serveur-web-debian/)
 
