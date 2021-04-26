@@ -191,7 +191,7 @@ RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [END,NE,R=permanent]
 </VirtualHost>
 ```
 Cette étape, nous permet de créer ce site web mais il ne sera fonctionnel que en HTTP, ce qui veut dire que ce n'est pas du tout sécurisée.
-Pour rendre ce site en HTTPS et donc, sécurité, la création d'un fichier `exemple-ssl.conf` et d'ajouter les lignes suivantes : 
+Pour rendre ce site en HTTPS et donc, sécurisé, la création d'un fichier `exemple-ssl.conf` est nécessaire et d'ajouter les lignes suivantes : 
 
 ```shell
 <IfModule mod_ssl.c>
