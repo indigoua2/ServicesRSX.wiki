@@ -19,7 +19,7 @@ Le **déni de service** consiste à inonder le serveur de requêtes afin de le r
 
 **L'injection SQL** est une vulnérabilité qui permet à l'attaquant d'envoyer ou d'"injecter" des instructions SQL de manière malveillante et malencontreuse dans le code SQL programmé pour la manipulation de la base de données, ce qui mettrait en danger toutes les données stockées. L'objectif de cette attaque est de pouvoir modifier le comportement de nos requêtes par le biais de paramètres indésirables, ce qui permet de falsifier des identités, d'obtenir et de divulguer des informations de la base de données.
 
-**Cross-Site Scripting (XSS)**, il s'agit d'une vulnérabilité ou, plutôt, d'un ensemble de vulnérabilités, qui permettent, en utilisant les paramètres d'entrée de l'application, de modifier et d'ajouter du code à celle-ci.
+Le **CROSS-SITE SCRIPTING** (XSS). L'objectif est d'injecter du contenu dans une page qui corrompt le navigateur de la cible. Le pirate peut ainsi modifier la page web selon ses envies, voler des informations sur les cookies, récupérer des données sensibles ou y injecter un code malveillant dans le but, par exemple, de contrôler l’ordinateur de sa victime à distance. ([[8|https://www.pandasecurity.com/fr/mediacenter/malware/attaques-informatiques-courantes/]]) Le concept est donc d'inciter une application à envoyer un script malveillant par le biais du navigateur, qui croit que ce script provient d'un site web de confiance. Chaque fois qu'un utilisateur final accède à la page concernée, son navigateur télécharge et exécute le script malveillant comme s'il faisait partie de la page. Dans la majorité des attaques XSS, l'attaquant tente de détourner la session de l'utilisateur en volant ses cookies et ses jetons de session, ou profite de l'occasion pour diffuser des logiciels malveillants et des scripts malveillants. ([[9|https://www.checkmarx.com/blog/3-ways-prevent-xss/]])
 
 > Ces vulnérabilités se trouvent sur le serveur, mais sont destinées à attaquer le client.
 
@@ -29,13 +29,15 @@ Lors de la navigation sur des pages **HTTP**, toutes les informations échangée
 
 Une page HTTP ne chiffre pas le contenu. Tout ce qui est envoyé est exposé à l'interception par des intrus disposant des connaissances nécessaires. Logiquement, cela affecte notre vie privée et notre sécurité.
 
+L'usurpation d’identité numérique, appelée **CYBERSQUAT** ([[6|https://www.generali.fr/entreprise/risque-numerique-fiches-pratiques/6-securite-site-web/]]) est l'enregistrement, le trafic ou l'utilisation d'un nom de domaine Internet avec l'intention de mauvaise foi de profiter de l'achalandage d'une marque appartenant à quelqu'un d'autre. Le cybersquatteur propose ensuite de vendre le domaine à la personne ou à la société propriétaire d'une marque commerciale contenue dans le nom à un prix exagéré. ([[7|https://en.wikipedia.org/wiki/Cybersquatting]])
 
 L'attaque **DDOS**, ou Déni de services est également un attaque que l'on peut retrouver à l'encontre des sites web. Le but de cette attaque est de rendre indisponible un service web en le surchargeant, soit en saturant sa bande passante, soit en épuisant ses ressources en lançant un très grand nombre de sessions, de requêtes, de traitements … Le site pourrait également servir de serveur de rebond pour attaquer la véritable cible, le site sera alors également impacté. 
-</details>
+Les attaques peuvent être effectuées de plusieurs manières différentes. Les botnets, qui sont de vastes réseaux d'ordinateurs, sont souvent utilisés pour mener des attaques DDoS. Ils sont généralement composés d'ordinateurs compromis (par exemple, des IoT, des serveurs, des stations de travail, des routeurs, ...) qui sont contrôlés par un serveur central. Les attaques DDoS peuvent également provenir de dizaines de milliers d'ordinateurs en réseau qui ne sont pas compromis. Au contraire, ils sont mal configurés ou simplement incités à participer à un botnet, alors qu'ils fonctionnent normalement. 
 
 ## Contre-mesures possibles pour sécuriser les services
 
-#### Justification et contre-mesures mises en place pour DNS INTERNE
+## Justification et contre-mesures mises
+#### Pour DNS INTERNE
 Avant tout et pour éviter des grands risques, nous avons décidé de séparer la répartition des serveurs en deux zones. Une zone **INTERNE** contenant tous les services qui ne doivent être accessible que depuis "l'intérieur" et cela nous permet de paramétrer des restrictions/autorisations des requêtes. Ceci nous évitera d'avoir des requêtes de n'importe quel client venant de n'importe quel réseau. 
 
    > La différenciation du DNS Interne et Externe est indispensable !
@@ -74,7 +76,7 @@ Lorsque l'on possède un serveur DNS unique, il est également important de n'au
 allow-transfer { none; };
 ```
 
-#### Justification et contre-mesures mises en place pour la page ERP
+#### Pour la page ERP
 
 Plusieurs éléments ont été mis en place afin d'assurer la sécurité de notre service web. Cela va de scripts complets implémentés à de simples instructions placées dans les fichiers de configuration.
 
