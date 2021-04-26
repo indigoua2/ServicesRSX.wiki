@@ -28,8 +28,7 @@ EXPOSE 53/udp 53/tcp
 
 ## Explication d'un docker-compose
 
-
-Docker Compose est un outil qui permet de décrire et gérer (en ligne de commande) plusieurs conteneurs comme un ensemble de services inter-connectés. Le fichier dans le quel sont écrit les instructions est de type YAML (.yml).
+**Docker Compose** est un outil qui permet de décrire et gérer (en ligne de commande) plusieurs conteneurs comme un ensemble de services inter-connectés. Le fichier dans le quel sont écrit les instructions est de type YAML (.yml).
 Pour mieux illustrer mes explications, j'ai décidé de prendre une partie du docker-compose consacrée au DNS public.
 
 * La première ligne que nous retrouvons dans un docker-compose est l'instruction `version`, qui représente la version de la syntaxe du fichier docker-compose.
@@ -37,15 +36,15 @@ Pour mieux illustrer mes explications, j'ai décidé de prendre une partie du do
 version: "2"
 ```
 
-* Ensuite nous définissons l’ensemble des services à exécuter grâce à la commande `services`. Pour chaque service, la structure est identique. Nous commençons par déclarer le `nom du service` (_soa-ext_) à démarrer. Le contenu de chaque service décrit comment Docker doit démarrer les conteneurs pour ces services.
+* Ensuite nous définissons l’ensemble des services à exécuter grâce à la commande `services`. Pour chaque service, la structure est identique. Nous commençons par déclarer le `nom du service` (_soa-ext ci-dessous_) à démarrer. Le contenu de chaque service décrit comment Docker doit démarrer le conteneur pour ce service.
     * La première ligne du service consiste à préciser, via l'instruction `build`, le dossier sur lequel le container et l’image vont se baser pour se construire. 
-    * La commande `ports` permet de définir les différents ports qui seront exposés sur le container.
-    * La commande `network` permet de définir les différentes informations concernant le réseau du service.
-        * En dessous de network, le `nom du sous-réseau` auquel le service appartient est précisé (_dmz_). Ce nom de sous-réseau devra être défini par la suite (voir ci-dessous).
-            * et en dessous de celui-ci, l’adresse du container est précisée via la commande `ipv4_address`.
-    * Ensuite, les volumes du service sont définis grâce à la commande `volumes`. Les volumes vont permettre de sauvegarder et faire persister les données et de les partager entre les conteneurs. Les volumes sont donc des répertoires ou des fichiers qui se trouvent en dehors de Docker et qui existent comme des répertoires et des fichiers normaux sur le système de fichiers hôte. Si un changement est fait dans un des fichiers précisé dans les volumes, il suffit simplement de relancer le container ; il n'est pas nécessaire de tout effacer (les containers et les images) et tout redémarrer.
+    * L'instruction `ports` permet de définir les différents ports qui seront exposés sur le container.
+    * L'instruction `network` permet, quant à elle, de préciser les différentes informations concernant le réseau du service.
+        * En dessous de network, le `nom du sous-réseau` (_dmz ci-dessous_) auquel le service appartient est précisé. Ce nom de sous-réseau devra être défini par la suite (voir networks ci-dessous).
+            * Dans celui-ci, l’adresse du container est précisée, via l'instruction `ipv4_address`.
+    * Ensuite, les volumes du service sont définis grâce à l'instruction `volumes`. Les volumes vont permettre de sauvegarder et faire persister les données, et de les partager entre les conteneurs. Les volumes sont donc des répertoires ou des fichiers qui se trouvent en dehors de Docker et qui existent comme des répertoires et des fichiers normaux sur le système de fichiers hôte. Si un changement est fait dans un des fichiers précisé dans les volumes, il suffit simplement de relancer le container ; il n'est pas nécessaire de tout effacer (les containers et les images) et tout redémarrer.
     * Après ça, le nom du container est précisé avec la commande `container_name`.
-    * Et enfin, il est également possible, via l'instruction `command`, de préciser des commandes qui doivent être lancées lors du démarrage du service. 
+    * Et enfin, il est également possible, via l'instruction `command`, de spécifier des commandes qui seront lancées lors du démarrage du service. 
 ```yml
 services:
   soa-ext:
@@ -64,18 +63,15 @@ services:
     command: "named -c /etc/bind/named.conf -g"
 ```
 
-* Après la déclaration des différents services, il est ensuite nécessaire de définir les différents réseaux existants, et ce via la commande `networks`.
-    * Pour définir un réseau, on commence par lui donner un `nom` (_dmz_). Ce nom est donc l'étiquette de la section des réseaux, afin qu'elle soit par la suite accessible dans la section des services. 
-    * Ensuite, nous écrivons la commande `ipam`, qui permet de. 
-IPAM est le nom de la section de configuration.
-IPAM est un acronyme qui signifie "IP Address Management".
-Nous pouvons également voir que l'IPAM configuré est utilisé pour configurer le réseau et que tous les conteneurs de ce réseau auront une adresse IP dans ce sous-réseau.
-    * Dans celle-ci, nous précisons la commande `driver` qui permet de. Dans cet exemple, le pilote de réseau utilisé dans la mise à disposition est "overlay", qui fournit une connectivité réseau multi-hôtes et l'équipe informatique du réseau peut utiliser les paramètres IPAM préférés pour ce réseau.
+* Après la déclaration des différents services, il est ensuite nécessaire de définir les différents réseaux existants, et ce via l'instruction `networks`.
+    * Pour définir un réseau, on commence par lui donner un `nom` (_dmz ci-dessous_). Ce nom est donc l'étiquette de la section des réseaux, afin qu'elle soit accessible dans la section des services (voir networks ci-dessus). 
+    * Ensuite, nous écrivons l'instruction `ipam` (IP Address Management), qui est utilisée pour configurer le réseau et que tous les conteneurs de ce réseau auront une adresse IP dans ce sous-réseau. 
+    * Dans cette dernière, nous précisons l'instruction `driver` qui permet de. 
+Dans cet exemple, le pilote de réseau utilisé dans la mise à disposition est "overlay", qui fournit une connectivité réseau multi-hôtes et l'équipe informatique du réseau peut utiliser les paramètres IPAM préférés pour ce réseau.
     * Ensuite, la commande `config` va permettre de.
     * Et pour finir, On définit donc le `subnet`, et ensuite sa `gateway`.
 ```yml
 networks:
-
   dmz:
       ipam:
           driver: default
