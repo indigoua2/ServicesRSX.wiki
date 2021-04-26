@@ -172,9 +172,7 @@ L'utilisateur que nous utilisons pour nous connecter à la base de données à p
 L'étape la plus importante afin de sécuriser notre site web en interne est de notre mettre en place l'HTTPS.
 Pour ce faire, nous avons utilisé le module mode_ssl.c, qui permet une cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). Ce module assure la prise en charge de SSL v3 et TLS v1.x pour le serveur HTTP Apache. Il s'appuie sur OpenSSL pour fournir le moteur de cryptographie.([[18|https://httpd.apache.org/docs/current/mod/mod_ssl.html]])
 
-Tout premièrement, un contrat SSL est généré grâce à blabla.
-
-Ensuite, nous avons écrit les instructions permettant de préciser le chemin du contrat SSL généré ci_dessus :
+Nous avons écrit les instructions permettant de préciser le chemin du contrat SSL généré ci_dessus :
 ```shell
 SSLEngine on
 SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
