@@ -14,6 +14,8 @@ Le **déni de service** consiste à inonder le serveur de requêtes afin de le r
  
    > Une attaque DDoS réussie contre un serveur DNS peut provoquer une panne, ce qui rend les utilisateurs incapables de naviguer sur le Web (entre autres).
 
+Le **cache poisoning** est le fait de faire croire à un serveur DNS qu’il reçoit une réponse valide à une requête qu’il effectue, alors qu’elle est frauduleuse. Cette attaque permet notamment la redirection d’un utilisateur vers un faux site ou une application malveillante.[*](https://www.futura-sciences.com/tech/definitions/informatique-cache-poisoning-2103/)
+
 
 #### Risque pour le site web
 
@@ -35,6 +37,12 @@ L'attaque **DDOS**, ou Déni de services est également un attaque que l'on peut
 Les attaques peuvent être effectuées de plusieurs manières différentes. Les botnets, qui sont de vastes réseaux d'ordinateurs, sont souvent utilisés pour mener des attaques DDoS. Ils sont généralement composés d'ordinateurs compromis (par exemple, des IoT, des serveurs, des stations de travail, des routeurs, ...) qui sont contrôlés par un serveur central. Les attaques DDoS peuvent également provenir de dizaines de milliers d'ordinateurs en réseau qui ne sont pas compromis. Au contraire, ils sont mal configurés ou simplement incités à participer à un botnet, alors qu'ils fonctionnent normalement. 
 
 ## Contre-mesures possibles pour sécuriser les services
+
+Afin d'empêcher un pirate d'obtenir des informations sur notre version de Bind et en connaître les failles, il est nécessaire de masquer celle-ci.
+
+Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones.
+
+Afin d'éviter le cache poisoning, l'utilisation de **DNSSEC** est nécessaire. Ce service va sécuriser l'authenticité des réponses DNS. Lorsque le navigateur envoie une requête, celle-ci revient avec une clef d'authentification qui atteste que l'IP renvoyée est la bonne. C'est une signature cryptographique des enregistrement DNS.[*](https://www.ovh.com/fr/domaines/service_dnssec.xml) L'utilisateur aura alors la certitude qu'il accède au bon site lorsqu'il reçoit une IP validée par DNSSEC.
 
 ## Justification et contre-mesures mises
 #### Pour DNS INTERNE
@@ -74,6 +82,13 @@ version "Inconnu";
 Lorsque l'on possède un serveur DNS unique, il est également important de n'autoriser aucun transfert de zone de façon à ce qu'aucun autre serveur inconnu puisse lire nos fichiers de zones. On modifie également le fichier **named.conf.options** :_
 ``` 
 allow-transfer { none; };
+```
+
+Comme indiqué plus haut, l'utilisation de DNSSEC est nécessaire afin d'empêcher le cache poisoning et de protéger les données DNS. Nous retrouvons donc dans le fichier named.conf la mise en place de DNSSEC avec les lignes, il faut savoir que le paramètre auto fait que DNSsec utilisera les clés intégrées de Bind :
+
+```
+dnssec-enable yes;
+dnssec-validation auto;
 ```
 
 #### Pour la page ERP
