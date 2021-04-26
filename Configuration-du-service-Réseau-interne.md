@@ -67,18 +67,16 @@ Le **_SOA-INTERNE_** se situe en zone interne. <br><br>
 Il contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
 
 
-```shell	
+```php	
 options {
-	#Le serveur écoute les requêtes depuis n'importe quelle interface en IPv6
-	listen-on-v6 { any; };
+	listen-on-v6 { any; }; #Le serveur écoute les requêtes depuis n'importe quelle interface en IPv6
 	#Le serveur écoute les requêtes uniquement depuis les 2 interfaces précisées ci-dessous
 	listen-on { 
 		127.0.0.1;
 		172.16.0.2;
 	};
 
-	#Le serveur refuse la récursion par raison de sécurité
-	recursion no;
+	recursion no; #Le serveur refuse la récursion par raison de sécurité
 			
 	#Autorise uniquement les requêtes depuis le réseau interne
 	allow-query  {
@@ -107,18 +105,17 @@ zone "0.16.172.in-addr.arpa" {
 ### Fichiers de zones
 Dans un premier temps, nous avons crée le fichier de zone `intranet.ephec-ti.be`.
 
-
-```shell
+```arpa
 $ORIGIN intranet.ephec-ti.be.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     contact.l2-1.ephec-ti.be. (
-                                2001062501 # ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
-                                21600      # ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (6)
-                                3600       # ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (6)
-                                604800     # ; si le NS maître n'a pas répondu à une requête de rafraîchissement avant que la durée précisée (ici 1 semaine), le NS esclave ne répond plus en tant qu'autorité pour les requêtes lié à cet espace de nom (6)
-                                86400 )    # ; demande que d'autres NS mettent en cache les informations pour cette zone pendant au moins la durée (ici 1 jour) (6)
+                                2001062501 ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
+                                21600      ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (6)
+                                3600       ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (6)
+                                604800     ; si le NS maître n'a pas répondu à une requête de rafraîchissement avant que la durée précisée (ici 1 semaine), le NS esclave ne répond plus en tant qu'autorité pour les requêtes lié à cet espace de nom (6)
+                                86400 )    ; demande que d'autres NS mettent en cache les informations pour cette zone pendant au moins la durée (ici 1 jour) (6)
 
-@                IN     NS       ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
+@                IN     NS       ns.intranet.ephec-ti.be. ; représente le serveur dns de la zone
 
 resolv  IN      A               172.16.0.1
 ns      IN      A               172.16.0.2
@@ -129,17 +126,17 @@ db	IN      A	        172.16.0.4
 
 Ensuite, nous avons créé la zone reverse, appelée `0.16.172.in-addr.arpa`.
 
-```shell
+```arpa
 $ORIGIN 0.16.172.in-addr.arpa.
 $TTL 86400
 @               IN     SOA      ns.intranet.ephec-ti.be.     contact.l2-1.ephec-ti.be. (
-                                2001062501 # ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
-                                21600      # ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (1)
-                                3600       # ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (1)
-                                604800     # ; si le NS maître n'a pas répondu à une requête de rafraîchissement avant que la durée précisée (ici 1 semaine), le NS esclave ne répond plus en tant qu'autorité pour les requêtes lié à cet espace de nom (1)
-                                86400 )    # ; demande que d'autres NS mettent en cache les informations pour cette zone pendant au moins la durée (ici 1 jour) (1)
+                                2001062501 ; numéro qui permet au serveur de vérifier que le contenu du fichier est à jour
+                                21600      ; temps que le NS esclave doit attendre avant de demander au NS maître si il y a eu des changements dans la zone (ici après 6 heures) (1)
+                                3600       ; temps que le NS esclave doit attendre avant d'émettre une autre requête de rafraîchissement, au cas où le NS maître ne répondrait pas (ici après 1 heure) (1)
+                                604800     ; si le NS maître n'a pas répondu à une requête de rafraîchissement avant que la durée précisée (ici 1 semaine), le NS esclave ne répond plus en tant qu'autorité pour les requêtes lié à cet espace de nom (1)
+                                86400 )    ; demande que d'autres NS mettent en cache les informations pour cette zone pendant au moins la durée (ici 1 jour) (1)
 
-@       IN     NS     	ns.intranet.ephec-ti.be. # ; représente le serveur dns de la zone
+@       IN     NS     	ns.intranet.ephec-ti.be. ; représente le serveur dns de la zone
 
 1		PTR		resolv.intranet.ephec-ti.be.
 2		PTR		ns.intranet.ephec-ti.be.
@@ -161,39 +158,38 @@ Il ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la 
 
 Dans `named.conf`, DANS la section "options", il faut modifier les lignes suivantes :
 
-```shell
-	#adresses ip autorisées à envoyer des requêtes récursives
-	allow-recursion {
-		127.0.0.1/32;
-		172.16.0.0/24;
-		192.168.1.0/24;
-		192.168.2.0/24;
-		192.168.3.0/24;
-		192.168.4.0/24;
-		192.168.5.0/24;
-	};
+```php
+# Adresses ip autorisées à envoyer des requêtes récursives
+allow-recursion {
+	127.0.0.1/32;
+	172.16.0.0/24;
+	192.168.1.0/24;
+	192.168.2.0/24;
+	192.168.3.0/24;
+	192.168.4.0/24;
+	192.168.5.0/24;
+};
 
-	#configure sur quelles adresses (IPv4 et IPv6) et port(s) écouter les requêtes
-	listen-on { 
-		127.0.0.1; 
-		172.16.0.1; 
-	}; 
-	listen-on port 53 {any;};
-	listen-on-v6 { none; };
-
+# Configure sur quelles adresses (IPv4 et IPv6) et port(s) écouter les requêtes
+listen-on { 
+	127.0.0.1; 
+	172.16.0.1; 
+}; 
+listen-on port 53 {any;};
+listen-on-v6 { none; };
 ```
 
 Dans `named.conf`, APRES la section "options", il faut ajouter les lignes suivantes :
 
-```shell
-#Zone interne ==> Envoie requete au SOA
+```php
+# Zone interne ==> Envoie requete au SOA
 zone "intranet.ephec-ti.be" {
 	type forward; #Type de dns
 	forwarders {172.16.0.2;}; #Adresse à laquelle il transmet ses requêtes
 	forward only; #Le serveur ne transfère que les requêtes DNS (2)
 };
 
-#Zone reverse ==> Envoie la requete inverse au SOA  
+# Zone reverse ==> Envoie la requete inverse au SOA  
 zone "0.16.172.in-addr.arpa" {                                                                  
         type forward;                                                                   
         forwarders {172.16.0.2;};                                                      
@@ -215,7 +211,7 @@ Elle comporte un unique fichier `db.sql`, que nous avons créé. Celui-ci contie
 Il faut donc y écrire les lignes suivantes ;
 
 
-```shell
+```sql
 #Création des différents (5) utilisateurs qui pourront accéder à la DB (on ne voit ici que la structure utilisée, par soucis de sécurité on ne voit pas les informations confidentielles)
 CREATE USER 'username'@'address' IDENTIFIED BY 'password';
 
@@ -240,7 +236,6 @@ INSERT INTO jeux (nom_jeu, prix)
 VALUES ("cheval en bois", 32.50),
        ("guitarre", 43.00),
        ("arc a fleches", 9.99);
-
 ```
 
 </details>
@@ -254,7 +249,7 @@ VALUES ("cheval en bois", 32.50),
 Le **_ERP_** se situe, tout comme les autres services ci-dessus, en zone interne. <br><br>
 Elle contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
-```shell
+```php
 Mutex file:${APACHE_LOCK_DIR} default #Stockage du fichier de verouillage de sérialisation de l'acceptation sur un disque local
 PidFile ${APACHE_PID_FILE} #Fichier dans lequel le serveur doit enregistrer son n° d'identification de processus quand il démarre (doit être défini dans le fichier /etc/apache2/envvars)
 Timeout 300 #Nombre de secondes avant le dépassement du délai de réception et d'envoi
@@ -314,7 +309,7 @@ IncludeOptional sites-enabled/*.conf #Inclut les configurations des hôtes virtu
 
 Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préciser différentes informations importantes.
 
-```shell
+```php
 #Permet le Virtual Hosting
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (3)
     ServerAdmin c.sacre@students.ephec.be
@@ -357,8 +352,7 @@ Ensuite, nous avons créé le fichier  `intranet.conf`. Celui-ci permet de préc
 
 Et pour finir, nous avons créé le fichier  `index.php`. Celui dernier représente la page qui sera renvoyée aux personnes qui veulent accéder au site intranet. Cette page html utilise le php pour aller chercher des données dans la base de données **_DB_** de la zone interne.
 
-```shell
-  
+```php
 <?php
 	$connexion = mysqli_connect('ip', 'username', 'password', 'db_wt') or die('Erreur de connexion');
 	#Précise l'ip sur laquelle aller chercher la DB + le port si nécessaire, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
