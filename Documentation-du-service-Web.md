@@ -279,6 +279,12 @@ apache2# systemctl reload apache2
 
 En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `error.log` et le fichier `access.log` se trouvant tout les deux dans le répertoire `var/log/apache2/`.
 
+`error.log`
+> C'est l'endroit où Apache envoie des informations de diagnostic et enregistre les erreurs qu'il rencontre lors du traitement des demandes. C'est le premier endroit à consulter lorsqu'un problème survient au démarrage du serveur ou dans son fonctionnement, car il contient souvent des détails sur ce qui n'a pas fonctionné et sur la façon de le résoudre.
+
+`access.log`
+> Les access.log d'Apache stockent des informations sur les événements qui se sont produits sur votre serveur web Apache. Par exemple, lorsqu'une personne visite votre site web, un log est enregistré et stocké pour fournir à l'administrateur du serveur web Apache des informations telles que l'adresse IP du visiteur, les pages qu'il a consultées, les codes d'état, le navigateur utilisé, etc...
+
 ### ERREURS FRÉQUENTES
 
 Plusieurs erreurs peuvent provoquer que notre service WEB ne marche pas / plus, voici une liste non-exhaustive.
