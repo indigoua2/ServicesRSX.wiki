@@ -51,7 +51,7 @@ sudo fail2ban-client status
 Pour l'installation il suffit de télécharger le [script ufw](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/ufw.sh) et ensuite d'utiliser la commande ``` sudo ./ufw.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
 1. Installation d'UFW
 2. Configuration (autorisation du trafic sortant, refus du trafic entrant)
-3. Autoriser les différents ports utilisés (si tous les ports sont autorisés il y aura une plus grande vulnérabilité)
+3. Autoriser les différents ports utilisés (si tous les ports sont autorisés il y aura une plus grande vulnérabilité) : IMAP, SMTP, DNS, SSH, HTTPS, 
 4. Refus de l'_http_
 5. Activation d'UFW
 6. Affichage du statut (actif ou inactif)
