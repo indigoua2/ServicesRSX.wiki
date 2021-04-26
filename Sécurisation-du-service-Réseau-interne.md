@@ -192,3 +192,6 @@ Elle permet d'attribuer les permissions aux différents utilisateurs. Dans notre
 Une autre solution de sécurité pour la base de données est la mise en place de mots de passe forts. Pour l'instant, ils restent assez simples, afin de faciliter l'implémentation, mais il est prévu de mettre en place des mots de passe forts, et différents pour chaque utilisateur.
 
 </details>
+
+
+> Une bonne configuration du firewall est requise, pour voir plus d'information concernant le firewall :  [UFW et Fail2ban](https://github.com/indigoua2/ServicesRSX/wiki/S%C3%A9curisation-du-prototype)
