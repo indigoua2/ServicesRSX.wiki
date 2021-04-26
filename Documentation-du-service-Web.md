@@ -122,7 +122,7 @@ Pour la page `b2b.l2-1.ephec-ti.be`, il suffit de réaliser les mêmes étapes q
 Dynamique veut simplement dire qu'elle fait appel à une DB.
 
 Pour ce faire, nous avons créer un fichier `b2b.php` ayant les caractéristiques : 
-```shell
+```php
 <?php
 	$connexion = mysqli_connect('51.210.44.174:3306', 'wtl2-1', 'vps-ikram', 'db_wt') or die('Erreur de connexion');
 
@@ -153,10 +153,8 @@ Sinon, pour le reste des étapes, veuillez regarder les étapes de [Page Statiqu
 
 ## Rajout / modification d'éléments pour ce service
 
-Pour ajouter des nouveaux RR pour ce service, il suffit d'aller modifier le fichier `l2-1.ephec-ti.be` du SOA (c'est bien la zone externe).
-
-Par exemple, l'ajout d'un nouveau site web `www.exemple.ephec-ti.be`, il suffit de créer un premier fichier `index.html` contenant la page que vous souhaitez afficher. Par exemple : 
-```shell
+Par exemple, pour ajouter le nouveau site web `www.exemple.ephec-ti.be`, il suffit de créer un premier fichier `index.html` contenant la page que vous souhaitez afficher. Par exemple : 
+```html
 <html>
    <head>
    </head>
