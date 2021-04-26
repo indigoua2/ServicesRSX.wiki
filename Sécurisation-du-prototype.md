@@ -24,13 +24,13 @@ Afin de sécuriser nos 3 VPS et empêcher toute intrusion, nous y avons install�
 Nous avons décidé, pour faciliter la tâche, de créer un script shell que nous exécuterons par la suite.
 
 ### Fail2Ban
-Pour l'installation il suffit de télécharger le [script fail2ban](https://github.com/clementinesacre/AdminReseauxII/blob/main/Scripts/f2b.sh) et ensuite d'utiliser la commande ``` sudo ./f2b.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
+Pour l'installation il suffit de télécharger le [script fail2ban](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/f2b.sh) et ensuite d'utiliser la commande ``` sudo ./f2b.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
 1. Installation de Fail2ban
 2. Activation
 3. Vérification des statuts (affiche les prisons)
 
 ### UFW
-Pour l'installation il suffit de télécharger le [script ufw](https://github.com/clementinesacre/AdminReseauxII/blob/main/Scripts/ufw.sh) et ensuite d'utiliser la commande ``` sudo ./ufw.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
+Pour l'installation il suffit de télécharger le [script ufw](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/ufw.sh) et ensuite d'utiliser la commande ``` sudo ./ufw.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
 1. Installation d'UFW
 2. Configuration (autorisation du trafic sortant, refus du trafic entrant)
 3. Autoriser les différents ports utilisés (si tous les ports sont autorisés il y aura une plus grande vulnérabilité)
