@@ -14,6 +14,18 @@ Un Dockerfile est un document contenant des instructions pouvant être utilisée
  
 Pour indiquer un commentaire dans un Dockerfile, vous devez utiliser **#** en début de ligne. Ces lignes seront ignorées au moment de l’exécution des commandes du Dockerfile.
 
+```shell
+FROM ubuntu:latest
+
+RUN apt-get update && apt-get install -y bind9
+RUN apt-get install -y dnsutils net-tools iputils-ping 
+
+WORKDIR /etc/bind
+COPY named.conf /etc/bind/named.conf
+
+EXPOSE 53/udp 53/tcp
+```
+
 ## Explication d'un docker-compose
 Coming soon
 
