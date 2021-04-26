@@ -65,11 +65,10 @@ services:
 
 * Après la déclaration des différents services, il est ensuite nécessaire de définir les différents réseaux existants, et ce via l'instruction `networks`.
     * Pour définir un réseau, on commence par lui donner un `nom` (_dmz ci-dessous_). Ce nom est donc l'étiquette de la section des réseaux, afin qu'elle soit accessible dans la section des services (voir networks ci-dessus). 
-    * Ensuite, nous écrivons l'instruction `ipam` (IP Address Management), qui est utilisée pour configurer le réseau et que tous les conteneurs de ce réseau auront une adresse IP dans ce sous-réseau. 
-    * Dans cette dernière, nous précisons l'instruction `driver` qui permet de. 
-Dans cet exemple, le pilote de réseau utilisé dans la mise à disposition est "overlay", qui fournit une connectivité réseau multi-hôtes et l'équipe informatique du réseau peut utiliser les paramètres IPAM préférés pour ce réseau.
-    * Ensuite, la commande `config` va permettre de.
-    * Et pour finir, On définit donc le `subnet`, et ensuite sa `gateway`.
+    * Ensuite, nous écrivons l'instruction `ipam` (IP Address Management), qui est utilisée pour configurer le réseau et tous les conteneurs de ce réseau auront une adresse IP dans ce sous-réseau. 
+    * Dans cette dernière, nous précisons l'instruction `driver` qui permet de préciser des pilotes de réseau personnalisés (_celui par défaut ci-dessous_).
+    * Ensuite, la commande `config` va permettre de définir les informations relatives aux IP.
+        * Dans celle-ci, nous définissons donc le `subnet` et sa `gateway`.
 ```yml
 networks:
   dmz:
@@ -84,6 +83,7 @@ networks:
 ([[2|https://riptutorial.com/docker-compose]])
 ([[3|https://blog.container-solutions.com/understanding-volumes-docker]])
 ([[4|https://www.docker.com/blog/docker-networking-design-philosophy/]])
+([[5|https://docs.docker.com/compose/networking/]])
 
 
 ## Différentes commandes possibles[*](https://www.digitalocean.com/community/tutorials/docker-explicado-como-crear-contenedores-de-docker-corriendo-en-memcached-es)
