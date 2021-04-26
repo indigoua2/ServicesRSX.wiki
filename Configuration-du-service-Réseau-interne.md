@@ -29,7 +29,7 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 ### Fonctionnalités qui ne fonctionnent pas :
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 - [x] **Fonctionnalité "résolveur" au 21-03-2021** : répond bien au "dig ns.intranet.ephec-ti.be" mais pas au "dig 172.168.0.2". <br>
 **Pistes suivies** : Chercher des fautes de syntaxe dans les différents fichiers (de zones et de configuration du résolveur et du soa interne)
@@ -61,7 +61,7 @@ Les fichiers de configuration pour le service _Réseau interne_ sont organisés 
 ### Fichiers pour le SOA-INTERNE
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 Le **_SOA-INTERNE_** se situe en zone interne. <br><br>
 Il contient d'abord un premier fichier `named.conf`. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour le serveur. Ce fichier permet également de déclarer les nouvelles zones pour lesquelles le serveur fait autorité. Il faut donc y ajouter/modifier les lignes suivantes ;
@@ -151,7 +151,7 @@ $TTL 86400
 ### Fichiers pour le RESOLVER
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 Le **_RESOLVER_** se situe également en zone interne. <br><br>
 Il ne contient qu'un seul fichier, nommé `named.conf`. Sa configuration est la suivante : 
@@ -204,7 +204,7 @@ zone "0.16.172.in-addr.arpa" {
 ### Fichiers pour la DB
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 La **_DB_** se place également en zone interne. <br><br>
 Elle comporte un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans la DB.
@@ -244,7 +244,7 @@ VALUES ("cheval en bois", 32.50),
 ### Fichiers pour le ERP
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 Le **_ERP_** se situe, tout comme les autres services ci-dessus, en zone interne. <br><br>
 Elle contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
