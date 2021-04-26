@@ -7,7 +7,7 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 ### Fonctionnalités qui fonctionnent :
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 - [x] Installer Apache avec php5 (module PHP), php5-dev (fichiers de développements nécessaires pour certains modules), php5-gd (librairie GD, pour manipuler les images) et apache2-utils (quelques utilitaires)[*](http://fabienveyrat.fr/serveur/configurer-serveur-web-debian/)
 
@@ -24,9 +24,9 @@ Cette page parle des différentes fonctionnalités configurées (cfr [[étapes|h
 ### Fonctionnalités qui ne fonctionnent pas :
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
-_rien_ 
+- [ ] Fonctionnalité HTTPS au 19-04-2021 : nous n'arrivons pas à utiliser Let's encrypt sur Apache, des erreurs se génèrent à chaque tentative.
 
 </details>
 
@@ -51,12 +51,12 @@ Les fichiers de configuration pour le service _Web_ sont organisés de la maniè
 ### Fichiers pour le WEB
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
 Le **_WEB_** est configuré dans la DMZ. <br><br>
 Il contient d'abord un premier fichier `apache2.conf`. Il s'agit du principal fichier de configuration du serveur Apache. Il contient les directives de configuration qui donnent au serveur ses instructions. Il provient de cette [[page-ci|https://gist.github.com/Zeokat/3b5c1273a7da48e1ad94]]. 
 
-```shell
+```php
 Mutex file:${APACHE_LOCK_DIR} default #Stockage du fichier de verouillage de sérialisation de l'acceptation sur un disque local
 PidFile ${APACHE_PID_FILE} #Fichier dans lequel le serveur doit enregistrer son n° d'identification de processus quand il démarre (doit être défini dans le fichier /etc/apache2/envvars)
 Timeout 300 #Nombre de secondes avant le dépassement du délai de réception et d'envoi
@@ -116,7 +116,7 @@ IncludeOptional sites-enabled/*.conf #Inclut les configurations des hôtes virtu
 
 Ensuite, le second fichier qu'on retrouve est le `b2b.conf`. Celui-ci permet de définir des instructions concernant le site web *b2b.ephec-ti.be*.
 
-```shell	
+```php	
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
 	ServerAdmin c.sacre@students.ephec.be
 	ServerName b2b.l2-1.ephec-ti.be
@@ -144,7 +144,7 @@ Ensuite, le second fichier qu'on retrouve est le `b2b.conf`. Celui-ci permet de 
 
 Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML qui sera renvoyée lorsque les utilisateurs joindront le site *b2b.ephec-ti.be*. Le HTML contient du PHP afin de pouvoir aller chercher dynamiquement des données dans la base de données, qui se trouve dans la zone interne, et d'afficher celles-ci.
 
-```shell	
+```php
 <?php
 	$connexion = mysqli_connect('ip', 'username', 'password', 'db_wt') or die('Erreur de connexion');
 	#Précise l'ip sur laquelle aller chercher la DB + le port si nécessaire, le nom de l'utilisateur qui possède des permissions ainsi que son mot de passe, et le nom de la DB
@@ -173,7 +173,7 @@ Un autre fichier qu'on y retrouve est le `b2b.php`. Ce dernier est une page HTML
 
 On retrouve également le fichier `www.conf`. Ce fichier permet de définir des instructions concernant le site *www.ephec-ti.be*.
 
-```shell
+```php
 <VirtualHost *:80> #Un hôte virtuel est créé pour chaque requête arrivant sur le port 80, toutes les ip arrivent sur le même site (* = toutes les adresses) (1)
 	ServerAdmin c.sacre@students.ephec.be
 	ServerName www.l2-1.ephec-ti.be
@@ -207,7 +207,7 @@ On retrouve également le fichier `www.conf`. Ce fichier permet de définir des 
 
 Ensuite, l'avant dernier fichier qu'on retrouve dans le **_WEB_** est le `www.html`. Celui-ci contient le code HTML qui sera renvoyé aux utilisateurs lorsque ceux-ci accèderont au site *www.ephec-ti.be*.
 
-```shell
+```html
 <html>
 	<head>
 	</head>
@@ -221,7 +221,7 @@ Ensuite, l'avant dernier fichier qu'on retrouve dans le **_WEB_** est le `www.ht
 
 Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce dernier contient des instructions utiles quant à l'implémentation de l'HTTPS pour le site *www.ephec-ti.be*.
 
-```shell	
+```php
 #IfModules permet de produire une configuration basée sur des conditions (est ce que le module mod_ssl est chargé par Apache httpd, si oui alors on exécute) (7)
 <IfModule mod_ssl.c> #mode_ssl.c = Cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS) (8)
 	<VirtualHost _default_:443> #en https cette fois / _default_ pour attraper les requêtes à destination d'une adresse non spécifiée (9)
@@ -261,40 +261,9 @@ Et pour finir, le dernier fichier qu'on retrouve est le `www-ssl.conf`. Ce derni
 ### Fichiers pour la DB
 
 <details>
-<summary>Voir plus</summary>
+<summary>Voir plus</summary><br>
 
-La **_DB_** utilisée par le Web est une base de données partagée avec l'Intranet. La BDD se trouve donc en zone interne, contrairemenet au Web. <br><br>
-Elle comporte un unique fichier `db.sql`, que nous avons créé. Celui-ci contient un certain nombre de directives permettant de définir des options de configuration globales pour la base de données, ainsi que les données contenues dans cette DB.
-Il faut donc y écrire les lignes suivantes ;
-
-
-```shell
-#Création des différents (5) utilisateurs qui pourront accéder à la DB (on ne voit ici que la structure utilisée, par soucis de sécurité on ne voit pas les informations confidentielles)
-CREATE USER 'username'@'address' IDENTIFIED BY 'password';
-
-#Création DB
-CREATE DATABASE db_wt;
-
-#Distribution des permissions à ces différents utilisateurs (seule la permission de lecture est accordée) (ce sont les mêmes adresses que précisées ci-dessus, mais encore une fois nous ne mettons que la strucure utilisée par soucis de sécurité)
-GRANT SELECT ON db_wt.*  TO 'username'@'address';
-
-USE db_wt; #Lorsque les utilisateurs veulent accéder à la DB, ils accèdent directement à la bonne DB.
-
-#Données injectées dans la DB
-CREATE TABLE jeux(
-    id_jeu INTEGER NOT NULL AUTO_INCREMENT,
-    nom_jeu CHAR(40) NOT NULL,
-    prix DECIMAL(5,2) NOT NULL,
-    PRIMARY KEY(id_jeu)
-
-);
-
-INSERT INTO jeux (nom_jeu, prix)
-VALUES ("cheval en bois", 32.50),
-       ("guitarre", 43.00),
-       ("arc a fleches", 9.99);
-
-```
+La **_DB_** utilisée par le Web est une base de données partagée avec l'Intranet. La BDD se trouve donc en zone interne, contrairemenet au Web. Il est possible de trouver de plus amples informations concernant celle-ci sur cette [[page-ci|https://github.com/indigoua2/ServicesRSX/wiki/Configuration-du-service-R%C3%A9seau-interne#fichiers-pour-la-db]].
 
 </details>
 
