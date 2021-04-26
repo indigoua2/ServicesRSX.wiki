@@ -121,12 +121,12 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S12 19/04</th>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>Configuration du web en https</td>
+		<td>/</td>
 		<td>Début de configuration (création DB + container Docker)</td>
-		<td></td>
-		<td></td>
+		<td>Début de configuration</td>
+		<td>/</td>
 	</tr>
 	<tr>
 		<th>S13 26/04</th>
