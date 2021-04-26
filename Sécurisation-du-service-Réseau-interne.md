@@ -167,21 +167,23 @@ Plusieurs éléments ont été mis en place afin d'assurer la sécurité de notr
 <details>
 <summary>&emsp; HTTPS</summary><br>
 
-L'utilisateur que nous utilisons pour nous connecter à la base de données à partir de notre code doit avoir les bons privilèges pour effectuer les actions dont nous avons besoin. N'utilisez jamais un utilisateur root ayant accès à toutes les bases de données, car cela faciliterait l'accès des pirates à toutes les informations.
-
-L'étape la plus importante afin de sécuriser notre site web en interne est de notre mettre en place l'HTTPS.
+L'étape la plus importante afin de sécuriser notre site web est de notre mettre en place l'HTTPS.
 Pour ce faire, nous avons utilisé le module mode_ssl.c, qui permet une cryptographie forte utilisant les protocoles Secure Sockets Layer (SSL) et Transport Layer Security (TLS). Ce module assure la prise en charge de SSL v3 et TLS v1.x pour le serveur HTTP Apache. Il s'appuie sur OpenSSL pour fournir le moteur de cryptographie.([[18|https://httpd.apache.org/docs/current/mod/mod_ssl.html]])
 
-Nous avons écrit les instructions permettant de préciser le chemin du contrat SSL généré ci_dessus :
+Tout premièrement, un contrat SSL est généré grâce à la commande suivante ; <br>
+```openssl req -new -x509 -days 365 -nodes -out /etc/ssl/certs/mailserver.crt -keyout /etc/ssl/private/mailserver.key``` <br>
+Pour plus d'informations, voir la [[documentation|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-Web#configuration-g%C3%A9n%C3%A9rale-%C3%A0-respecter]].
+
+Ensuite, nous avons écrit les instructions permettant de préciser le chemin du contrat SSL généré ci_dessus :
 ```shell
 SSLEngine on
 SSLCertificateFile /etc/ssl/certs/apache-selfsigned.crt
 SSLCertificateKeyFile /etc/ssl/private/apache-selfsigned.key
 ```
 
-(Instruction que l'on peut retrouver dans le fichier www.ssl.conf (mettre le path))
+(Instructions que l'on peut retrouver par exemple dans le fichier [[www-ssl.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/www-ssl.conf]])
 
-Et pour finir, il est nécessaire de préciser dans le fichier www.conf que la redirection est activée, ainsi que l'adresse vers laquelle les utilisateurs seront redirigés :
+Et pour finir, il est nécessaire de préciser dans le fichier de configuration du site en question (par exemple dans le fichier [[www.conf|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/www.conf]]) que la redirection est activée, ainsi que l'adresse vers laquelle les utilisateurs seront redirigés :
 
 ```shell
 Redirect permanent / https://www.l2-1.ephec-ti.be/ #Adresse vers laquelle sera redirigé le lien utilisé
