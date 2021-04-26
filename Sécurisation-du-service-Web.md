@@ -56,7 +56,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 <details>
 <summary>&emsp; Contre-mesure Injection SQL</summary> <br>
 
-> Il est très important de pouvoir prévenir ce type d'attaques. L'atténuation des attaques par injection SQL n'est pas très difficile à atteindre, contrairement à d'autres types d'attaques. Voici une liste de solutions / conseils applicables :
+> Solutions pour prévenir les injection SQL :
 > 1. Une première solution serait d'implémenter un pare-feu d'application Web (WAF). Ce dernier peut détecter et bloquer les attaques par injection SQL de base. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
 > 2. On peut aussi mettre en place des systèmes de détection d'intrusion (IDS). Qu'ils soient basés sur le réseau ou sur l'hôte, ils peuvent être réglés pour détecter les attaques par injection SQL. Les IDS basés sur le réseau peuvent surveiller toutes les connexions au serveur de base de données et signaler toute activité suspecte. Un IDS basé sur l'hôte peut surveiller les journaux du serveur Web et alerter lorsque quelque chose d'étrange se produit. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
 > 3. C'est également important de nettoyer les entrées de la base de données. Toute entrée dans la base de données de l'application Web doit être considérée comme indigne de confiance et traitée en conséquence. ([[2|https://www.csoonline.com/article/3257429/what-is-sql-injection-how-these-attacks-work-and-how-to-prevent-them.html]])
@@ -71,7 +71,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 <details>
 <summary>&emsp; Contre-mesure DDoS</summary> <br>
 
-> Voici une liste de choses à faire pour prévenir ce type d'attaque : 
+> Solutions pour prévenir les DDoS :
 > 1. La première chose à faire, pour atteindre une atténuation des DDoS, serait de définir les conditions normales du trafic réseau en identifiant les "modèles de trafic" qui sont importants pour l'identification et l'alerte des menaces. L'atténuation des attaques DDoS implique également de distinguer le trafic entrant pour séparer le trafic humain des bots de type humain et des navigateurs Web piratés. Cette méthode est réalisée en comparant les signatures et en analysant divers attributs du trafic, notamment les adresses IP, les variantes de cookies, les en-têtes HTTP et les empreintes JavaScript. ([[11|https://www.blockdos.net/what-is-ddos-protection-secure-ddos-attacks/]]) Lorsque le DDoS frappe, il n'y a pas de temps pour réfléchir aux meilleures mesures à prendre. Celles-ci doivent être définies à l'avance, pour permettre des réactions rapides et éviter tout impact (faire donc, au préalable, une liste de contrôle des systèmes par exemple. Ou encore former une équipe d'intervention, féfinir les procédures de notification et d'escalade, inclure la liste des contacts internes et externes qui doivent être informés de l'attaque, ...). ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
 > 2. Ensuite, il faudrait sécuriser l'infrastructure réseau. Il s'agit notamment de systèmes avancés de prévention des intrusions et de gestion des menaces, qui combinent pare-feu, VPN, anti-spam, filtrage de contenu, équilibrage de charge et autres couches de techniques de défense contre les DDoS. Ensemble, ils permettent une protection constante et cohérente du réseau pour empêcher une attaque DDoS de se produire. ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
 > 3. De plus, il est essentiel de maintenir une architecture réseau solide. Les entreprises doivent créer des ressources réseau redondantes ; si un serveur est attaqué, les autres peuvent gérer le trafic réseau supplémentaire. Dans la mesure du possible, les serveurs de l'entreprise devraient être situés dans des endroits géographiquement différents. Les ressources dispersées sont plus difficiles à cibler pour les attaquants. ([[12|https://phoenixnap.com/blog/prevent-ddos-attacks]])
@@ -86,7 +86,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 <details>
 <summary>&emsp; Contre-mesure Defacing</summary> <br>
 
-> Solutions :
+> Solutions pour prévenir le defacing :
 > 1. L'un des moyens d'éviter la dégradation des sites Web consiste à choisir soigneusement les plug-ins et applications. Il est important de s'assurer que chacun d'entre eux apporte une valeur ajoutée au site Web et ne soit utilisé que ce qui est nécessaire. ([[14|https://www.sitelock.com/blog/website-defacement-prevention/]])
 > 2. Il est également important de limiter les niveaux d'accès. Si plusieurs personnes se connectent au site Web pour apporter des modifications au contenu, il faut limiter le type d'accès dont dispose chaque personne supplémentaire. Limiter l'accès complet au contenu peut empêcher une dégradation du site Web causée par une erreur humaine (comme les mots de passe faibles). ([[14|https://www.sitelock.com/blog/website-defacement-prevention/]]) 
 > 3. On peut également analyser le code source du site en question. Avec une formation technique, il est possible de vérifier manuellement la présence de logiciels malveillants sur le site. ([[14|https://www.sitelock.com/blog/website-defacement-prevention/]]) 
@@ -98,7 +98,7 @@ Les attaques peuvent être effectuées de plusieurs manières différentes. Les 
 <details>
 <summary>&emsp; Contre-mesure Cybersquat</summary> <br>
 
-> Pour prévenir cela ;
+> Solutions pour prévenir le cybersquat :
 > 1. On peut commencer par établir une politique pour faire face au problème. Prendre le temps d'élaborer une politique détaillée, puis assurer le suivi par la surveillance et le contrôle. ([[15|https://www.computerworld.com/article/2525768/7-ways-to-protect-your-brand-from-cybersquatters.html]])
 > 2. Bien sur, il faut avoir une marque déposée. C'est la première stratégie de protection, qui consiste à enregistrer la marque auprès de l'Office des brevets et des marques des États-Unis. ([[16|https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html]])
 > 3. C'est également intéressant d'acheter des variantes du nom de domaine en question. De disposer d'un portefeuille de noms de domaine. Le moyen le plus simple et le plus économique de protéger l'entreprise consiste à enregistrer les variations courantes du domaine avant que quelqu'un d'autre ne le fasse et avant que des dommages ne soient causés. Ce sera moins coûteux de payer pour enregistrer les variations du noms de domaines. ([[16|https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html]])
@@ -128,7 +128,6 @@ Toutefois, la validation des entrées n'est pas une méthode de prévention prim
 > L'HyperText Transfer Protocol Secure (protocole de transfert hypertextuel sécurisé) est la combinaison du HTTP avec une couche de chiffrement comme SSL ou TLS, où ces derniers permettent donc de crypter les données. <br>
 HTTPS permet au visiteur de vérifier l'identité du site web auquel il accède, grâce à un certificat d'authentification émis par une autorité tierce, réputée fiable (et faisant généralement partie de la liste blanche des navigateurs internet). Il garantit théoriquement la confidentialité et l'intégrité des données envoyées par l'utilisateur (notamment des informations entrées dans les formulaires) et reçues du serveur. Il peut permettre de valider l'identité du visiteur, si celui-ci utilise également un certificat d'authentification client. ([[a|https://fr.wikipedia.org/wiki/HyperText_Transfer_Protocol_Secure]])
 >
-
 </details>
 
 
