@@ -1,7 +1,20 @@
 # Guide de maintenance
 ## Organisation des configurations
 
-Pour la configuration générale du DNS : voir la [documentation du DNS](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS).
+### DNS
+
+La configuration du DNS interne se trouve dans le [SOA-INTERNE](https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/SOA-INTERNE), on y retrouve : 
+* Le fichier `named.conf` avec les directives du SOA interne et sa zone reverse.
+* Le fichier  `resolv.conf` indiquant l'adresse du nameserver.
+* Le fichier `intranetephec-ti.be` contenant les RR de la zone.
+
+### Apache2
+
+La configuration de l'intranet se trouve dans l'[ERP](https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE/ERP), on y retrouve : 
+* Le fichier `apache2.conf` avec les directives du serveur web.
+* Le fichier `index.php` étant la page web de l'intranet.
+* Le fichier `intranet.conf`qui permet le virtual hosting et contient les adresses ip que l'on va accepter en zone interne.
+* Le fichier `resolv.conf` indiquant l'adresse du nameserver.
 
 ## Modifier les éléments dans le service
 
