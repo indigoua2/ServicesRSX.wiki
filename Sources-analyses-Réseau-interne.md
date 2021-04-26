@@ -59,5 +59,13 @@
 * (38) : https://www.digitalocean.com/community/tutorials/how-to-install-the-apache-web-server-on-ubuntu-20-04-quickstart-fr
 * (39) : https://httpd.apache.org/docs/2.4/howto/access.html
 
+
+## Configuration
+
+* (40) : http://www.zytrax.com/books/dns/ch7/hkpng.html#pid-file
+* (41) : https://docs.freebsd.org/doc/8.0-RELEASE/usr/share/doc/bind9/arm/Bv9ARM.ch06.html
+
+
 ## Documentation
-* (40) : http://httpd.apache.org/docs/current/fr/install.html
+
+* (42) : http://httpd.apache.org/docs/current/fr/install.html
