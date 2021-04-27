@@ -23,6 +23,8 @@
 ## PHP
 * https://www.vulgarisation-informatique.com/php-mysql.php
 * https://www.phpfacile.com/apprendre_le_php/executer_un_script_php
+* https://www.vulgarisation-informatique.com/formulaires-php.php
+* https://stackoverflow.com/questions/19011861/is-there-a-float-input-type-in-html5
 
 
 ## Création certificat SSL
