@@ -8,10 +8,10 @@ Vous retrouverez ci-dessus quelques unes des attaques possibles à l'encontre de
 <details> 
 <summary>&emsp; Ecoutes téléphoniques</summary> <br>
 
-> La menace la plus évidente, par analogie avec la téléphonie traditionnelle, est la possibilité d'```écoute clandestine```. <br>
-Il suffit que l'attaquant se trouve sur le même réseau que la victime. Cela s'explique par le fait que le trafic VoIP peut être capturé par un "renifleur" qui reçoit tout le trafic sur le réseau, soit en utilisant un mode promiscuous, soit en utilisant un mode d'accès à distance. (b) <br><br>
-Un fraudeur va donc rejoindre un appel non crypté pendant sa transmission, pour pouvoir récupérer des informations. Ce type d’attaque est souvent utilisée pour le vol d’identité : sans cryptage des appels, toutes les informations sensibles sont susceptibles d’être dévoilées, notamment lors des appels du support client (noms, dates de naissance, etc). (d) <br> <br>
-Un type d'écoute est le Voice over Misconfigured Internet Telephones, ou VOMIT. C'est un outil logiciel qui s'empare des paquets de voix et siphonne les informations d'un système téléphonique VoIP. Il ne se contente pas de prélever des données sur le système, mais permet à l'attaquant de recueillir des informations telles que l'origine de l'appel et d'autres données sur l'entreprise. Les informations obtenues grâce à l'écoute clandestine contiennent des mots de passe, des noms d'utilisateur, des numéros de téléphone et des informations bancaires. (c)
+> La menace la plus évidente, par analogie avec la téléphonie traditionnelle, est la possibilité d'```ECOUTE CLANDESTINE```. <br>
+Il suffit que l'attaquant se trouve sur le même réseau que la victime. Cela s'explique par le fait que le trafic VoIP peut être capturé par un "renifleur" qui reçoit tout le trafic sur le réseau, soit en utilisant un mode promiscuous, soit en utilisant un mode d'accès à distance. ([[1|https://www.cs.tufts.edu/comp/116/archive/fall2015/sshaidani.pdf]]) <br><br>
+Un fraudeur va donc rejoindre un appel non crypté pendant sa transmission, pour pouvoir récupérer des informations. Ce type d’attaque est souvent utilisée pour le vol d’identité : sans cryptage des appels, toutes les informations sensibles sont susceptibles d’être dévoilées, notamment lors des appels du support client (noms, dates de naissance, etc). ([[2|https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/]]) <br> <br>
+Un type d'écoute est le Voice over Misconfigured Internet Telephones, ou VOMIT. C'est un outil logiciel qui s'empare des paquets de voix et siphonne les informations d'un système téléphonique VoIP. Il ne se contente pas de prélever des données sur le système, mais permet à l'attaquant de recueillir des informations telles que l'origine de l'appel et d'autres données sur l'entreprise. Les informations obtenues grâce à l'écoute clandestine contiennent des mots de passe, des noms d'utilisateur, des numéros de téléphone et des informations bancaires. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -21,7 +21,7 @@ Un type d'écoute est le Voice over Misconfigured Internet Telephones, ou VOMIT.
 
 > Le type d’attaque ```DDoS``` n’est pas spécifique à la téléphonie sur IP, elle s’adresse à tous les outils informatisés. Le déni de service distribués, ou DDoS, bombarde un serveur informatique de requêtes erronées. <br>
 Le but de l’attaque : paralyser l’application ou l’équipement informatique concerné, pour l’empêcher de répondre aux requêtes de ses utilisateurs, le rendant hors d’usage. <br>
-L’application pour la VoIP est simple : les hackers mettent en place un processus automatique, qui va appeler sans cesse le système par exemple, et raccrocher. La ligne devient trop occupée pour accepter d’autres appels. (d)
+L’application pour la VoIP est simple : les hackers mettent en place un processus automatique, qui va appeler sans cesse le système par exemple, et raccrocher. La ligne devient trop occupée pour accepter d’autres appels. ([[2|https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/]])
 > 
 </details>
 
@@ -29,7 +29,7 @@ L’application pour la VoIP est simple : les hackers mettent en place un proces
 <details> 
 <summary>&emsp; Détournement d'enregistrement</summary> <br>
 
-> ```Détourner un enregistrement d'appel```, c'est faire en sorte que les appels entrants destinés à un certain destinataire aillent plutôt à l'attaquant à la place. Il s'agit d'un problème de confidentialité, car l'appelant a confiance dans le fait que que l'autre personne est celle qu'il avait l'intention d'appeler, mais c'est aussi une question d'intégrité, puisque l'appel lui-même est manipulé. (b)
+> ```DETOURNER UN ENREGISTREMENT D'APPEL```, c'est faire en sorte que les appels entrants destinés à un certain destinataire aillent plutôt à l'attaquant à la place. Il s'agit d'un problème de confidentialité, car l'appelant a confiance dans le fait que que l'autre personne est celle qu'il avait l'intention d'appeler, mais c'est aussi une question d'intégrité, puisque l'appel lui-même est manipulé. ([[1|https://www.cs.tufts.edu/comp/116/archive/fall2015/sshaidani.pdf]])
 > 
 </details>
 
@@ -37,7 +37,7 @@ L’application pour la VoIP est simple : les hackers mettent en place un proces
 <details> 
 <summary>&emsp; Falsification d'appels</summary> <br>
 
-> La ```falsification d'appels``` est une attaque au cours de laquelle le pirate tente activement de dégrader la clarté des appels. Il envoie des paquets de données sur le même chemin que celui que utilisé par les vos appels, ce qui entraîne une perte de paquets. Cela signifie que le signal audio sera perturbé par des retards ou des parasites dans le meilleur des cas, ou par de longues périodes de silence dans le pire des cas. (c)
+> La ```FALSIFICATION D'APPELS``` est une attaque au cours de laquelle le pirate tente activement de dégrader la clarté des appels. Il envoie des paquets de données sur le même chemin que celui que utilisé par les vos appels, ce qui entraîne une perte de paquets. Cela signifie que le signal audio sera perturbé par des retards ou des parasites dans le meilleur des cas, ou par de longues périodes de silence dans le pire des cas. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -45,10 +45,10 @@ L’application pour la VoIP est simple : les hackers mettent en place un proces
 <details> 
 <summary>&emsp; Vishing</summary> <br>
 
-> Le ```vishing``` (contraction de VoIP et de phishing) est une attaque qui consiste à mettre en place un système de serveurs composant de façon aléatoire des numéros. Lorsqu'une personne finit par décrocher, elle entend un message, laissé par un serveur vocal se faisant passer pour quelqu'un d'autre. (e) <br>
+> Le ```VISHING``` (contraction de VoIP et de phishing) est une attaque qui consiste à mettre en place un système de serveurs composant de façon aléatoire des numéros. Lorsqu'une personne finit par décrocher, elle entend un message, laissé par un serveur vocal se faisant passer pour quelqu'un d'autre. ([[4|https://bfmbusiness.bfmtv.com/01-business-forum/voix-sur-ip-les-5-menaces-qui-pesent-sur-votre-reseau-381864.html]]) <br>
 L'usurpation de l'identité de l'appelant permet à ce dernier d'imiter les numéros d'organismes légitimes, puis de laisser un message indiquant qu'une activité suspecte se produit sur un compte de carte de crédit joint, par exemple. L'organisation victime est alors envoyée vers un numéro où elle doit vérifier ses informations d'identification, ce qui implique généralement la divulgation d'informations sensibles. <br>
-Le hameçonnage vocal est un hameçonnage basé sur la VoIP, et il est particulièrement difficile à repérer, d'autant plus que les numéros utilisés proviennent généralement de l'extérieur du pays. (c) <br> <br>
-La différence avec le spam se situe surtout au niveau de l'identification de l'appelant, le numéro pouvant être masqué. (e)
+Le hameçonnage vocal est un hameçonnage basé sur la VoIP, et il est particulièrement difficile à repérer, d'autant plus que les numéros utilisés proviennent généralement de l'extérieur du pays. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]]) <br> <br>
+La différence avec le spam se situe surtout au niveau de l'identification de l'appelant, le numéro pouvant être masqué. ([[4|https://bfmbusiness.bfmtv.com/01-business-forum/voix-sur-ip-les-5-menaces-qui-pesent-sur-votre-reseau-381864.html]])
 > 
 </details>
 
@@ -56,7 +56,7 @@ La différence avec le spam se situe surtout au niveau de l'identification de l'
 <details> 
 <summary>&emsp; SPIT</summary> <br>
 
-> ```SPIT```, qui est le spam sur la téléphonie IP, est similaire au spam que nous recevons dans les emails. Les SPIT sont des messages préenregistrés envoyés sur les systèmes téléphoniques VoIP. Ces appels sont surtout une nuisance qui encombre les numéros de téléphone virtuels, mais le spam comporte d'autres risques, comme les virus, les logiciels malveillants et autres attaques malveillantes contre une entreprise. (c)
+> ```SPIT```, qui est le spam sur la téléphonie IP, est similaire au spam que nous recevons dans les emails. Les SPIT sont des messages préenregistrés envoyés sur les systèmes téléphoniques VoIP. Ces appels sont surtout une nuisance qui encombre les numéros de téléphone virtuels, mais le spam comporte d'autres risques, comme les virus, les logiciels malveillants et autres attaques malveillantes contre une entreprise. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -64,7 +64,7 @@ La différence avec le spam se situe surtout au niveau de l'identification de l'
 <details> 
 <summary>&emsp; Trafic lié à Internet</summary> <br>
 
-> Un système téléphonique VoIP utilise la ```téléphonie par Internet``` pour envoyer des informations. Le trafic VoIP qui passe par ces lignes est automatiquement moins sécurisé, et la perte de paquets se produit facilement à cause des renifleurs de paquets qui cherchent à voler des informations.
+> Un système téléphonique VoIP utilise la ```TELEPHONIE PAR INTERNET``` pour envoyer des informations. Le trafic VoIP qui passe par ces lignes est automatiquement moins sécurisé, et la perte de paquets se produit facilement à cause des renifleurs de paquets qui cherchent à voler des informations. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -78,9 +78,9 @@ La différence avec le spam se situe surtout au niveau de l'identification de l'
 > Solutions pour prévenir les ```écoutes téléphoniques``` :
 > 1. Une première solution serait d'utiliser un protocole VoIP crypté. <br>
 Les paquets du protocole de transport en temps réel (RTP) peuvent se conformer à un profil spécial appelé Secure RTP (SRTP).
-Son mécanisme fondamental est le cryptage symétrique, utilisant le standard Advanced Encryption Standard (AES) à l'aide d'une clé maîtresse secrète partagée. Sans cette clé, même un renifleur de paquets ne peut pas écouter car les paquets sont brouillés. (b)
-> 2. On peut également utiliser TLS (Transport Layer Security), qui permet de sécuriser le trafic entrant et sortant entre les personnes appelées. (d)
-> 3. Et enfin, le VPN, Virtual Private Network, fournit un tunnel sécurisé et crypté, qui permet d’envoyer et recevoir de la donnée en toute sécurité. (d)
+Son mécanisme fondamental est le cryptage symétrique, utilisant le standard Advanced Encryption Standard (AES) à l'aide d'une clé maîtresse secrète partagée. Sans cette clé, même un renifleur de paquets ne peut pas écouter car les paquets sont brouillés. ([[1|https://www.cs.tufts.edu/comp/116/archive/fall2015/sshaidani.pdf]])
+> 2. On peut également utiliser TLS (Transport Layer Security), qui permet de sécuriser le trafic entrant et sortant entre les personnes appelées. ([[2|https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/]])
+> 3. Et enfin, le VPN, Virtual Private Network, fournit un tunnel sécurisé et crypté, qui permet d’envoyer et recevoir de la donnée en toute sécurité. ([[2|https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/]])
 > 
 </details>
 
@@ -89,10 +89,10 @@ Son mécanisme fondamental est le cryptage symétrique, utilisant le standard Ad
 <summary>&emsp; Contre-mesure DDoS</summary><br>
 
 > Solutions pour prévenir le ```DDoS``` :
-> 1. De nombreux protocoles de sécurité existent pour protéger ses infrastructures de communication des hackers. L’un d’entre eux, le SBC ou Session Border Controller, permet d’acheminer et de contrôler les communications selon des règles établies en amont. Il gère le trafic, afin qu’il ne soit jamais sur-sollicité.  (d)
-> 2. Il est égalemet judicieux de séparer le trafic de données et le trafic vocal, afin qu'une attaque DDoS sur le système général n'affecte pas nécessairement les communications professionnelles. Cela se fait par le biais du cryptage ou de l'utilisation d'un VPN pour séparer les différents aspects d'Internet. (c)
+> 1. De nombreux protocoles de sécurité existent pour protéger ses infrastructures de communication des hackers. L’un d’entre eux, le SBC ou Session Border Controller, permet d’acheminer et de contrôler les communications selon des règles établies en amont. Il gère le trafic, afin qu’il ne soit jamais sur-sollicité.  ([[2|https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/]])
+> 2. Il est égalemet judicieux de séparer le trafic de données et le trafic vocal, afin qu'une attaque DDoS sur le système général n'affecte pas nécessairement les communications professionnelles. Cela se fait par le biais du cryptage ou de l'utilisation d'un VPN pour séparer les différents aspects d'Internet. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 Pour que les deux connexions soient totalement séparées, il est possible d'envisager d'utiliser une connexion Internet dédiée à la VoIP. 
-> 3. On peut aussi utiliser un VLAN, c'est-à-dire un réseau local virtuel spécialement prévu pour le trafic VoIP. Il est ainsi plus facile de déterminer si des flux de données non autorisés se produisent.  (c)
+> 3. On peut aussi utiliser un VLAN, c'est-à-dire un réseau local virtuel spécialement prévu pour le trafic VoIP. Il est ainsi plus facile de déterminer si des flux de données non autorisés se produisent.  ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -100,7 +100,7 @@ Pour que les deux connexions soient totalement séparées, il est possible d'env
 <details>
 <summary>&emsp; Contre-mesure Falsification d'appels</summary><br>
 
-> Les flux vocaux non cryptés sont beaucoup plus faciles à falsifier. L'authentification et le cryptage des données sont donc essentiels pour empêcher les pirates d'accéder aux appels. Les pratiques sur site contribuent également à réduire l'incidence de la ```falsification```. Les appareils tels que les téléphones IP doivent être protégés contre ce type de manipulation et doivent comporter des codes d'autorisation en dehors des heures de travail. L'association de technologies telles que la blockchain et la VoIP permet d'ajouter une authentification par le protocole d'ouverture de session qui empêche la falsification des appels. (c)
+> Les flux vocaux non cryptés sont beaucoup plus faciles à falsifier. L'authentification et le cryptage des données sont donc essentiels pour empêcher les pirates d'accéder aux appels. Les pratiques sur site contribuent également à réduire l'incidence de la ```falsification```. Les appareils tels que les téléphones IP doivent être protégés contre ce type de manipulation et doivent comporter des codes d'autorisation en dehors des heures de travail. L'association de technologies telles que la blockchain et la VoIP permet d'ajouter une authentification par le protocole d'ouverture de session qui empêche la falsification des appels. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -108,7 +108,7 @@ Pour que les deux connexions soient totalement séparées, il est possible d'env
 <details>
 <summary>&emsp; Contre-mesure Vishing</summary><br>
 
-> Pour éviter le vishing, les organismes ciblés doivent vérifier toutes les demandes téléphoniques, même si elles semblent provenir du service informatique de l'organisation. Les agents doivent également être formés pour refuser de divulguer des informations sensibles sans l'autorisation de leurs supérieurs. (c)
+> Pour éviter le vishing, les organismes ciblés doivent vérifier toutes les demandes téléphoniques, même si elles semblent provenir du service informatique de l'organisation. Les agents doivent également être formés pour refuser de divulguer des informations sensibles sans l'autorisation de leurs supérieurs. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
@@ -117,9 +117,9 @@ Pour que les deux connexions soient totalement séparées, il est possible d'env
 <summary>&emsp; Contre-mesure SPIT</summary><br>
 
 > Solutions pour prévenir les ```SPIT``` :
-> 1. Une solution VoIP solide permet de s'assurer que le spam n'endommage pas le système téléphonique. Il n'y a pas de moyen d'empêcher totalement le SPIT, mais le fait d'avoir un pare-feu permet d'identifier le spam lorsqu'il arrive et de le contrôler afin qu'il ne submerge pas le système. (c)
+> 1. Une solution VoIP solide permet de s'assurer que le spam n'endommage pas le système téléphonique. Il n'y a pas de moyen d'empêcher totalement le SPIT, mais le fait d'avoir un pare-feu permet d'identifier le spam lorsqu'il arrive et de le contrôler afin qu'il ne submerge pas le système. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 2. De plus, on peut également mettre en place de listes de numéros autorisés / non autorisés. 
-> 3. Le [[test de Turing|https://en.wikipedia.org/wiki/Turing_test]], par exemple, permet également d’identifier les appels de personnes réelles versus les appels de logiciels générateurs de spams. (d)
+> 3. Le [[test de Turing|https://en.wikipedia.org/wiki/Turing_test]], par exemple, permet également d’identifier les appels de personnes réelles versus les appels de logiciels générateurs de spams. ([[2|https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/]])
 > 
 </details>
 
@@ -127,19 +127,13 @@ Pour que les deux connexions soient totalement séparées, il est possible d'env
 <details>
 <summary>&emsp; Contre-mesure Trafic lié à internet</summary><br>
 
-> Pour rendre les lignes Internet plus sûres, il est possible d'utiliser une option VPN PME fiable ou un réseau privé virtuel pour envoyer des informations. La mise en place et le fonctionnement de cette solution prennent un certain temps, mais elle garantit la sécurité des informations. (c)
+> Pour rendre les lignes Internet plus sûres, il est possible d'utiliser une option VPN PME fiable ou un réseau privé virtuel pour envoyer des informations. La mise en place et le fonctionnement de cette solution prennent un certain temps, mais elle garantit la sécurité des informations. ([[3|https://getvoip.com/blog/2020/05/06/voip-security/]])
 > 
 </details>
 
-
-(a) https://www.velonasystems.com/wp-content/uploads/2018/02/Denial-of-Service-Attacks-against-VoIP-Systems-Velona-WP.pdf
-(b) https://www.cs.tufts.edu/comp/116/archive/fall2015/sshaidani.pdf
-(c) https://getvoip.com/blog/2020/05/06/voip-security/
-(d) https://aircall.io/fr/blog/voip-fr/voip-et-securite-les-5-bonnes-pratiques-a-connaitre/
-(e) https://bfmbusiness.bfmtv.com/01-business-forum/voix-sur-ip-les-5-menaces-qui-pesent-sur-votre-reseau-381864.html
 
 
 ## Justification et contre-mesures mises en place pour le service WEB
 
 
-<h6>Toutes les sources utiles à l'analyse de la sécurisation du service web peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-VoIP]].</h6>
+<h6>Toutes les sources utiles à l'analyse de la sécurisation du service voip peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-VoIP#analyse-s%C3%A9curit%C3%A9]].</h6>
