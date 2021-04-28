@@ -163,4 +163,4 @@ Disposer d'une configuration de basculement est très important pour la disponib
 ## Justification et contre-mesures mises en place pour le service MAIL
 
 
-<h6>Toutes les sources utiles à l'analyse de la sécurisation du service web peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail]].</h6>
+<h6>Toutes les sources utiles à l'analyse de la sécurisation du service mail peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail#analyse-s%C3%A9curit%C3%A9]].</h6>
