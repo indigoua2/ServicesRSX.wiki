@@ -233,4 +233,63 @@ Une autre solution de sécurité pour la base de données est la mise en place d
 
 </details>
 
+
+<details>
+<summary>&emsp; Injections SQL</summary><br>
+
+Le site dynamique b2b.ephec-ti.be possédant un formulaire, nous avons donc besoin de protéger la base de données des injections SQL (le formulaire est implémenté dans la page [[b2b.php|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.php]] et l'insertion des données ainsi que la sécurisation de celles-ci se retrouvent dans la page [[action.php|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/WEB/b2b.php]]). Pour ce faire, différents éléments ont été pu être mis en place :
+
+```1. MySQLi```
+> La sécurité et les fonctions de débogage sont améliorées dans MySQLi, alors qu'elles sont comparativement plus faibles dans MySQL. ([[24|https://www.tutorialspoint.com/advantages-of-using-mysqli-over-mysql]]) <br>
+La bibliothèques MySQLi offre une sécurité contre les injections SQL (échappement approprié / liaison des paramètres avec les instructions préparées lorsque cela est nécessaire, ...). ([[25|https://stackoverflow.com/questions/16647851/which-method-is-more-secure-between-mysqli-and-pdo]])
+```php
+$connexion = mysqli_connect(adresse_serveur, nom_utlisateur, mot_de_passe, nom_bdd) ;
+mysqli_close($connexion);
+```
+>
+<br>
+
+```2. Escape Strings```
+> Il est également intéressant de retirer les caractères spéciaux dans les chaînes de caractères entrées par un utilisateur. <br>
+Comme la fonction mysqli_real_escape_string(), qui permet de supprimer les caractères spéciaux qui peuvent être utilisés dans les instructions SQL. ([[26|https://codingstatus.com/how-to-prevent-sql-injection-in-php/#Way_to_Prevent_SQL_Injection_in_PHP]]) 
+Cette fonction prend également en compte le jeu de caractères actuel de la connexion. ([[27|https://www.lionblogger.com/ways-to-prevent-sql-injection-attacks-in-php/]])
+```php
+mysqli_real_escape_string($connexion,$_POST["nom"]);
+```
+> 
+<br>
+
+```3. User Input Validation```
+> trim() et strip_tags() sont les moyens conventionnels de filtrer votre entrée. trim() est utilisé pour supprimer les espaces du début et de la fin d'une chaîne de caractères. strip_tags() est utilisé pour supprimer les balises HTML et PHP. <br>
+Ces deux fonctions combinées peuvent aider à supprimer les codes et espaces supplémentaires généralement utilisés par les pirates informatiques. ([[27|https://www.lionblogger.com/ways-to-prevent-sql-injection-attacks-in-php/]]) <br>
+On peut y également y ajouter htmlspecialchars(), qui permet de remplacer certains caractères qui ont des significations spéciales en HTML par des entités HTML, pour conserver leurs significations. Cette fonction retourne donc une chaîne de caractères avec ces modifications. ([[28|https://www.php.net/manual/fr/function.htmlspecialchars.php]])
+```php
+function legal_input($value) {
+       $value = trim($value);
+       $value = stripslashes($value);
+       $value = htmlspecialchars($value);
+       return $value;
+}
+```
+> 
+<br>
+
+```4. Prepared Statements```
+> Le moyen le plus simple de prévenir les attaques par injection SQL en PHP est d'utiliser les "Prepared Statements".([[27|https://www.lionblogger.com/ways-to-prevent-sql-injection-attacks-in-php/]])
+Ceux-ci offrent plusieurs avantages.
+D'une part, ils sont plus rapide qu'un requête lorsque l'exécution est répétée, car la création d'un objet PreparedStatement entraîne sa précompilation dans la base de données. Ainsi, il ne doit pas être recompilé pendant l'exécution, encore et encore. ([[29|https://www.careerride.com/JDBC-PreparedStatement.aspx]]) <br>
+D'une autre part, cela permet que la requête et les données soient envoyées séparément au serveur de la base de données. Cela permet déjà une sécurité supérieure, puisque la racine du problème de l'injection SQL réside dans le mélange du code et des données. ([[30|https://stackoverflow.com/questions/8263371/how-can-prepared-statements-protect-from-sql-injection-attacks]])<br>
+Et enfin, les placeholders sont remplacés par les données utilisateurs **après** que la requête ai été précompilée, de sorte que la requête finale ne repassera pas par la phase de compilation. Pour cette raison, les données fournies par l'utilisateur seront toujours interprétées comme une simple chaîne de caractères et ne pourront pas modifier la logique de la requête originale. Ainsi, la requête sera à l'abri des vulnérabilités d'injection SQL pour ces données. ([[31|https://www.hackedu.com/blog/how-to-prevent-sql-injection-vulnerabilities-how-prepared-statements-work]])
+```php
+$nom = legal_input(mysqli_real_escape_string($connexion,$_POST["nom"]));
+$prix = legal_input(mysqli_real_escape_string($connexion,$_POST["prix"]));
+
+$commande = $connexion->prepare( "INSERT INTO jeux (nom_jeu, prix) VALUES (?, ?)");
+$commande->bind_param("sd", $nom, $prix);
+```
+> 
+
+</details>
+
+
 <h6>Toutes les sources utiles à l'analyse de la sécurisation du service web peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Web#analyse-s%C3%A9curit%C3%A9]].</h6>
