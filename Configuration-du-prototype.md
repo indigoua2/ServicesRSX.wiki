@@ -168,18 +168,16 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 
 ## Organisation du travail
 
-Pour ce projet nous avons décidé de travailler majoritairement via des réunions Discord en plus des heures de TP. En effet, nous préférons configurer les services toutes ensemble afin que chacune ait une bonne compréhension de la matière. Cela nous permet également de partager notre savoir sur les différents points qui, pour certaines, peuvent être plus compliqués.
- 
-Concernant l'analyse des différents services, nous avons préférés réaliser ceci chacune individuellement car ce travail se réalise plus ou moins rapidement et la relecture des analyses des autres membres du groupe ont permis la finalisation rapide de cette étape.
- 
-Pour ce projet nous avons donc commencé par réaliser toutes les analyses afin de pouvoir ensuite se plonger dans la configuration du réseau, ce choix a aussi été motivé par le fait que nous n'avions plus accès aux VPS pendant quelques semaines. Cet incident à fait que nous avons du commencer la configuration en local pour ensuite la transposer sur nos VPS.
- 
-Nous réalisons au moins une réunion par semaine en plus des heures de TP afin de pouvoir avancer convenablement sur ce projet.
+Pour ce projet nous avons décidé de travailler majoritairement via des réunions Discord en plus des heures de TP. En effet, nous préférons configurer les services toutes ensemble afin que chacune ait une bonne compréhension de la matière, cela nous permet également de partager notre savoir sur les différents points qui, pour certaines, peuvent être plus compliqués.
 
-*Le responsable du prototype décrit, dans une section spécifique du wiki, la manière dont le groupe s’est organisé et analyse ce fonctionnement à plusieurs reprises au fil du projet, en proposant à chaque fois des modifications permettant d’augmenter l’efficacité du groupe.   Il indique si ces modifications ont été profitables ou pas après leur mise en place. *
+Nous avons commencé le projet par l'écriture de toutes les analyses afin de pouvoir ensuite se plonger dans la configuration du réseau, ce choix a aussi été motivé par le fait que nous n'avions plus accès aux VPS pendant quelques semaines. Cet incident à fait que nous avons du commencer la configuration en local pour ensuite la transposer sur nos VPS.
 
-### Bilan 1 au x/x/x
-	Ce qui fonctionne dans notre méthode 
-	Ce qui ne fonctionne pas dans notre méthode
-	Nouvelles mesures mises en place
+Concernant les analyses des différents services, nous avons préféré rédiger celles-ci chacune individuellement car ce travail se réalise plus ou moins rapidement et la relecture des autres membres du groupe a permis la finalisation rapide de cette étape.
+ 
+Nous réalisons au moins une réunion par semaine en plus des heures de TP afin de pouvoir avancer convenablement sur ce projet. L'étape qui nous prend le plus de temps est la configuration des différents services qui est majoritairement faites durant les réunions de groupe. 
+
+Pour la documentation et la sécurisation des services, leur rédaction se fait également individuellement, une fois celles-ci finies, une autre personne du groupe va alors effectuer une relecture (orthographe, cohérence, ...).
+
+### Bilan 1 au 25/04/2021
+Nous avançons assez bien dans le projet, nous avons décidé de laisser le mail de côté pour commencer la configuration de la VoIP qui nous semble plus facile. Nous continuons de faire au moins une réunion par semaine en plus du TP du lundi.
 ### Bilan 2 au x/x/x
