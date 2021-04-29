@@ -130,12 +130,12 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S13 26/04</th>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>Configuration du web en https</td>
+		<td>/</td>
+		<td>Configuration</td>
+		<td>Configuration + réussite d'un appel</td>
+		<td>Description script ufw + sécurisation</td>
 	</tr>
 	<tr>
 		<th>S14 03/05</th>
