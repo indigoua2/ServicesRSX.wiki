@@ -25,6 +25,10 @@
 * https://www.phpfacile.com/apprendre_le_php/executer_un_script_php
 * https://www.vulgarisation-informatique.com/formulaires-php.php
 * https://stackoverflow.com/questions/19011861/is-there-a-float-input-type-in-html5
+* https://stackoverflow.com/questions/25287025/warning-mysqli-query-empty-query-in
+* https://stackoverflow.com/questions/32952674/display-text-after-submit-button-is-clicked-php
+* https://stackoverflow.com/questions/46092808/call-to-undefined-method-mysqli-stmtbindparam
+* https://www.php.net/manual/fr/mysqli-stmt.bind-param.php
 
 
 ## Création certificat SSL
@@ -64,7 +68,15 @@
 * (16) https://www.inc.com/guides/201102/how-to-protect-your-domain-name-from-cybersquatting.html
 * (17) https://medium.com/codelighthouse/xss-what-it-is-how-it-works-and-how-to-prevent-it-454629e3a0da
 * (18) https://httpd.apache.org/docs/current/mod/mod_ssl.html
-* ((19) https://cwiki.apache.org/confluence/display/httpd/RewriteRule
-* ((21) https://www.getastra.com/blog/cms/htaccess-is-important/
-* ((22) https://en.wikipedia.org/wiki/Flat-file_database
-* ((23) https://en.wikipedia.org/wiki/.htpasswd
+* (19) https://cwiki.apache.org/confluence/display/httpd/RewriteRule
+* (21) https://www.getastra.com/blog/cms/htaccess-is-important/
+* (22) https://en.wikipedia.org/wiki/Flat-file_database
+* (23) https://en.wikipedia.org/wiki/.htpasswd
+* (24) https://www.tutorialspoint.com/advantages-of-using-mysqli-over-mysql
+* (25) https://stackoverflow.com/questions/16647851/which-method-is-more-secure-between-mysqli-and-pdo
+* (26) https://codingstatus.com/how-to-prevent-sql-injection-in-php/#Way_to_Prevent_SQL_Injection_in_PHP
+* (27) https://www.lionblogger.com/ways-to-prevent-sql-injection-attacks-in-php/
+* (28) https://www.php.net/manual/fr/function.htmlspecialchars.php
+* (29) https://www.careerride.com/JDBC-PreparedStatement.aspx
+* (30) https://stackoverflow.com/questions/8263371/how-can-prepared-statements-protect-from-sql-injection-attacks
+* (31) https://www.hackedu.com/blog/how-to-prevent-sql-injection-vulnerabilities-how-prepared-statements-work
