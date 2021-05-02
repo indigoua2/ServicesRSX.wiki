@@ -111,14 +111,14 @@ Lorsque un utilisateur voudra acceder à sa boite vocale, il devra simplement co
 | Département | Numéro |
 | --------- | ------|
 | **Direction**  | 100  |
+| **Secrétariat**  | 109  |
 | **Comptabilité**  | 200  |
 | **Comptabilité** (1)  | 201  |
 | **Comptabilité** (2) | 202  |
-| **Secrétariat**  | 300  |
-| **Commercial**  | 400  |
-| **Commercial en extérieur**  | 401  |
-| **Atelier**  | 500  |
-| **Hangar**  | 501  |
+| **Service Commercial**  | 300  |
+|** Commercial**  | 301  |
+| **Commercial en extérieur**  | 302 |
+| **Atelier**  | 400  |
 | **Boite vocale**  | 1  |
 
 L'entreprise est joignable depuis l'extérieur avec l'adresse SIP contact@l2-1.ephec-ti.be
