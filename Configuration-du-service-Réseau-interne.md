@@ -237,6 +237,14 @@ VALUES ("cheval en bois", 32.50),
        ("guitarre", 43.00),
        ("arc a fleches", 9.99);
 ```
+<br>
+
+Permissions accordées au niveau de la base de données :
+* À l'utilisateur ```172.16.0.1```, seul le privilège SELECT a été accordé.
+* À l'utilisateur ```localhost```, seul le privilège SELECT a été accordé.
+* À l'utilisateur ```51.210.44.174```, seul le privilège SELECT a été accordé.
+* À l'utilisateur ```172.16.0.3```, seul le privilège SELECT a été accordé.
+* À l'utilisateur ```135.125.101.200```, les privilèges SELECT et INSERT ont été accordés, afin de pouvoir rajouter des informations via le formulaire du site.
 
 </details>
 
