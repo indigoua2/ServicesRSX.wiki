@@ -116,7 +116,7 @@ Lorsque un utilisateur voudra acceder à sa boite vocale, il devra simplement co
 | **Comptabilité** (1)  | 201  |
 | **Comptabilité** (2) | 202  |
 | **Service Commercial**  | 300  |
-|** Commercial**  | 301  |
+| **Commercial**  | 301  |
 | **Commercial en extérieur**  | 302 |
 | **Atelier**  | 400  |
 | **Boite vocale**  | 1  |
