@@ -111,7 +111,7 @@ Lorsque un utilisateur voudra acceder à sa boite vocale, il devra simplement co
 | Département | Numéro |
 | --------- | ------|
 | **Direction**  | 100  |
-| **Secrétariat**  | 109  |
+| **Secrétariat**  | 105  |
 | **Comptabilité**  | 200  |
 | **Comptabilité** (1)  | 201  |
 | **Comptabilité** (2) | 202  |
