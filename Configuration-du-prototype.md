@@ -139,11 +139,11 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S14 03/05</th>
+		<td>Configuration DNSSEC</td>
 		<td></td>
 		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Continuation configuration</td>
+		<td>Mise en place du routage avec container Docker</td>
 		<td></td>
 	</tr>
 	<tr>
