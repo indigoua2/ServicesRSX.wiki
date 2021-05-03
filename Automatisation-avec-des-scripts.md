@@ -6,7 +6,7 @@ Ils sont détaillés ci-dessous
 
 Plusieurs scripts ont été écrits pour nous permettre, en un seul instant, d'arrêter les conteneurs actifs et de supprimer les images qui leur sont liées.
 
-Parmis les différents scripts vous pouvez retrouvé le script pour arrêter les contenaires docker en [interne](https://github.com/indigoua2/ServicesRSX/wiki/S%C3%A9curisation-du-prototype) et en [externe](https://github.com/indigoua2/ServicesRSX/wiki/S%C3%A9curisation-du-prototype).
+Parmis les différents scripts vous pouvez retrouvé le script pour arrêter les contenaires docker en [interne](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/docker-stop-int.sh) et en [externe](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/docker-stop-ext.sh).
 
 Voici le script pour l'interne : 
 ```shell
