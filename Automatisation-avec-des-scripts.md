@@ -99,3 +99,11 @@ printf "\n"
 docker ps -a
 ```
 
+### Execution
+
+Pour pouvoir lancer les différents scripts proposées, il faut tout d'abord lui attribué les bonnes `permissions`
+ > chmod +x nomfichier.sh
+Puis, il suffit de lancer le script de la manière suivante 
+ > ./nomfichier.sh
+
+Un fois ceci est fait, attendez la fin de l'exécution.
