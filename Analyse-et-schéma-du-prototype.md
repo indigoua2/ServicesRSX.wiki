@@ -67,7 +67,7 @@ Chaque sous-réseau contient une adresse IP et il aura accès à la zone interne
 
 ### SCHÉMA PRATIQUE
 
-![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_reseauv6.png)
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/schema_reseauv7.png)
 
 Dans un premier temps, chaque VPS est sécurisé avec **Fail2Ban** et **UFW** (pour plus d'informations [Fail2Ban et UFW](https://github.com/clementinesacre/AdminReseauxII/wiki/Sécurisation-du-prototype))
 
