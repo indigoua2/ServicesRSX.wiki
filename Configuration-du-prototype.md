@@ -142,7 +142,7 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 		<td>Configuration DNSSEC</td>
 		<td></td>
 		<td></td>
-		<td>Continuation configuration</td>
+		<td>Configuration de la redirection et des appels extérieurs</td>
 		<td>Mise en place du routage avec container Docker</td>
 		<td></td>
 	</tr>
