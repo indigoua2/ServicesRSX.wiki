@@ -9,6 +9,15 @@ Toute la configuration de la VoIp se situe dans le répertoire : `/Services/INTE
 
 ## Modifier les éléments du service
 ### Ajouter un numéro 
+Pour ajouter un utilisateur et donc un nouveau numéro il suffit de : 
+1. Ajouter un utilisateur dans le fichier `users.conf` en suivant ce modèle[*](http://idfsat.blogspot.com/2013/12/configuration-dasterisk-et-creation-des.html) : 
+```
+[<numéro>](default_template)
+fullname = Exemple
+username = exemple
+secret= <mot de passe>
+context = <context>
+```
 ### Supprimer un numéro
 ### Modifier un numéro
 
