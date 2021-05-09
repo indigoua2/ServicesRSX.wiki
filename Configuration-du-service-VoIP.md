@@ -9,17 +9,17 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 
 ### Fonctionnalités qui fonctionnent :
 
-- [ X] Installation d'Asterisk
-- [ X] Fichiers des configurations sont réalisés
-- [ X] Implémentation d'un docker-compose
-- [ X] Communications
-   - [ X] Implémentation d'un identifiant SIP pour chaque poste
-   - [ X] Tous les départements peuvent joindre les autres départements
-   - [ X] Directeur et secrétaire peuvent joindre tout le monde
-   - [ X] Appel vers directeur sont rédirigés vers secrétaire 
-   - [ X] Appel extérieur aboutit sur secrétaire
-   - [ X] Tous les employés disposent d'une boite vocale
-   - [ X] Directeur, secrétaire, commerciaux et comptables peuvent joindre l'extérieur
+- [X] Installation d'Asterisk
+- [X] Fichiers des configurations sont réalisés
+- [X] Implémentation d'un docker-compose
+- [X] Communications
+   - [X] Implémentation d'un identifiant SIP pour chaque poste
+   - [X] Tous les départements peuvent joindre les autres départements
+   - [X] Directeur et secrétaire peuvent joindre tout le monde
+   - [X] Appel vers directeur sont rédirigés vers secrétaire 
+   - [X] Appel extérieur aboutit sur secrétaire
+   - [X] Tous les employés disposent d'une boite vocale
+   - [X] Directeur, secrétaire, commerciaux et comptables peuvent joindre l'extérieur
 
 
 
@@ -39,66 +39,90 @@ Ils sont organisés de la manière suivante :
    4.  Le fichier **users.conf** contient la configuration générale des utilisateurs
    5. Le fichier **voicemail.conf** contient la configuration pour les utilisateurs.
 
-### Fichiers pour le SOA-EXTERNE
+### Fichiers pour la VOIP
 
+Lors de l'installation d'Asterisk, plusieurs fichiers se créent avec une grande quantité de commentaire.
+En tant qu'utilisateur il n'y a 5 fichiers réellement utiles.
 
+D'abord le fichier `users.conf` dans lequel nous allons configurer les différents utilisateurs et leurs numéros.
 
+```conf	
+[template](!)              ; Nom du template . Le « ! » indique qu’il s’agit d’un Template
+type=friend                        ; Type d'objet SIP (friend = utilisateur)
+host=dynamic                       ; L’utilisateur n’est pas associé à une IP fixe
+dtmfmode=rfc2833                   ; Mode DTMF
+disallow=all                       ; Interdit tous les codecs
+allow=h264                      ; Autorise le codec ulaw
+nat=yes                          ; L'utilisateur ne se trouve pas derrière un NAT
+hassip=yes                         ; L’utilisateur possède un compte SIP
+hasiax=no                          ; L’utilisateur ne possède pas de compte iax
+callwaiting = yes                  ; L’utilisateur peut mettre des appels en attente
+transfer=yes                       ; L’utilisateur peut transférer des appels
+canpark=yes                        ; L’utilisateur peut mettre des appels dans le parking
+hasvoicemail=yes                   ; L’utilisateur possède une boîte vocale
+qualify=yes
+threewaycalling=yes
 
+[100](template)        ; Numéro SIP et Template utilisé
+fullname = Directeur           ; Nom complet de l'utilisateur us
+username = directeur           ; Nom d'utilisateur
+secret=password                ; Mot de passe
+mailbox = 100                  ; N° de boîte vocale
+context=Direction                 ; Contexte de l’utilisateur
 
-```shell	
+[105](template)
+fullname = Secretaire
+username = secretaire
+secret = password
+mailbox = 105
+context = Direction
 
-        
+...
+```
+Comme vous pouvez le voir ci-dessus, nous utilisons un template pour les différents utilisateurs. Nous attribuons un nom, un mot de passe et et un numéro à chaque utilisateur ainsi qu'une boîte vocale.
+
+Puis, nous avons le fichier `extensions.conf` qui permet le `routage` des appels en fonction des utilisateurs. 
+
+```conf
+[Atelier]
+
+exten => _4[0-8]X,1,Dial(SIP/${EXTEN}, 40)
+exten => _4[0-8]X,2,Voicemail(${EXTEN}@Atelier_vm)
+
+[Commerciaux]
+...
 ```
 
+Comme dit précédemment, cette étape nous permet de router les différents appels entre les utilisateurs. De plus, il facilite les communications puisque tout est ordonné et structuré en fonction des utilisateurs.
 
-### Fichiers de zones
-Nous avons crée le fichier de zone `l2-1.ephec-ti.be`.
+L'implémentation du fichier `sip.conf`, il est complétement nécessaire à l'utilisation de la VOIP. C'est l'un des fichiers de configuration les plus importants, car c'est là que vous définissez le fonctionnement du protocole SIP (à la fois pour définir les utilisateurs qui se connectent à notre Asterisk et pour définir les autres serveurs auxquels se connecter).
 
-
-```shell
-$ORIGIN l2-1.ephec-ti.be.
-$TTL 86400
-@               IN     SOA      ns.l2-1.ephec-ti.be.     contact.l2-1.ephec-ti.be. (
-                               	2001062501 ; serial
-                                21600      ; refresh after 6 hours
-                                3600       ; retry after 1 hour
-                                1209600     ; expire after 1 week
-                                86400)    ; minimum TTL of 1 day
-	IN     NS              ns.l2-1.ephec-ti.be.
-ns      IN      A              135.125.101.200
-
-	IN	MX	10	mail ; Voir explication MAIL juste en-dessous
-; RR pour service WEB
-b2b     IN      A              135.125.101.200
-www	IN      A              135.125.101.200
-
-; RR pour service MAIL
-mail	IN	A	       135.125.101.200
-smtp	IN	CNAME	       mail
-
-; RR pour service VOIP
-sip	IN      A              135.125.101.200
-_sip._tcp 	SRV     0       0       5060        sip
-_sip._udp	SRV     0       0       5060        sip
-``` 
-
-Comme il est indiqué précédemment, nous avons plusieurs Ressource Records, un par service.
-Pour la plupart d'entre, le RR sont de type A qui indique tout simplement l'adresse IPv4 du service indiqué.
-
-Pour les explications pour le serveur MAIL, quelques explications intéressantes : 
-> La répartition des courriers n'est pas égale, mais des priorités doivent être fixées. Le serveur dont le numéro est le plus bas a la plus haute priorité et c'est donc vers lui que la première tentative est dirigée. S'il n'est pas disponible, le serveur suivant ayant la valeur la plus basse sera choisi.
-> Dans notre cas, nous ne disposons actuellement que d'un seul serveur.
-
-
-
-
-***
-
-
-Après avoir créé / modifié tous ces fichiers, il est maintenant possible de lancer le service bind en mode soa grâce à la commande suivante :
-
-```shell
-
+```conf
+[general]
+language=fr
+udpbindaddr=0.0.0.0     ; Ecoute UDP sur toutes les interfaces sur le port
+tcpenable=yes           ; Activer connexions TCP
+tcpbindaddr=0.0.0.0     ; Ecoute TCP sur toutes les interfaces sur le port
+context=incoming
+allowguest=yes          ; autorise les appels depuis un autre domain
+srvlookup=yes           ; Activer la recherche DNS pour les appels sortants
+externip=135.125.101.200  ; Adresse IP du VPS
+localnet= 135.125.101.200
+bindport=5060
+videosupport = yes
 ```
-</details>
+
+Pour ce qui concerne le fichier `features.conf`, il est nécessaire pour différentes fonctionnalité supplémentaires comme le transfer.
+```conf
+[featuremap]
+blindxfer => **                ; Blind transfer  (default is #) -- Make sure to set the T and/or t option in the Dial() or Queue() app call!
+atxfer => ##                  ; Attended transfer  -- Make sure to set the T and/or t option in the Dial() or Queue()  app call!
+```
+
+Après avoir créé / modifié tous ces fichiers, il est maintenant possible de lancer le service asterisk grâce à la commande suivante :
+
+```shell
+voip# service asterisk start
+```
+
 
