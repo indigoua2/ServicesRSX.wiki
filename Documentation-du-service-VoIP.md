@@ -1,4 +1,7 @@
 ## Organisation des configurations 
+Toute la configuration de la VoIp se situe dans le répertoire : `/Services/Interne/VoIP/fichiers`. On y retrouve notamment : 
+
+
 
 
 ## Modifier les éléments du service
