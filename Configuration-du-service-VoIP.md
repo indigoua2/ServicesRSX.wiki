@@ -9,21 +9,19 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 
 ### Fonctionnalités qui fonctionnent :
 
-- [ ] Installation d'Asterisk
-- [ ] Fichiers des configurations sont réalisés
-- [ ] Implémentation d'un docker-compose
-- [ ] Communications
-   - [ ] Implémentation d'un identifiant SIP pour chaque poste
-   - [ ] Tous les départements peuvent joindre les autres départements
-   - [ ] Directeur et secrétaire peuvent joindre tout le monde
-   - [ ] Appel vers directeur sont rédirigés vers secrétaire 
-   - [ ] Appel extérieur aboutit sur secrétaire
-   - [ ] Tous les employés disposent d'une boite vocale
-   - [ ] Directeur, secrétaire, commerciaux et comptables peuvent joindre l'extérieur
+- [ X] Installation d'Asterisk
+- [ X] Fichiers des configurations sont réalisés
+- [ X] Implémentation d'un docker-compose
+- [ X] Communications
+   - [ X] Implémentation d'un identifiant SIP pour chaque poste
+   - [ X] Tous les départements peuvent joindre les autres départements
+   - [ X] Directeur et secrétaire peuvent joindre tout le monde
+   - [ X] Appel vers directeur sont rédirigés vers secrétaire 
+   - [ X] Appel extérieur aboutit sur secrétaire
+   - [ X] Tous les employés disposent d'une boite vocale
+   - [ X] Directeur, secrétaire, commerciaux et comptables peuvent joindre l'extérieur
 
 
-
-</details>
 
 
 
