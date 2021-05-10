@@ -56,11 +56,11 @@ $ make install
 ```
 
 ## Troubleshooting
-**Commandes :**
+**Commandes[*](https://www.voip-info.org/asterisk-cli/) :**
  
 <details>
  
-1. Utilisation de la commande `dig`.
+1. Utilisation de la commande `dig`
    > Permet de faire des requêtes DNS à un résolveur DNS.
 2. Utilisation de la commande `nmap`
    > Permet de vérifier les ports ouverts.
