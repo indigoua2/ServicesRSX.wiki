@@ -27,6 +27,7 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 
 ## Fichiers de configuration
 	
+Important : Voir [Documentation](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-VoIP) pour modifier les fichiers.
 
 ### Organisation des fichiers
 Les fichiers de configuration pour ce service se trouvent dans les répertoires [DMZ](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ).
@@ -112,7 +113,26 @@ bindport=5060
 videosupport = yes
 ```
 
+La boite vocale est aussi indispensable et pour l'implémenter il suffit de créer le fichier `voicemail.conf` permettant la configuration de la messagerie vocale d'Astérisk. Chaque poste utilisateur doit contenir une messagerie vocale. 
+Il suffit de suivre le modèle suivant :
+
+```conf
+[general]
+maxmsg=100          ; Nombre max de message sur la Voicemail. Si elle est pleine, il n'est pas possible de rajouter des messages
+maxsecs=0           ; Durée max d'un message. "0" = pas de limite
+minsecs=2           ; Durée minimum d'un message
+maxlogins=3         ; Nombre max d'erreur de login
+review=no           ; Permet à l'appelant de réécouter son message avant de le transmettre à la Voicmail. Accessible en terminant le message par #
+saycid=no           ; Dicte le numéro de l'appelant avant de jouer le message qu'il a laissé
+
+[Direction_boite]
+100 => XXXX, Direction #Par poste, on donne un mot de passe pour accéder à sa boite vocale
+
+...
+```
+
 Pour ce qui concerne le fichier `features.conf`, il est nécessaire pour différentes fonctionnalité supplémentaires comme le transfer.
+
 ```conf
 [featuremap]
 blindxfer => **                ; Blind transfer  (default is #) -- Make sure to set the T and/or t option in the Dial() or Queue() app call!
