@@ -63,44 +63,28 @@ $ make install
    > Permet de vérifier les ports ouverts.
 3. Utilisation de la commande `ping`
    > Permet de vérifier la disponibilité d'un hôte.
-4. Utilisation de l'outil [MX Toolbox](http://mxtoolbox.com)
-   > Permet de vérifier le bon fonctionnement du service DNS.
+4. Utiliser la commande `show dialplan`
+   > Pour afficher le plan de numérotation.
+5. Utiliser la commande `show codecs`
+   > Pour afficher les informations sur les codecs.
+6. Utiliser la commande `sip show channels`
+   > Pour afficher les canaux sip actifs.
+7. Utiliser la commande `sip show users`
+   > Pour afficher la liste des utilisateurs sip.   
 
 **Vérifier la syntaxe des fichiers**
 
-#### 1. Afin de vérifier que les fichiers de zones sont bien rédigés et sans faute, veuillez utiliser la commande
-```shell
-bind# named-checkzone nomDuFichierDeZone nomDuFichierDeZone
-``` 
-Dans le cas où il n'y pas de faute sur le fichier vous obtenez un OK :
-```shell
-bind# named-checkzone l2-1.ephec-ti.be l2-1.ephec-ti.be 
-zone l2-1.ephec-ti.be/IN: loaded serial 2001062501
-OK
-``` 
+Afin de vérifier que nous n’avons pas fait d’erreur de syntaxe, nous pouvons utiliser la commande `sip reload` afin de reloader la configuration.[*](https://blog.malandra.be/asterisk-configuration/)
 
-#### 2. Afin de vérifier que les fichiers de configuration sont bien rédigés et sans faute, veuillez utiliser la commande
-```shell
-bind# named-checkconf nomDuFichierDeConfiguration
-``` 
-Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le cas contraire, vous obtiendrez une ligne indiquant où se situe la faute.
-
-**CONSULTATION DES LOGS**
+**Consultation des logs**
 
 En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `history.log` se trouvant dans le répertoire `var/log/`.
 
-### ERREURS FRÉQUENTES
+## Erreurs fréquentes
 
-Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, voici une liste non-exhaustive.
+Plusieurs erreurs peuvent provoquer que notre service Asterisk ne marche pas / plus, voici une liste non-exhaustive : 
 
 <details>
 
-1. En utilisant un firewall, celui-ci bloque automatiquement le port 53. 
-    > Une bonne configuration du firewall est requise.
-2. Mauvaise configuration du fichier de zone
-    > Lisez attentivement la section 'Troubleshooting'
-3. Mauvaise écoute dans le fichier `named.conf`
-    > Si dans le fichier, le `listen-on` écoute sur 127.0.0.1, cela veut dire qu'il ne s'écoute qu'à lui même
-    
-    > Impérative de changer cela
+
 </details>
