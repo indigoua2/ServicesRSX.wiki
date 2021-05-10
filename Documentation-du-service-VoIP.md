@@ -38,7 +38,7 @@ username = exemple
 secret= <mot de passe>
 context = <context>
 ```
-Pour **supprimer** un contexte, il suffit d'effacer sa configuration.  
+Pour **supprimer** un utilisateur, il suffit d'effacer sa configuration.  
 
 ## Mise à jour des éléments du service
 
