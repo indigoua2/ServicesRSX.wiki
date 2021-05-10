@@ -27,6 +27,7 @@ exten => _6XXX,2,Hangup()
 * **Hangup()** permet de raccrocher si il n’y a pas de réponses au bout des 20 secondes.
  
 </details>
+ 
 Pour **supprimer** un contexte, il suffit d'effacer sa configuration.
 
 ### Ajouter un utilisateur
