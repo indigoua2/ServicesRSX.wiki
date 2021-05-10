@@ -86,8 +86,8 @@ Puis, nous avons le fichier `extensions.conf` qui permet le `routage` des appels
 ```conf
 [Atelier]
 
-exten => _4[0-8]X,1,Dial(SIP/${EXTEN}, 40)
-exten => _4[0-8]X,2,Voicemail(${EXTEN}@Atelier_vm)
+exten => _4[0-8]X,1,Dial(SIP/${EXTEN}, 40,t)
+exten => _4[0-8]X,2,Voicemail(${EXTEN}@Atelier_boite)
 
 [Commerciaux]
 ...
