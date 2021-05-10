@@ -41,12 +41,66 @@ context = <context>
 ```
 Pour **supprimer** un utilisateur, il suffit d'effacer sa configuration.  
 
-## Mise à jour des éléments du service
-
+## Mise à jour des éléments du service[*](http://www.asteriskdocs.org/en/3rd_Edition/asterisk-book-html-chunk/Installing_id292827.html)
+Pour voir la version d'Asterisk il faut faire : 
+```shell
+asterisk -r
+core show version
+```
+Pour mettre à jour le service il suffit de faire : 
+```shell
+$ cd ~/src/asterisk-complete/asterisk/1.8.<your version number>/
+$ ./configure
+$ make
+$ make install
+```
 
 ## Troubleshooting
-### Commandes
-### Logs
+**Commandes :**
+1. Utilisation de la commande `dig`.
+   > Permet de faire des requêtes DNS à un résolveur DNS.
+2. Utilisation de la commande `nmap`
+   > Permet de vérifier les ports ouverts.
+3. Utilisation de la commande `ping`
+   > Permet de vérifier la disponibilité d'un hôte.
+4. Utilisation de l'outil [MX Toolbox](http://mxtoolbox.com)
+   > Permet de vérifier le bon fonctionnement du service DNS.
 
+**Vérifier la syntaxe des fichiers**
 
-## Erreurs fréquentes
+#### 1. Afin de vérifier que les fichiers de zones sont bien rédigés et sans faute, veuillez utiliser la commande
+```shell
+bind# named-checkzone nomDuFichierDeZone nomDuFichierDeZone
+``` 
+Dans le cas où il n'y pas de faute sur le fichier vous obtenez un OK :
+```shell
+bind# named-checkzone l2-1.ephec-ti.be l2-1.ephec-ti.be 
+zone l2-1.ephec-ti.be/IN: loaded serial 2001062501
+OK
+``` 
+
+#### 2. Afin de vérifier que les fichiers de configuration sont bien rédigés et sans faute, veuillez utiliser la commande
+```shell
+bind# named-checkconf nomDuFichierDeConfiguration
+``` 
+Dans le cas où il n'y pas de faute sur le fichier, vous n'obtenez rien. Dans le cas contraire, vous obtiendrez une ligne indiquant où se situe la faute.
+
+**CONSULTATION DES LOGS**
+
+En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `history.log` se trouvant dans le répertoire `var/log/`.
+
+### ERREURS FRÉQUENTES
+
+Plusieurs erreurs peuvent provoquer que notre service DNS ne marche pas / plus, voici une liste non-exhaustive.
+
+<details>
+
+1. En utilisant un firewall, celui-ci bloque automatiquement le port 53. 
+    > Une bonne configuration du firewall est requise.
+2. Mauvaise configuration du fichier de zone
+    > Lisez attentivement la section 'Troubleshooting'
+3. Mauvaise écoute dans le fichier `named.conf`
+    > Si dans le fichier, le `listen-on` écoute sur 127.0.0.1, cela veut dire qu'il ne s'écoute qu'à lui même
+    
+    > Impérative de changer cela
+</details>
