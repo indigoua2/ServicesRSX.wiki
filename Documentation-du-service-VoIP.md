@@ -72,13 +72,13 @@ $ make install
 7. Utiliser la commande `sip show users`
    > Pour afficher la liste des utilisateurs sip.   
 
-**Vérifier la syntaxe des fichiers**
+**Vérifier la syntaxe des fichiers :**
 
 Afin de vérifier que nous n’avons pas fait d’erreur de syntaxe, nous pouvons utiliser la commande `sip reload` afin de reloader la configuration.[*](https://blog.malandra.be/asterisk-configuration/)
 
-**Consultation des logs**
+**Consultation des logs :**
 
-En cas de dysfonctionnement, n'hésitez pas à consulter le fichier `history.log` se trouvant dans le répertoire `var/log/`.
+Dans le répertoire `/var/log/asterisk/cdr-csv/Master.csv` se trouvent l'historique de tous les appels.[*](https://www.voip-info.org/asterisk-debugging/#MessageLog) 
 
 ## Erreurs fréquentes
 
@@ -86,5 +86,7 @@ Plusieurs erreurs peuvent provoquer que notre service Asterisk ne marche pas / p
 
 <details>
 
-
+1. Nous avons rencontré quelques soucis avec les application Zoiper et Linphone (impossible de se connecter avec un utilisateur sip, impossible d'accéder à la boite vocale, ...). L'unique solution trouvée était de réinstaller l'application.
+2. Un message d'erreur peut s'afficher quand on essaye de faire un appel, vous trouverez [ici](https://hivoox.fr/blog/erreurs-sip.html) une liste des codes d'erreurs ainsi que leur signification.
+ 
 </details>
