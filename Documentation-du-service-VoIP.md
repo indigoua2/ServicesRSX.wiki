@@ -27,9 +27,10 @@ exten => _6XXX,2,Hangup()
 * **Hangup()** permet de raccrocher si il n’y a pas de réponses au bout des 20 secondes.
  
 </details>
- 
+Pour **supprimer** un contexte, il suffit d'effacer sa configuration.
+
 ### Ajouter un utilisateur
-Pour ajouter un utilisateur et donc un nouveau numéro il suffit d'ajouter un utilisateur dans le fichier `users.conf` en suivant ce modèle[*](http://idfsat.blogspot.com/2013/12/configuration-dasterisk-et-creation-des.html) : 
+Pour ajouter un utilisateur et donc un nouveau numéro il suffit d'ajouter un utilisateur dans le fichier `users.conf` en suivant ce modèle : 
 ```
 [<numéro>](default_template)
 fullname = Exemple
@@ -37,8 +38,7 @@ username = exemple
 secret= <mot de passe>
 context = <context>
 ```
-### Supprimer un numéro
-### Modifier un numéro
+Pour **supprimer** un contexte, il suffit d'effacer sa configuration.  
 
 ## Mise à jour des éléments du service
 
