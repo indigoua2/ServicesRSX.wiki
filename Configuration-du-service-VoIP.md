@@ -67,14 +67,14 @@ threewaycalling=yes
 [100](template)        ; Numéro SIP et Template utilisé
 fullname = Directeur           ; Nom complet de l'utilisateur us
 username = directeur           ; Nom d'utilisateur
-secret=password                ; Mot de passe
+secret=XXXX                ; Mot de passe
 mailbox = 100                  ; N° de boîte vocale
 context=Direction                 ; Contexte de l’utilisateur
 
 [105](template)
 fullname = Secretaire
 username = secretaire
-secret = password
+secret = XXXX
 mailbox = 105
 context = Direction
 
