@@ -28,7 +28,7 @@ exten => _6XXX,2,Hangup()
  
 </details>
  
-Pour **supprimer** un contexte, il suffit d'effacer sa configuration.
+Pour **supprimer** un contexte, il suffit d'effacer sa configuration. Pour **modifier** un contexte existant, il suffit de le modifier dans le fichier `extensions.conf`.
 
 ### Ajouter un utilisateur
 Pour ajouter un utilisateur et donc un nouveau numéro il suffit d'ajouter un utilisateur dans le fichier `users.conf` en suivant ce modèle : 
@@ -39,7 +39,7 @@ username = exemple
 secret= <mot de passe>
 context = <context>
 ```
-Pour **supprimer** un utilisateur, il suffit d'effacer sa configuration.  
+Pour **supprimer** un utilisateur, il suffit d'effacer sa configuration. Pour **modifier** un utilisateur existant, il suffit de le modifier dans le fichier `users.conf`. 
 
 ## Mise à jour des éléments du service[*](http://www.asteriskdocs.org/en/3rd_Edition/asterisk-book-html-chunk/Installing_id292827.html)
 Pour voir la version d'Asterisk il faut faire : 
