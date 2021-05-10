@@ -152,7 +152,7 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 		<td></td>
 		<td></td>
 		<td></td>
-		<td></td>
+		<td>Validation de la configuration</td>
 		<td></td>
 	</tr>
 	<tr>
