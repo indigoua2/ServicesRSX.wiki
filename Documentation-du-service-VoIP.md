@@ -57,6 +57,9 @@ $ make install
 
 ## Troubleshooting
 **Commandes :**
+ 
+<details>
+ 
 1. Utilisation de la commande `dig`.
    > Permet de faire des requêtes DNS à un résolveur DNS.
 2. Utilisation de la commande `nmap`
@@ -71,6 +74,9 @@ $ make install
    > Pour afficher les canaux sip actifs.
 7. Utiliser la commande `sip show users`
    > Pour afficher la liste des utilisateurs sip.   
+ 
+</details>
+ 
 
 **Vérifier la syntaxe des fichiers :**
 
