@@ -30,7 +30,7 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 Important : Voir [Documentation](https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-VoIP) pour modifier les fichiers.
 
 ### Organisation des fichiers
-Les fichiers de configuration pour ce service se trouvent dans les répertoires [DMZ](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ).
+Les fichiers de configuration pour ce service se trouvent dans le répertoire [VOIP](https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ/VOIP/fichiers).
 
 Ils sont organisés de la manière suivante : 
 * Les fichiers de configuration du **_VOIP_** se retrouvent dans le répertoire **_DMZ_**.
