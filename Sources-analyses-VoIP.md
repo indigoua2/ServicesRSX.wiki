@@ -12,6 +12,15 @@
 * https://www.sangoma.com/blog/asterisk-freepbx-difference/
 * https://www.cozentic.com/que-es-pbx/
 
+## Documentation
+
+* http://idfsat.blogspot.com/2013/12/configuration-dasterisk-et-creation-des.html
+* http://www.asteriskdocs.org/en/3rd_Edition/asterisk-book-html-chunk/Installing_id292827.html
+* https://www.voip-info.org/asterisk-cli/
+* https://blog.malandra.be/asterisk-configuration/
+* https://www.voip-info.org/asterisk-debugging/#MessageLog
+* https://hivoox.fr/blog/erreurs-sip.html
+ 
 
 ## Analyse sécurité
 
