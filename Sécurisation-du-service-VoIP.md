@@ -1,6 +1,6 @@
 # Analyse de sécurité
 
-## Identification des risques pour le service WEB
+## Identification des risques pour le service VOIP
 
 Vous retrouverez ci-dessus quelques unes des attaques possibles à l'encontre des services VoIP.
 <br>
@@ -70,7 +70,7 @@ La différence avec le spam se situe surtout au niveau de l'identification de l'
 
 
 
-## Contre-mesures possibles pour sécuriser le service MAIL
+## Contre-mesures possibles pour sécuriser le service VOIP
 
 <details>
 <summary>&emsp; Contre-mesure Ecoutes téléphoniques</summary><br>
@@ -133,7 +133,7 @@ Pour que les deux connexions soient totalement séparées, il est possible d'env
 
 
 
-## Justification et contre-mesures mises en place pour le service WEB
+## Justification et contre-mesures mises en place pour le service VOIP
 
 
 <h6>Toutes les sources utiles à l'analyse de la sécurisation du service voip peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-VoIP#analyse-s%C3%A9curit%C3%A9]].</h6>
