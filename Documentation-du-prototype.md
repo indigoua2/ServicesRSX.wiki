@@ -1,3 +1,38 @@
+# Guide de maintenance
+```Le guide de maintenance explique comment mettre à jour et configurer adéquatement un VPS vierge (ex : mises à jour des packages, installation de Docker, organisation des fichiers, gestion des utilisateurs, …)```
+
+
+Les différents fichiers se retrouvent dans [[Services|https://github.com/indigoua2/ServicesRSX/tree/main/Services]]. Dans ce répertoire vous allez trouver 3 sous-répertoires, qui représentent les différentes zones ; ```DMZ```, ```INTERNE```, et ```USER```. Chaque zone contient d'autres répertoires, qui représentent les services déployés dans la zone, et chacun d'eux possède donc les différents fichiers de configuration nécessaires :
+
+* DMZ
+    * SOA-EXT
+        * Le fichier named.conf contenant les directives de notre SOA.
+        * Le fichier l2-1.ephec-ti.be qui contient les RR de la zone ainsi que les informations nécéssaire pour la délégation.
+        * Dockerfile
+    * VOIP
+    * WEB
+    * docker-compose.yml
+* INTERNE
+    * DB
+    * ERP
+    * RESOLVER
+    * SOA-INTERNE
+    * docker-compose.yml
+* USER
+    * Atelier
+        * Dockerfile
+        * atelier.yml
+    * Commerciaux
+    * Compta
+    * Direction
+    * Secretariat
+
+
+
+# Guide de déploiement
+```Le guide de déploiement explique clairement comment déployer chaque service sur un VPS vierge (idéalement : une commande docker run ou docker-compose up). + La procédure de déploiement est simple et fonctionnelle (démo)```
+
+
 # Bind
 
 * Installer Bind9
