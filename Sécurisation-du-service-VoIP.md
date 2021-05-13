@@ -69,7 +69,6 @@ La différence avec le spam se situe surtout au niveau de l'identification de l'
 </details>
 
 
-
 ## Contre-mesures possibles pour sécuriser le service VOIP
 
 <details>
@@ -132,8 +131,88 @@ Pour que les deux connexions soient totalement séparées, il est possible d'env
 </details>
 
 
-
 ## Justification et contre-mesures mises en place pour le service VOIP
+
+Plusieurs éléments ont été mis en place afin d'assurer la sécurité de notre service web. Cela va de scripts complets implémentés à de simples instructions placées dans les fichiers de configuration.
+
+<details>
+<summary>Fail2Ban</summary><br>
+
+Afin de protéger le serveur VoIP contre les ```ATTAQUES BRUTE-FORCE```, nous avons mis en place **Fail2Ban**.
+Fail2Ban est un outil propre aux systèmes Linux, permettant de se protéger contre les attaques de brute force d’authentification (SSH, Apache, FTP, etc…). <br>
+Il est possible de configurer Fail2Ban pour qu’il protège Asterisk, qui n'est donc pas un outil propre à ce dernier. <br>
+
+Dans le cas d’Asterisk, Fail2Ban va analyser les logs d’Asterisk, à la recherche de tentatives de connexions échouées. <br>
+Si Fail2Ban détecte plus d’un certain nombre de connexions échouées, il va bloquer l’IP source du client qui tente de se connecter. <br>
+Il est bien entendu possible de paramétrer le nombre de connexion menant à un blocage. <br>
+De même qu’il est possible de paramétrer le temps de blocage, ou l’intervalle de temps de recherche de Fail2Ban (ex. : bloquer un client pendant 1h après 5 tentatives d’authentifications manquées en 10 min). <br>
+Le blocage se fait à l’aide d’une règle IP table. ([[a|https://www.networklab.fr/fail-2-ban/]]) 
+
+
+La première modification à faire est donc d'installer Fail2Ban et de le démarrer ;
+```shell
+apt-get install fail2ban
+```
+```shell
+/etc/init.d/fail2ban start
+``` 
+<br>
+
+Ensuite, dans le fichier _/etc/fail2ban/jail.conf_, nous allons préciser notre IP afin de ne pas nous bloquer nous-même ; nous plaçons donc notre IP en liste blanche :
+
+```shell
+[DEFAULT]
+ignoreip = 127.0.0.1 172.16.1.4
+``` 
+<br>
+
+Après cela, nous modifions le fichier _/etc/fail2ban/filter.d/asterisk.conf_ afin le créer le filtre Fail2Ban pour Asterisk. Pour ce faire, nous y insérons les lignes suivantes : 
+
+```shell
+[INCLUDES]
+
+[Definition]
+failregex = NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - Wrong password
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - No matching peer found
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - No matching peer found
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - Username/auth name mismatch
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - Device does not match ACL
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - Peer is not supposed to register
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - ACL error (permit/deny)
+        NOTICE.* .*: Registration from '.*' failed for '<HOST>:.*' - Device does not match ACL
+        NOTICE.* .*: Registration from '\".*\".*' failed for '<HOST>:.*' - No matching peer found
+        NOTICE.* .*: Registration from '\".*\".*' failed for '<HOST>:.*' - Wrong password
+        NOTICE.* <HOST> failed to authenticate as '.*'$
+        NOTICE.* .*: No registration for peer '.*' \(from <HOST>\)
+        NOTICE.* .*: Host <HOST> failed MD5 authentication for '.*' (.*)
+        NOTICE.* .*: Failed to authenticate user .*@<HOST>.*
+        NOTICE.* .*: <HOST> failed to authenticate as '.*'
+        NOTICE.* .*: <HOST> tried to authenticate with nonexistent user '.*'
+        VERBOSE.*SIP/<HOST>-.*Received incoming SIP connection from unknown peer
+
+ignoreregex =
+``` 
+<br>
+
+Et pour finir, nous créons la prison, qui a donc pour but de faire le lien entre le filtre et le fichier de log. C'est également elle qui définit les paramètres de blocage. Dans le fichier _/etc/fail2ban/jail.conf_, nous ajoutons donc : 
+
+```shell
+[asterisk-iptables]
+
+enabled  = true
+filter   = asterisk
+action   = iptables-allports[name=ASTERISK, protocol=all]
+
+logpath  = /var/log/asterisk/messages
+maxretry = 5
+bantime = 3600
+findtime = 120
+``` 
+(qui spécifie donc un maximum de 5 tentatives manquées en l'espace de 2 minutes ; au-delà, l'utilisateur est bloqué pour 1 heure)
+
+Sources : ([[a|https://www.networklab.fr/fail-2-ban/]]) ([[b|https://unix.stackexchange.com/questions/268357/how-to-configure-fail2ban-with-systemd-journal]]) ([[c|https://sebw.info/index.php?article23/tutoriel-sur-l-installation-et-la-configuration-de-fail2ban]])
+
+</details>
 
 
 <h6>Toutes les sources utiles à l'analyse de la sécurisation du service voip peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-VoIP#analyse-s%C3%A9curit%C3%A9]].</h6>
