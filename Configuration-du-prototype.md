@@ -148,10 +148,10 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 	</tr>
 	<tr>
 		<th>S15 10/05</th>
-		<td></td>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>/</td>
+		<td>/</td>
+		<td>Configuration</td>
 		<td>Validation de la configuration</td>
 		<td></td>
 	</tr>
