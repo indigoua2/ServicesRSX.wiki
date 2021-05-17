@@ -4,7 +4,9 @@
 
 Pour la gestion du repository, chacun réalise les commits avec une description. En général les commits de configuration sont faits par la personne en charge du service en question. 
 Les différents fichiers sont stockés sous cette arborescence : 
-
+ 
+<details>
+ 
 ```
 Code
 +-- img
@@ -86,6 +88,8 @@ Code
     +-- routage.sh
     +-- ufw.sh
 ```
+
+</details>
 
 ## Workflow de développement
 
