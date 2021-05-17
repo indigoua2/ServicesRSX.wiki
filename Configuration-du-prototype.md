@@ -160,7 +160,7 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 		<td></td>
 		<td></td>
 		<td></td>
-		<td></td>
+		<td>Configuration</td>
 		<td></td>
 		<td></td>
 	</tr>
