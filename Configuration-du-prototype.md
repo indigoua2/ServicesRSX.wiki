@@ -5,6 +5,17 @@
 Pour la gestion du repository, chacun réalise les commits avec une description. En général les commits de configuration sont faits par la personne en charge du service en question. 
 Les différents fichiers sont stockés sous cette arborescence : 
 
+```
++-- img
++-- Services
+|   +-- begin-with-the-crazy-ideas.textile
+|   +-- on-simplicity-in-technology.markdown
++-- Scripts
+|   +-- footer.html
+|   +-- header.html
+
+```
+
 ## Workflow de développement
 
 Explication + schéma de toutes les étapes depuis l'édition d'un fichier de configuration en local jusqu'au déploiement dans un container sur un VPS.
