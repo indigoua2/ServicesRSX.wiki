@@ -8,6 +8,8 @@ Présentation et explication de vos conventions.
 
 Explication + schéma de toutes les étapes depuis l'édition d'un fichier de configuration en local jusqu'au déploiement dans un container sur un VPS.
 
+## Mise en page du wiki
+
 ## Etat d’avancement et de fonctionnement du prototype
 
 <table>
