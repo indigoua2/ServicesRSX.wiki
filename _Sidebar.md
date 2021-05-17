@@ -47,4 +47,4 @@
 * <a href="https://github.com/indigoua2/ServicesRSX/wiki/Docker">Analyse Docker</a>
 * <a href="https://github.com/indigoua2/ServicesRSX/wiki/Sources-Avanc%C3%A9">Sources Avancé</a>
 * <a href="https://github.com/indigoua2/ServicesRSX/wiki/Automatisation-avec-des-scripts">Automatisation</a>
-* <a href="https://github.com/indigoua2/ServicesRSX/wiki/Checklist">Chechlist</a>
+* <a href="https://github.com/indigoua2/ServicesRSX/wiki/Checklist">Checklist</a>
