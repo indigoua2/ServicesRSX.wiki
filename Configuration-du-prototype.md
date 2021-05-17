@@ -6,14 +6,85 @@ Pour la gestion du repository, chacun réalise les commits avec une description.
 Les différents fichiers sont stockés sous cette arborescence : 
 
 ```
+Code
 +-- img
-+-- Services
-|   +-- begin-with-the-crazy-ideas.textile
-|   +-- on-simplicity-in-technology.markdown
 +-- Scripts
-|   +-- footer.html
-|   +-- header.html
-
++-- Services
+    +-- DMZ
+        +-- SOA-EXT
+            +-- Dockerfile
+            +-- l2-1.ephec-ti.be
+            +-- named.conf
+        +-- VOIP
+            +-- fichiers
+                +-- asterisk.conf
+                +-- extensions.conf
+                +-- features.conf
+                +-- jail.conf
+                +-- logger.conf
+                +-- sip.conf
+                +-- users.conf
+                +-- voicemail.conf
+            +-- Dockerfile
+        +-- WEB
+            +-- Dockerfile
+            +-- apache2.conf
+            +-- b2b.conf
+            +-- b2b.php
+            +-- www.ssl.conf
+            +-- www.conf
+            +-- www.html
+        +-- docker-compose.yml
+    +-- INTERNE
+        +-- DB
+            +-- Dockerfile
+            +-- db.sql
+        +-- ERP
+            +-- Dockerfile
+            +-- apache2.conf
+            +-- index.php
+            +-- intranet.conf
+            +-- resolv.conf
+        +-- RESOLVER
+            +-- Dockerfile
+            +-- named.conf
+            +-- resolv.conf
+        +-- SOA-INTERNE
+            +-- 0.16.172.in-addr.arpa
+            +-- Dockerfile
+            +-- intranet.ephec-ti.be
+            +-- named.conf
+            +-- resolv.conf
+        +-- docker-compose.yml
+    +-- USER
+        +-- Atelier
+            +-- Dockerfile
+            +-- atelier.yml
+            +-- resolv.conf
+        +-- Commerciaux
+            +-- Dockerfile
+            +-- commerciaux.yml
+            +-- resolv.conf
+        +-- Compta
+            +-- Dockerfile
+            +-- compta.yml
+            +-- resolv.conf
+        +-- Direction
+            +-- Dockerfile
+            +-- direction.yml
+            +-- resolv.conf
+        +-- Secretariat
+            +-- Dockerfile
+            +-- secretariat.yml
+            +-- resolv.conf
++-- Scripts
+    +-- docker-run.sh
+    +-- docker-stop-ext.sh
+    +-- docker-stop-int.sh
+    +-- docker.sh
+    +-- f2b.sh
+    +-- routage.sh
+    +-- ufw.sh
 ```
 
 ## Workflow de développement
