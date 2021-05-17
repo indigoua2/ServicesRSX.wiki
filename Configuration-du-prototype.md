@@ -10,6 +10,9 @@ Explication + schéma de toutes les étapes depuis l'édition d'un fichier de co
 
 ## Mise en page du wiki
 
+Concernant la mise en page du wiki, afin d'avoir un accès clair, celui-ci est séparé en différentes sections (une pour chaque service et une section avancée). Chaque section possède alors ses propres pages, pour les services : analyse, configuration, documentation, sécurisation et sources. Pour la section avancée, une page correspond à une compétence avancée.
+
+
 ## Etat d’avancement et de fonctionnement du prototype
 
 <table>
