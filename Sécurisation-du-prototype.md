@@ -47,6 +47,8 @@ printf "\n"
 sudo fail2ban-client status
 ```
 
+#### Configuration des jails
+
 ### UFW
 Pour l'installation il suffit de télécharger le [script ufw](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/ufw.sh) et ensuite d'utiliser la commande ``` sudo ./ufw.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
 1. Installation d'UFW
@@ -109,3 +111,5 @@ printf "Affichage du status UFW\033[1;36m"
 printf "\n"
 sudo ufw status
 ```
+
+### Refus de l'accès SSH en root
