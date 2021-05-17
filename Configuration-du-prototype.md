@@ -178,6 +178,9 @@ Nous réalisons au moins une réunion par semaine en plus des heures de TP afin 
 
 Pour la documentation et la sécurisation des services, leur rédaction se fait également individuellement, une fois celles-ci finies, une autre personne du groupe va alors effectuer une relecture (orthographe, cohérence, ...).
 
+Quant aux compétences avancées, nous essayons d'en réaliser le plus possible sans oublier que le plus important est d'avoir toutes les compétences de base acquises. De temps à autres, nous faisons une "pause" dans l'avancement de la configuration des services pour travailler sur des compétences avancées.
+
 ### Bilan 1 au 25/04/2021
 Nous avançons assez bien dans le projet, nous avons décidé de laisser le mail de côté pour commencer la configuration de la VoIP qui nous semble plus facile. Nous continuons de faire au moins une réunion par semaine en plus du TP du lundi.
-### Bilan 2 au x/x/x
+### Bilan 2 au 17/05/2021
+Nous trouvons que nous avons bien avancé dans le projet, il reste juste le mail à terminer qui est une partie assez difficile pour nous. Nous sommes contentes de notre avancement et de la réalisation de ce projet. Quant à notre méthode de travail, nous avons essayé de la repenser mais celle-ci nous convient parfaitement et nous avons donc décidé de ne pas la changer.
