@@ -36,3 +36,14 @@ Comme indiqué plus haut, l'utilisation de **DNSSEC** est nécessaire afin d'emp
 dnssec-enable yes;
 dnssec-validation auto;
 ```
+Il faut ensuite générer des clés qui permettrons de signer la zone, ces deux commandes vont créer 4 clés : 
+```
+dnssec-keygen -a RSASHA256 -b 2048 -f KSK l2-1.ephec-ti.be
+dnssec-keygen -a RSASHA256 -b 1280 l2-1.ephec-ti.be
+```
+Ces 4 clés vont devoir être ajoutées au fichier de zone comme ceci : 
+```
+$INCLUDE <clé1>
+$INCLUDE <clé1>
+$INCLUDE <clé1>
+```
