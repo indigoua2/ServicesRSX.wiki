@@ -92,6 +92,7 @@ Code
 </details>
 
 ## Workflow de développement
+[!](https://github.com/indigoua2/ServicesRSX/blob/main/img/workflow2.png)
 
 Pour le développement du projet nous avons d'abord commencé par faire nos configurations en local car nos VPS n'étaient pas accessible pendant quelques semaines. Une fois ce problème résolu, nous avons exporté nos configurations sur les VPS afin de continuer le reste du projet dessus.
 
@@ -99,7 +100,7 @@ Pour les configurations de services nous les réalisons et testons sur les VPS, 
 
 Concernant l'importation des configurations sur Github, nous importons les configurations fonctionnelles sur notre repository Github manuellement 
 
-## Mise en page du wiki
+## Gestion du wiki
 
 Concernant la mise en page du wiki, afin d'avoir un accès clair, celui-ci est séparé en différentes sections (une pour chaque service et une section avancée). Chaque section possède alors ses propres pages, pour les services : analyse, configuration, documentation, sécurisation et sources. Pour la section avancée, une page correspond à une compétence avancée que nous souhaitons faire valider.
 
