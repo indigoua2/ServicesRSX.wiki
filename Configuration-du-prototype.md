@@ -2,7 +2,7 @@
 
 ## Conventions et bonnes pratiques pour le repository
 
-Pour la gestion du repository, chacun réalise les commits avec une description. En général les commits de configuration sont faits par la personne en charge du service en question. 
+Pour la gestion du repository, chacun réalise les commits avec une description du changement (ajout ou suprresion) effectué . En général les commits de configuration sont faits par la personne en charge du service en question. 
 Les différents fichiers sont stockés sous cette arborescence : 
  
 <details>
@@ -93,12 +93,15 @@ Code
 
 ## Workflow de développement
 
-Explication + schéma de toutes les étapes depuis l'édition d'un fichier de configuration en local jusqu'au déploiement dans un container sur un VPS.
+Pour le développement du projet nous avons d'abord commencé par faire nos configurations en local car nos VPS n'étaient pas accessible pendant quelques semaines. Une fois ce problème résolu, nous avons exporté nos configurations sur les VPS afin de continuer le reste du projet dessus.
+
+Pour les configurations de services nous les réalisons et testons sur les VPS, nous utilisons des Dockerfile .
+
+Concernant l'importation des configurations sur Github, nous importons les configurations fonctionnelles sur notre repository Github manuellement 
 
 ## Mise en page du wiki
 
-Concernant la mise en page du wiki, afin d'avoir un accès clair, celui-ci est séparé en différentes sections (une pour chaque service et une section avancée). Chaque section possède alors ses propres pages, pour les services : analyse, configuration, documentation, sécurisation et sources. Pour la section avancée, une page correspond à une compétence avancée.
-
+Concernant la mise en page du wiki, afin d'avoir un accès clair, celui-ci est séparé en différentes sections (une pour chaque service et une section avancée). Chaque section possède alors ses propres pages, pour les services : analyse, configuration, documentation, sécurisation et sources. Pour la section avancée, une page correspond à une compétence avancée que nous souhaitons faire valider.
 
 ## Etat d’avancement et de fonctionnement du prototype
 
@@ -252,7 +255,7 @@ Concernant la mise en page du wiki, afin d'avoir un accès clair, celui-ci est s
 		<td></td>
 		<td></td>
 		<td></td>
-		<td>Configuration</td>
+		<td>Configuration et sécurisation</td>
 		<td></td>
 		<td></td>
 	</tr>
