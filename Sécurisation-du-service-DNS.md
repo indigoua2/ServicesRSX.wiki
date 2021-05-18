@@ -44,6 +44,8 @@ dnssec-keygen -a RSASHA256 -b 1280 l2-1.ephec-ti.be
 Ces 4 clés vont devoir être ajoutées au fichier de zone comme ceci : 
 ```
 $INCLUDE <clé1>
-$INCLUDE <clé1>
-$INCLUDE <clé1>
+$INCLUDE <clé2>
+$INCLUDE <clé3>
+$INCLUDE <clé4>
 ```
+On signe la zone : `dnssec-signzone -o l2-1.ephec-ti.be -N INCREMENT -t -k l2-1.ephec-ti.be.ksk.key db.l2-1.ephec-ti.be l2-1.ephec-ti.be.zsk.key`
