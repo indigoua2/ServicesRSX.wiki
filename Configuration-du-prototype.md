@@ -2,7 +2,7 @@
 
 ## Conventions et bonnes pratiques pour le repository
 
-Pour la gestion du repository, chacun réalise les commits avec une description du changement (ajout ou suprresion) effectué . En général les commits de configuration sont faits par la personne en charge du service en question. 
+Pour la gestion du repository, chacune réalise les commits avec une description du changement (ajout ou suprresion) effectué . En général les commits de configuration sont faits par la personne en charge du service en question. 
 Les différents fichiers sont stockés sous cette arborescence : 
  
 <details>
