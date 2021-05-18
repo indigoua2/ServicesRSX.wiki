@@ -92,7 +92,7 @@ Code
 </details>
 
 ## Workflow de développement
-[!](https://github.com/indigoua2/ServicesRSX/blob/main/img/workflow2.png)
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/workflow2.png)
 
 Pour le développement du projet nous avons d'abord commencé par faire nos configurations en local car nos VPS n'étaient pas accessible pendant quelques semaines. Une fois ce problème résolu, nous avons exporté nos configurations sur les VPS afin de continuer le reste du projet dessus.
 
