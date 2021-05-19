@@ -253,12 +253,12 @@ Concernant la mise en page du wiki, afin d'avoir un accès clair, celui-ci est s
 	</tr>
 	<tr>
 		<th>S16 17/05</th>
-		<td></td>
-		<td></td>
-		<td></td>
+		<td>Configuration DNSSEC</td>
+		<td>/</td>
+		<td>/</td>
 		<td>Configuration et sécurisation</td>
-		<td></td>
-		<td></td>
+		<td>/</td>
+		<td>/</td>
 	</tr>
 </table>
 
