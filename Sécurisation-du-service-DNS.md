@@ -49,3 +49,6 @@ $INCLUDE <clé3>
 $INCLUDE <clé4>
 ```
 On signe la zone : `dnssec-signzone -o l2-1.ephec-ti.be -N INCREMENT -t -k l2-1.ephec-ti.be.ksk.key db.l2-1.ephec-ti.be l2-1.ephec-ti.be.zsk.key`
+ 
+Il suffit ensuite de redémarrer le container, la zone est signée.
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/DNSSEC.png)
