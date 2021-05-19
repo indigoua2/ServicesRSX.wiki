@@ -1,5 +1,5 @@
 ### UpTimeRobot
-
+![]()
 Ce logiciel effectue des vérifications périodiques à des intervalles déterminés que vous pouvez configurer vous-même dans le tableau de bord complet que propose l'outil. Actuellement, cet intervalle peut être défini entre 5 minutes et 24 heures.
 
 En cas de panne, il envoie des notifications aux comptes que vous avez saisis lors de sa mise en place. De cette façon, vous pouvez savoir immédiatement si un site est en panne et quand il sera de nouveau opérationnel.
