@@ -128,6 +128,50 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 </details>
 
+## Ajout - suppression - modification
+
+### Ajouter un USER
+
+Pour ajouter un utilisateur, il est uniquement nécessaire d'aller modifier le docker-compose du département dans lequel on souhaite ajouter quelqu'un, et y ajouter les lignes suivantes, dans la section services (toujours en nous basant sur l'atelier) : 
+
+```yml
+NOM_SERVICE:
+    build: .
+    networks:
+      NOM_POOL:
+          ipv4_address: ADRESSE_IP
+    volumes:
+      - ./resolv.conf:/etc/resolv.conf
+    container_name: NOM_CONTAINER
+```
+**NOM_SERVICE** représente le nom du service à démarrer. Le contenu de chaque service permet de décrire à Docker comment démarrer le conteneur pour ce service. <br>
+**NOM_POOL** représente le nom du sous-réseau auquel appartient l'adresse. Dans l'exemple [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-prototype/_edit#configuration-g%C3%A9n%C3%A9rale-%C3%A0-respecter]], ce serait ```atelier_net```. <br>
+**ADRESSE_IP** doit faire partie du pool d'adresses précisé dans la section plus bas ; ```networks```. <br>
+**NOM_CONTAINER** est le nom du container qui sera créé et possèdera donc l'adresse IP précisée au dessus.
+
+
+### Containers - images 
+
+1. Démarrer un container
+```shell
+docker start NOM_CONTAINER
+```
+
+2. Arrêter un container
+```shell
+docker stop NOM_CONTAINER
+```
+
+3. Supprimer un container
+```shell
+docker rm NOM_CONTAINER
+```
+
+4. Supprimer une image 
+```shell
+docker rmi NOM_IMAGE
+```
+
 
 
 # Guide de déploiement
@@ -135,12 +179,12 @@ sudo chmod +x /usr/local/bin/docker-compose
 
 Etant donné que nous possédons des docker-compose pour tous les éléments mis en place, le déploiement de chaque service se fait en quelques commandes ;
 
-1. Nous commençons par exécuter le docker-compose depuis le dossier adéquat(lien vers les différents docker-compose : [[DMZ|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/docker-compose.yml]], [[INTERNE|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/docker-compose.yml]], [[Ateliers|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Atelier/atelier.yml]], [[Commerciaux|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Commerciaux/commerciaux.yml]], [[Compta|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Compta/compta.yml]], [[Direction|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Direction/direction.yml]], [[Secrétariat|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Secretariat/secretariat.yml]]).
+1. Nous commençons par exécuter le docker-compose depuis le dossier adéquat(liens vers les différents docker-compose : [[DMZ|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/docker-compose.yml]], [[INTERNE|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/docker-compose.yml]], [[Ateliers|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Atelier/atelier.yml]], [[Commerciaux|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Commerciaux/commerciaux.yml]], [[Compta|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Compta/compta.yml]], [[Direction|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Direction/direction.yml]], [[Secrétariat|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Secretariat/secretariat.yml]]).
 ```shell
 docker-compose up -d 
 ```
 
-4. Une fois que le container est créé, il est possible de se rendre à l'intérieur de celui-ci ;
+2. Une fois que le container est créé, il est possible de se rendre à l'intérieur de celui-ci ;
 ```shell
 docker exec -ti nom_container /bin/bash
 ````
@@ -148,12 +192,12 @@ docker exec -ti nom_container /bin/bash
 
 ## Troubleshoot
 
-2. Une fois exécuter, il est possible de voir les containers qui sont en train de tourner, suite à l'exécution du docker-compose ;
+1. Une fois exécuté, il est possible de voir les containers qui sont créés, ainsi que leur état, suite à l'exécution du docker-compose ;
 ```shell
 docker ps -a
 ````
 
-3. Il est également possible de voir les différentes images utilisées ;
+2. Il est également possible de voir les différentes images utilisées ;
 ```shell
 docker images
 ````
