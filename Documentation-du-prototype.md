@@ -1,6 +1,4 @@
 # Guide de maintenance
-```Le guide de maintenance explique comment mettre à jour et configurer adéquatement un VPS vierge (ex : mises à jour des packages, installation de Docker, organisation des fichiers, gestion des utilisateurs, …)```
-
 
 Les différents fichiers se retrouvent dans [[Services|https://github.com/indigoua2/ServicesRSX/tree/main/Services]]. Dans ce répertoire vous allez trouver 3 sous-répertoires, qui représentent les différentes zones ; ```DMZ```, ```INTERNE```, et ```USER```. Chaque zone contient d'autres répertoires, qui représentent les services déployés dans la zone en question, et chacun d'entre eux possède donc les différents fichiers de configuration nécessaires (la hiérarchie propre à chaque service peut être retrouvée dans la documentation du service en question) :
 
@@ -190,19 +188,18 @@ docker rmi NOM_IMAGE
 
 
 # Guide de déploiement
-```Le guide de déploiement explique clairement comment déployer chaque service sur un VPS vierge (idéalement : une commande docker run ou docker-compose up). + La procédure de déploiement est simple et fonctionnelle (démo)```
 
 Etant donné que nous possédons des docker-compose pour tous les éléments mis en place, le déploiement de chaque service se fait très facilement ;
 
 1. Nous commençons par exécuter le docker-compose depuis le dossier adéquat.
 
-1a. Pour les docker-compose de la [[DMZ|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/docker-compose.yml]] et de l' [[INTERNE|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/docker-compose.yml]], la commande est la suivante : 
+**1a**. Pour les docker-compose de la [[DMZ|https://github.com/indigoua2/ServicesRSX/blob/main/Services/DMZ/docker-compose.yml]] et de l' [[INTERNE|https://github.com/indigoua2/ServicesRSX/blob/main/Services/INTERNE/docker-compose.yml]], la commande est la suivante : 
 ```shell
 docker-compose up -d 
 ```
 (le -d permet d'exécuter les conteneurs en arrière-plan)
 
-1b. Tandis que pour les docker-compose de l' [[Atelier|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Atelier/atelier.yml]], des [[Commerciaux|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Commerciaux/commerciaux.yml]], de la [[Compta|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Compta/compta.yml]], de la [[Direction|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Direction/direction.yml]], du [[Secrétariat|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Secretariat/secretariat.yml]], la commande est la suivante : 
+**1b**. Tandis que pour les docker-compose de l' [[Atelier|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Atelier/atelier.yml]], des [[Commerciaux|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Commerciaux/commerciaux.yml]], de la [[Compta|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Compta/compta.yml]], de la [[Direction|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Direction/direction.yml]], du [[Secrétariat|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Secretariat/secretariat.yml]], la commande est la suivante : 
 ```shell
 docker-compose -f NOM_DOCKERCOMPOSE.yml up  -d 
 ```
@@ -210,16 +207,16 @@ docker-compose -f NOM_DOCKERCOMPOSE.yml up  -d
 Ces commandes vont donc démarrer tous les containers qui se trouvent dans le docker-compose en question. <br><br>
 
 Si nous souhaitons démarrer le service : 
-* Soa externe --> il faut exécuter la commande depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
-* Web --> il faut exécuter la commande depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
-* Réseau interne --> il faut exécuter la commande depuis le dossier [[INTERNE|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE]].
-* Mail --> il faut exécuter la commande depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
-* VoIP --> il faut exécuter la commande depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
-* Atelier --> il faut exécuter la commande depuis le dossier [[Atelier|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Atelier]].
-* Commerciaux --> il faut exécuter la commande depuis le dossier [[Commerciaux|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Commerciaux]].
-* Compta --> il faut exécuter la commande depuis le dossier [[Compta|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Compta]].
-* Direction --> il faut exécuter la commande depuis le dossier [[Direction|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Direction]].
-* Secrétariat --> il faut exécuter la commande depuis le dossier [[Secretariat|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Secretariat]].
+* Soa externe --> il faut exécuter la commande **1a** depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
+* Web --> il faut exécuter la commande **1a** depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
+* Réseau interne --> il faut exécuter la **1a** commande depuis le dossier [[INTERNE|https://github.com/indigoua2/ServicesRSX/tree/main/Services/INTERNE]].
+* Mail --> il faut exécuter la commande **1a** depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
+* VoIP --> il faut exécuter la commande **1a** depuis le dossier [[DMZ|https://github.com/indigoua2/ServicesRSX/tree/main/Services/DMZ]].
+* Atelier --> il faut exécuter la commande **1b** depuis le dossier [[Atelier|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Atelier]].
+* Commerciaux --> il faut exécuter la commande **1b** depuis le dossier [[Commerciaux|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Commerciaux]].
+* Compta --> il faut exécuter la commande **1b** depuis le dossier [[Compta|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Compta]].
+* Direction --> il faut exécuter la commande **1b** depuis le dossier [[Direction|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Direction]].
+* Secrétariat --> il faut exécuter la commande **1b** depuis le dossier [[Secretariat|https://github.com/indigoua2/ServicesRSX/tree/main/Services/USER/Secretariat]].
 <br>
 
 2. Une fois que le container est créé, il est possible de se rendre à l'intérieur de celui-ci ;
@@ -228,10 +225,11 @@ docker exec -ti NOM_CONTAINER /bin/bash
 ````
 
 ## Démo
+Pour la démonstration, je me baserai encore sur l'exemple de l'```Atelier``` ;
 
 ![](https://github.com/indigoua2/ServicesRSX/blob/main/img/DemoPrototype.gif)
 
-## Troubleshoot
+## Troubleshooting
 
 1. Une fois exécuté, il est possible de voir les containers qui sont créés, ainsi que leur état, suite à l'exécution du docker-compose ;
 ```shell
@@ -243,6 +241,24 @@ docker ps -a
 docker images
 ````
 
+
+## Erreurs fréquentes
+Plusieurs erreurs peuvent apparaitre lors de la création / du lancement des différents services / utilisateurs. Voici une liste non-exhaustive :
+
+<details>
+<summary>Voir plus</summary><br>
+
+* Il se peut que le container n'arrive pas à se créer lorsque nous exécutons le ```docker-compose```.
+> Cela peut être dû à plusieurs choses ; l'erreur est généralement suffisement détaillée dans l'invite de commande, je vous conseille donc de lire les détails de celle-ci et adapter vos codes en conséquence.
+
+* Il se peut que le container ne se lance pas, et affiche ```exited``` lorsque l'on fait ```docker ps -a```.
+> Cela signifie que les commandes (se trouvant dans le docker-compose ou dans le Dockerfile) ou les fichiers copiés à l'intérieur du container ne s'exécutent pas comme prévu - font crash le container. Pour débuguer chaque service, je vous renvoie vers leur documentation au niveau du Troubleshooting ; [[DNS|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS#troubleshooting]], 
+ [[Web|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-Web#troubleshooting]], 
+[[Réseau interne|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-R%C3%A9seau-interne#troubleshooting]], 
+[[Mail|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-Mail#troubleshooting]], 
+[[VoIP|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-VoIP#troubleshooting]].
+
+</details>
 
 
 # Sources 
