@@ -192,7 +192,7 @@ docker rmi NOM_IMAGE
 # Guide de déploiement
 ```Le guide de déploiement explique clairement comment déployer chaque service sur un VPS vierge (idéalement : une commande docker run ou docker-compose up). + La procédure de déploiement est simple et fonctionnelle (démo)```
 
-Etant donné que nous possédons des docker-compose pour tous les éléments mis en place, le déploiement de chaque service se fait en quelques commandes ;
+Etant donné que nous possédons des docker-compose pour tous les éléments mis en place, le déploiement de chaque service se fait très facilement ;
 
 1. Nous commençons par exécuter le docker-compose depuis le dossier adéquat.
 
@@ -204,7 +204,7 @@ docker-compose up -d
 
 1b. Tandis que pour les docker-compose de l' [[Atelier|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Atelier/atelier.yml]], des [[Commerciaux|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Commerciaux/commerciaux.yml]], de la [[Compta|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Compta/compta.yml]], de la [[Direction|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Direction/direction.yml]], du [[Secrétariat|https://github.com/indigoua2/ServicesRSX/blob/main/Services/USER/Secretariat/secretariat.yml]], la commande est la suivante : 
 ```shell
-docker-compose up -f  -d 
+docker-compose -f NOM_DOCKERCOMPOSE.yml up  -d 
 ```
 
 Ces commandes vont donc démarrer tous les containers qui se trouvent dans le docker-compose en question. <br><br>
@@ -227,6 +227,9 @@ Si nous souhaitons démarrer le service :
 docker exec -ti NOM_CONTAINER /bin/bash
 ````
 
+## Démo
+
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/DemoPrototype.gif)
 
 ## Troubleshoot
 
