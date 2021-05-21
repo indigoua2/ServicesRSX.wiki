@@ -227,7 +227,7 @@ Nous allons commencer par créer des clés pour Asterisk et les clients qui prof
 Ensuite, nous allons autoriser Asterisk à utiliser TLS pour les échanges SIP.
 
 1. Pour commencer, nous créons donc le dossier _/etc/asterisk/keys_, dans lequel nous placerons les clés.
-2. Ensuite, nous créons le script _ast_tls_cert__, qui provient de cette [[page-ci|https://github.com/asterisk/asterisk/blob/master/contrib/scripts/ast_tls_cert]]. Ce dernier va nous permettre de créer des clés.
+2. Ensuite, nous créons le script _ast_tls_cert__, qui provient de cette [[page-ci|https://github.com/asterisk/asterisk/blob/master/contrib/scripts/ast_tls_cert]]. Ce dernier va nous permettre de créer les clés.
 
 <details>
 <summary>&emsp;&emsp; Configuration</summary><br>
@@ -452,15 +452,93 @@ fi
 
 create_cert
 ```
-
 </details>
 
-3. Il faut ensuite exécuter ce script (il est nécessaire qu'il possède les bonnes permissions ; ```chmod a+x ast_tls_cert```), qui va créer un **certificat self-signed pour l’autorité de certificat**, un **certificat pour le serveur Asterisk**, une **clé privée pour l’autorité de certificat** et une **clé pour Asterisk**.<br>
+3. Nous exécutons donc ensuite ce script (il est nécessaire qu'il possède les bonnes permissions ; ```chmod a+x ast_tls_cert```), qui va créer un **certificat self-signed pour l’autorité de certificat**, un **certificat pour le serveur Asterisk**, une **clé privée pour l’autorité de certificat** et une **clé pour Asterisk**.<br>
 Nous partons du principe que nous nous trouvons actuellement dans le répertoire ```asterisk```, et que le script s'y trouve également ;
 
 ```shell
 ./ast_tls_cert -C asterisk.networklab.com -O "NetworkLab" -d ./keys
 ```
+
+4. Nous créons ensuite les clés et certificats pour les clients, et ce, pour chacun d'entre eux ;
+
+<details>
+<summary>&emsp;&emsp; Commandes</summary><br>
+
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone100.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 100
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone105.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 105
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone200.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 200
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone201.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 201
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone202.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 202
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone300.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 300
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone301.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 301
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone302.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 302
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone400.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 400
+```
+```shell
+./ast_tls_cert -m client -c ./keys/ca.crt -k ./keys/ca.key -C phone1.networklab.com \ 
+-O "NetworkLab" -d ./keys -o 1
+```
+</details>
+
+5. Ensuite, nous configurons Asterisk pour autoriser l'utilisation de TLS, en commençant par modifier _sip.conf_ en y ajoutant les lignes suivantes :
+```shell
+[general]
+tlsenable=yes
+tlsbindaddr=0.0.0.0
+tlscertfile=/etc/asterisk/keys/asterisk.pem
+tlscafile=/etc/asterisk/keys/ca.crt
+tlscipher=ALL
+tlsclientmethod=tlsv1
+```
+
+6. Et pour finir, il faut modifier le fichier _users.conf_ en y ajoutant, pour chaque client concerné par le TLS, les lignes suivantes : 
+```shell
+transport=tls
+```
+
+<details>
+<summary>&emsp;&emsp; Exemple</summary>
+
+```shell 
+[101](default_template)
+fullname = User Test
+username = utest
+secret=password
+mailbox = 101
+transport=tls
+```
+</details>
+
+7. Maintenant que TLS est implémenté, il faut configurer les postes clients. Pour ce faire, le client doit posséder 2 fichiers, _ca.crt_ et _client.pem_ où client est le numéro client. <br>
+Dans le logiciel client, il faut préciser l'adresse du serveur Asterisk comme proxy, spécifier le port 5061 et forcer le TLS. Pour finir, il faut placer les 2 fichiers cités ci-dessus, le _.pem_ dans le ```Fichier de certification```, et le _.crt_ dans le ```Fichier d'autorité de certification```.
 
 <br>
 </details>
