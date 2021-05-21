@@ -541,6 +541,9 @@ transport=tls
 Dans le logiciel client, il faut préciser l'adresse du serveur Asterisk comme proxy, spécifier le port 5061 et forcer le TLS. Pour finir, il faut placer les 2 fichiers cités ci-dessus, le _.pem_ dans le ```Fichier de certification```, et le _.crt_ dans le ```Fichier d'autorité de certification```.
 
 <br>
+Sources : ([[a|https://www.networklab.fr/chiffrement-des-appels/ ]]) ([[b|https://github.com/asterisk/asterisk/blob/master/contrib/scripts/ast_tls_cert]])
+
+<br>
 </details>
 
 <details>
