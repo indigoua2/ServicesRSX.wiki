@@ -51,6 +51,12 @@
 * https://wiki.dovecot.org/MailboxSettings
 * https://doc.dovecot.org/configuration_manual/quick_configuration/
 * https://doc.dovecot.org/configuration_manual/mail_location/mbox/mboxlocking/
+* https://help.ubuntu.com/community/PostfixDovecotSASL
+* https://doc.dovecot.org/configuration_manual/protocols/lmtp_server/
+* https://medspx.fr/blog/Debian/dovecot_sieve/
+* https://workaround.org/ispmail/jessie/setting-up-dovecot
+* https://doc.ubuntu-fr.org/filtrage_des_courriels_avec_dovecot
+
 
 
 
