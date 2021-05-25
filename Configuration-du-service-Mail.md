@@ -273,6 +273,7 @@ mail_privileged_group = mail                        # Moyen standard de verrouil
 
 ### 10-master.conf
 
+Ce fichier sert à faire le lien entre Dovecot et Postfix. 
  
 <details>
  
@@ -292,19 +293,18 @@ service auth {
  
 
 ### 10-ssl.conf
-
+ 
+Ce fichier contient les principaux paramètres SSL et spécifie où se situe le certificat ainsi que la clé SSL. 
  
 <details>
  
 ```
 # SSL settings
 
-ssl = yes
-
-ssl_cert = </etc/ssl/certs/mailserver.pem
-ssl_key = </etc/ssl/private/mailserver.pem
-
-ssl_client_ca_dir = /etc/ssl/certs
+ssl = yes                                     # Activation de SSL / TLS
+ssl_cert = </etc/ssl/certs/mailserver.pem     # Spécifie le certificat SSL qui sera utilisé
+ssl_key = </etc/ssl/private/mailserver.pem    # Spécifie la clé SSL qui sera utilisée
+ssl_client_ca_dir = /etc/ssl/certs            # Utilisation des autorités de certification système par défaut pour les connexions sortantes
 ```
  
 </details>
@@ -312,14 +312,15 @@ ssl_client_ca_dir = /etc/ssl/certs
 
 ### 20-lmtp.conf
 
+LMTP est un processus de longue durée démarré par le processus maître de Dovecot. On utilise la technologie de filtrage au niveau du serveur pour filtrer les courriers grâce à la technologie Sieve.
  
 <details>
  
 ```
 # LMTP specific settings
 
-protocol lmtp {
-  mail_plugins = $mail_plugins sieve
+protocol lmtp {                          # Les extensions gérées par lmtp
+  mail_plugins = $mail_plugins sieve     # Activer le module sieve de LMTP
 }
 ```
  
@@ -349,18 +350,16 @@ userdb {
  
  
 ### dovecot-sql.conf.ext
-
+ 
+Il indique à Dovecot comment accéder à la base de données et où trouver les informations sur les utilisateurs et comptes de messagerie.
  
 <details>
  
 ```
-driver = mysql
-
-connect = host=127.0.0.1 dbname=maildb user=mailUser password=root
-
-default_pass_scheme = SHA512-CRYPT
-
-password_query = SELECT email as user, password FROM virtual_users WHERE email='%u'
+driver = mysql                                                                       # Type de base de données
+connect = host=127.0.0.1 dbname=maildb user=mailUser password=root                   # Connection à la base de données
+default_pass_scheme = SHA512-CRYPT                                                   # Préciser le format de cryptage utilisé
+password_query = SELECT email as user, password FROM virtual_users WHERE email='%u'  # Permet de récupérer les emails et mots de passe 
 ```
 </details>
  
