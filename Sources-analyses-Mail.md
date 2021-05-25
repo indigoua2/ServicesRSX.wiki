@@ -43,6 +43,15 @@
 * http://www.postfix.org/proxymap.8.html
 * http://www.postfix.org/lmtp.8.html
 * http://www.postfix.org/showq.8.html
+* https://guide.ubuntu-fr.org/server/dovecot-server.html
+* https://doc.fedora-fr.org/wiki/Dovecot
+* https://doc.dovecot.org/configuration_manual/dovecot_ssl_configuration/
+* https://doc.dovecot.org/configuration_manual/authentication/authentication_mechanisms/
+* https://antoinepernot.fr/articles/installation-mail
+* https://wiki.dovecot.org/MailboxSettings
+* https://doc.dovecot.org/configuration_manual/quick_configuration/
+* https://doc.dovecot.org/configuration_manual/mail_location/mbox/mboxlocking/
+
 
 
 ## Analyse sécurité 
