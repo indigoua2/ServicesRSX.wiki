@@ -26,7 +26,11 @@ Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trou
 Comme dit précédemment, le répertoire Postfix contient sa configuration, on y retrouve donc les fichiers : `main.cf`,`master.cf`, `generic`, `mysql-virtual-mailbox-maps.cf` et `mysql-virtual-mailbox-domains.cf`.
 
 #### main.cf
-Le fichier main.cf contient tous les paramètres de Postfix. Ceux-ci peuvent être affichés avec la commande `postconf`. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification)
+Le fichier main.cf contient tous les paramètres de Postfix. Ceux-ci peuvent être affichés avec la commande `postconf`. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale de Postifx. 
+ 
+Comme indiqué dans la configuration, niveau SSl, nous utilisons un certificat et une clé privée. Pour le SASL, nous utilisons dovecot afin d'accepter l'authentification SASL mais également les connections non-cryptées sans exiger un chiffrement TLS de la part des clients.
+ 
+Finalement la configuration principale où l'on indique notre nom de domaine, la limite de la taille de la boîte mail, tout ce qui concerne les id des groupes/utilisateurs, ...
  
 ```
 
@@ -51,7 +55,7 @@ smtpd_tls_security_level = may                 # Announce STARTTLS support to re
 smtpd_tls_auth_only = yes                      # Announce or accept SASL authentication over unencrypted connections
 smtpd_recipient_restrictions = permit_mynetworks permit_sasl_authenticated reject_unauth_destination     # Optional restrictions
 
-# Main configs
+# Main config
 smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_unauth_destination  # Access restrictions for mail relay 
 myhostname = mail.l2-1.ephec-ti.be                                                               # The internet hostname of the mail system
 mydomain = l2-1.ephec-ti.be                                                                      # The internet domain name of the mail system
