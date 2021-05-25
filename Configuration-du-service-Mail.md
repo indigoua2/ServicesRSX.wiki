@@ -1,4 +1,4 @@
-## Etat de fonctionnement
+# Etat de fonctionnement
 
 - [X] Installation de Postfix
 - [X] Installation de Dovecot
@@ -15,24 +15,20 @@
    - [X] Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis l’entreprise
    - [X] Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis n’importe où (utilisation de Thundrbird)
 
-## Configuration des fichiers
+# Configuration des fichiers
 
-### Organisation des fichiers 
+## Organisation des fichiers 
 
 Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trouve notamment le `Dockerfile` ainsi que 2 autres répertoires : Postfix et Dovecot contenant leur configuration respective.
 
-### Postfix
+## Postfix
  
 Comme dit précédemment, le répertoire Postfix contient sa configuration, on y retrouve donc les fichiers : `main.cf`,`master.cf`, `generic`, `mysql-virtual-mailbox-maps.cf` et `mysql-virtual-mailbox-domains.cf`.
 
-#### main.cf
+### main.cf
   
-Le fichier `main.cf` contient tous les paramètres de Postfix, ceux-ci peuvent être affichés avec la commande `postconf`. Dans ce fichier, on va configurer les options de Postfix. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale. 
- 
-Comme indiqué dans la configuration, niveau SSl, nous utilisons un certificat et une clé privée. Pour le SASL, nous utilisons dovecot afin d'accepter l'authentification SASL mais également les connections non-cryptées.
- 
-Finalement, on retrouve la configuration principale où l'on indique notre nom de domaine, la limite de la taille de la boîte mail, tout ce qui concerne les id des groupes/utilisateurs, ...
- 
+Le fichier `main.cf` contient tous les paramètres de Postfix, ceux-ci peuvent être affichés avec la commande `postconf`. Dans ce fichier, on va configurer les options de Postfix. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale (nom de domaine, utilisation de la DB avec les utilisateurs, ...). 
+  
 <details>
  
 ```
@@ -81,7 +77,7 @@ smtp_generic_maps = hash:/etc/postfix/generic                                   
 ```
 </details>
  
-#### master.cf
+### master.cf
 
 Le fichier `master.cf` contient les configurations des process de Postfix. Il définit comment un programme client se connecte à un service, et quel programme démon s'exécute lorsqu'un service est demandé.[*](http://www.postfix.org/master.5.html#:~:text=The%20master.cf%20configuration%20file,or%20more%20units%20of%20time.)
 Tous les services sont définis dans le master.cf indiquant quand et comment ils seront exécutés, ceci est nécessaire afin d'avoir un système d'envoi de mail efficace. [*](https://www.youtube.com/watch?v=9BjC_y_zkm8&ab_channel=networknutsdotnet)
@@ -106,7 +102,7 @@ Dans ce fichier, le type de service (inet, fifo ou unix) indique le type de tran
 # service type  private unpriv  chroot  wakeup  maxproc command + args
 # ==========================================================================
 smtp      inet  n       -       y       -       -       smtpd -o content_filter=spamassassin     # Configuration de spamassassin
-submission inet n       -       y       -       -       smtpd
+submission inet n       -       y       -       -       smtpd         # Envoyer des mails depuis l'extérieur
 pickup    unix  n       -       y       60      1       pickup        # Attend les indications qu'un nouveau courrier a été déposé dans le répertoire maildrop
 cleanup   unix  n       -       y       -       0       cleanup       # Insère dans la dans la file d'attente le courrier entrant, et informe le gestionnaire de la file d'attente de son arrivée
 qmgr      unix  n       -       n       300     1       qmgr          # Attend l'arrivée du courrier entrant et prend des dispositions pour sa livraison via les processus de livraison Postfix
@@ -154,41 +150,63 @@ spamassassin unix -     n       n       -       -       pipe
  
 </details>
  
-#### generic
-
-
+### generic
+ 
+Ce qui suit montre un mappage générique avec un fichier indexé. Lorsque le courrier est envoyé à un hôte distant via SMTP, cela remplace root@l2-1.ephec-ti.be par son adresse électronique `no-reply@l2-1.ephec-ti.be`.
+ 
+<details>
+ 
 ```
 root@mail   no-reply@l2-1.ephec-ti.be
-@mail       no-reply@l2-1.ephec-ti.bejulie@vps-73b8eff9:~/ServicesRSX/MAIL/configuration-postfix$
+@mail       no-reply@l2-1.ephec-ti.be
 ```
+ 
+</details>
+ 
 
-#### mysql-virtual-mailbox-domains.cf
-
-
+### mysql-virtual-mailbox-domains.cf
+ 
+Ce fichier permet à Postfix de faire une requête vers notre base de données afin d'obtenir le nom de notre domaine (l2-1.ephec-ti.be).
+ 
+<details>
+ 
 ```
 user = mailUser
-password = root
+password = ******
 hosts = 127.0.0.1
 dbname = maildb
 query = SELECT 1 FROM virtual_domains WHERE name='%s'
 ```
+ 
+</details>
+ 
 
-#### mysql-virtual-mailbox-maps.cf
-
+### mysql-virtual-mailbox-maps.cf
+ 
+Ce fichier permet à Postfix de faire une requête vers notre base de données afin d'obtenir les adresses mail s'y trouvant.
+ 
+<details>
+ 
 ```
 user = mailUser
-password = root
+password = ******
 hosts = 127.0.0.1
 dbname = maildb
 query = SELECT maildir FROM virtual_users WHERE email='%s'
 ```
+ 
+</details>
+ 
 
-### Dovecot
+## Dovecot
 
-#### dovecot.conf
-
+### dovecot.conf
+ 
+ 
+<details>
+ 
 ```
-## Dovecot configuration file
+# Dovecot configuration file
 
 !include_try /usr/share/dovecot/protocols.d/*.protocol
 
@@ -202,9 +220,15 @@ dict {
 !include conf.d/*.conf
 !include_try local.conf
 ```
+ 
+</details>
+ 
 
-#### 10-auth.conf
+### 10-auth.conf
 
+ 
+<details>
+ 
 ```
 ## Authentication processes
 
@@ -214,10 +238,15 @@ auth_mechanisms = plain login
 
 !include auth-sql.conf.ext
 ```
+ 
+</details>
+ 
 
-#### 10-mail.conf
+### 10-mail.conf
 
-
+ 
+<details>
+ 
 ```
 # Mailbox locations and namespaces
 
@@ -252,9 +281,15 @@ protocol !indexer-worker {
 }
 
 ```
+ 
+</details>
+ 
 
-#### 10-master.conf
+### 10-master.conf
 
+ 
+<details>
+ 
 ```
 service auth {
   # Postfix smtp-auth
@@ -266,9 +301,15 @@ service auth {
 }
 
 ```
+ 
+</details>
+ 
 
-#### 10-ssl.conf
+### 10-ssl.conf
 
+ 
+<details>
+ 
 ```
 # SSL settings
 
@@ -279,9 +320,15 @@ ssl_key = </etc/ssl/private/mailserver.pem
 
 ssl_client_ca_dir = /etc/ssl/certs
 ```
+ 
+</details>
+ 
 
-#### 20-lmtp.conf
+### 20-lmtp.conf
 
+ 
+<details>
+ 
 ```
 # LMTP specific settings
 
@@ -289,9 +336,15 @@ protocol lmtp {
   mail_plugins = $mail_plugins sieve
 }
 ```
+ 
+</details>
+ 
 
-#### auth-sql.conf.ext
+### auth-sql.conf.ext
 
+ 
+<details>
+ 
 ```
 # Authentication for SQL users. Included from 10-auth.conf.
 
@@ -305,9 +358,15 @@ userdb {
   args = uid=vhosts gid=vhosts home=/var/mail/vhosts/%d/%n
 }
 ```
+ 
+</details>
+ 
+ 
+### dovecot-sql.conf.ext
 
-#### dovecot-sql.conf.ext
-
+ 
+<details>
+ 
 ```
 driver = mysql
 
@@ -317,9 +376,14 @@ default_pass_scheme = SHA512-CRYPT
 
 password_query = SELECT email as user, password FROM virtual_users WHERE email='%u'
 ```
+</details>
+ 
 
-#### default.sieve
+### default.sieve
 
+ 
+<details>
+ 
 ```
 require ["fileinto", "mailbox"];
 
@@ -327,3 +391,6 @@ if header :contains "X-Spam-Flag" "YES" {
         fileinto :create "Spam";
 }
 ```
+ 
+</details>
+ 
