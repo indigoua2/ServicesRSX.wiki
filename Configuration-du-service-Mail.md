@@ -128,7 +128,7 @@ retry     unix  -       -       y       -       -       error         #
 discard   unix  -       -       y       -       -       discard       # Spécifie un fichier de file d'attente, une adresse d'expéditeur qui est traitée comme la raison du rejet du courrier
 local     unix  -       n       n       -       -       local         # Met à jour les fichiers de la file d'attente et marque les destinataires comme terminés
 virtual   unix  -       n       n       -       -       virtual
-lmtp      unix  -       -       y       -       -       lmtp
+lmtp      unix  -       -       y       -       -       lmtp          # 
 anvil     unix  -       -       y       -       1       anvil         # Maintient des statistiques sur le nombre de connexions des clients ou le taux de demandes des clients
 scache    unix  -       -       y       -       1       scache        # Maintient un cache multi-connexion partagé
 
