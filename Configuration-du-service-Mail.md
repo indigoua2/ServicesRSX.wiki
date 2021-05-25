@@ -33,6 +33,7 @@ Le fichier main.cf contient tous les paramètres de Postfix. Ceux-ci peuvent êt
 Comme indiqué dans la configuration, niveau SSl, nous utilisons un certificat et une clé privée. Pour le SASL, nous utilisons dovecot afin d'accepter l'authentification SASL mais également les connections non-cryptées sans exiger un chiffrement TLS de la part des clients.
  
 Finalement la configuration principale où l'on indique notre nom de domaine, la limite de la taille de la boîte mail, tout ce qui concerne les id des groupes/utilisateurs, ...
+<details>
  
 ```
 
@@ -78,6 +79,6 @@ virtual_uid_maps = static:5000                                                  
 virtual_gid_maps = static:5000                                                                   # Lookup tables with the per-recipient group ID 
 smtp_generic_maps = hash:/etc/postfix/generic                                                    # Lookup tables that perform address rewriting in the Postfix SMTP client
 ```
-
+</details>
 
 ### Dovecot
