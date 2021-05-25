@@ -19,7 +19,7 @@
 
 ## Organisation des fichiers 
 
-Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trouve notamment le `Dockerfile` ainsi que 2 autres répertoires : Postfix et Dovecot contenant leur configuration respective.
+Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trouve notamment le `Dockerfile` ainsi que 3 autres répertoires : Postfix, Dovecot et DB contenant leur configuration respective.
 
 ## Postfix
  
@@ -383,3 +383,98 @@ if header :contains "X-Spam-Flag" "YES" {
  
 </details>
  
+
+## Base de données
+
+### Création de la db et des tables
+
+On va tout d'abord créer une base de données afin d'y introduire les emails des futurs utilisateurs.
+ 
+<details>
+ 
+```sql
+create database maildb;       # Création de la DB
+
+GRANT ALL PRIVILEGES ON maildb.* to 'mailUser'@'localhost' identified by 'root';  # Donner tous les privilèges à l'utilisateur
+
+FLUSH PRIVILEGES;             # Recharger les privilèges
+
+use maildb;
+
+CREATE TABLE `virtual_domains` (     # Création de la table virtual domains avec id et nom
+`id` INT NOT NULL AUTO_INCREMENT,
+`name` VARCHAR(50) NOT NULL,
+PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+CREATE TABLE `virtual_users` (       # Création de la table virtual users avec id, id du domaine, mot de passe, email, répertoire mail
+`id` INT NOT NULL AUTO_INCREMENT,
+`domain_id` INT NOT NULL,
+`password` VARCHAR(106) NOT NULL,
+`email` VARCHAR(120) NOT NULL,
+`maildir` VARCHAR(120) NOT NULL,
+PRIMARY KEY (`id`),
+UNIQUE KEY `email` (`email`),
+FOREIGN KEY (domain_id) REFERENCES virtual_domains(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+```
+ 
+</details>
+ 
+### Ajout des utilisateurs dans la DB
+
+On commence par insérer un id et nom de domaine (il n'y en aura qu'un dans ce projet). Ensuite on crée au fur et à mesure chaque utilisateurs. Ici les mots de passe sont remplacés par ****** afin de ne pas les dévoiler, il est aussi important de savoir que tous les mots de passe de la base de données sont cryptés.
+ 
+<details>
+ 
+```sql 
+INSERT INTO `maildb`.`virtual_domains`
+(`id` ,`name`)
+VALUES
+('1', 'l2-1.ephec-ti.be');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('1', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'ikram@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/ikram/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('2', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'julie@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/julie/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('3', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'clem@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/clem/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('4', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'b2b@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/b2b/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('5', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'contact@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/contact/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('6', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'atelier@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/atelier/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('7', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'commerciaux@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/commerciaux/');
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('8', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'comptabilite@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/comptabilite/'); 
+
+INSERT INTO `maildb`.`virtual_users`
+(`id`, `domain_id`, `password` , `email`, `maildir`)
+VALUES
+('9', '1', ENCRYPT(*****, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'direction@l2-1.ephec-ti.be', 'l2-1.ephec-ti.be/direction/');
+```
