@@ -202,22 +202,15 @@ query = SELECT maildir FROM virtual_users WHERE email='%s'
 
 ### dovecot.conf
  
+Peu de commandes se trouvent dans ce fichiers car elles sont toutes écrites dans les fichiers de configurations indiqués à la suite des `!include`, ceci est fait afin de faciliter la lisibilité des configurations.[*](https://doc.dovecot.org/configuration_manual/config_file/)
  
 <details>
  
 ```
 # Dovecot configuration file
 
-!include_try /usr/share/dovecot/protocols.d/*.protocol
-
-## Dictionary server settings
-
-dict {
-  #quota = mysql:/etc/dovecot/dovecot-dict-sql.conf.ext
-  #expire = sqlite:/etc/dovecot/dovecot-dict-sql.conf.ext
-}
-
-!include conf.d/*.conf
+!include_try /usr/share/dovecot/protocols.d/*.protocol      # Reprend tous les fichiers de protocol du répertoire "/usr/share/dovecot/protocols.d"
+!include conf.d/*.conf                                      # Reprend tous les fichiers de configurations du répertoire "/etc/dovecot/conf.d"
 !include_try local.conf
 ```
  
@@ -226,17 +219,18 @@ dict {
 
 ### 10-auth.conf
 
+Ce fichier permet l'authentification à la base de données avec des utilisateurs virtuels. Le mécanisme d'authentification le plus simple est **PLAIN**. Le client envoie simplement le mot de passe non chiffré à Dovecot. Tous les clients prennent en charge le mécanisme PLAIN, mais il y a évidemment le problème que toute personne écoutant sur le réseau peut voler le mot de passe. Le mécanisme **LOGIN** est utilisé uniquement par les serveurs SMTP pour permettre aux clients Outlook d'effectuer l'authentification SMTP. 
+ 
+De plus la commande `disable_plaintext_auth = yes` protège le mot de passe en texte clair même contre les attaques man-in-the-middle.
  
 <details>
  
 ```
-## Authentication processes
+## Authentication process
 
-disable_plaintext_auth = yes
-
+disable_plaintext_auth = yes         # Garantir que le mot de passe est protégé contre les écoutes clandestines
 auth_mechanisms = plain login
-
-!include auth-sql.conf.ext
+!include auth-sql.conf.ext           # Reprend le fichier de configurations "auth-sql.conf.ext" permettant
 ```
  
 </details>
@@ -244,20 +238,21 @@ auth_mechanisms = plain login
 
 ### 10-mail.conf
 
+Ce fichier permet de choisir la boîte mail que l'on souhaite utiliser (maildir ou mbox), on y crée les différentes boîtes que l'on souhaite avoir : brouillon, corbeille et envoyés. 
  
 <details>
  
 ```
 # Mailbox locations and namespaces
 
-mail_location = maildir:/var/mail/vhosts/%d/%n
+mail_location = maildir:/var/mail/vhosts/%d/%n     # Spécifie la location de notre boîte mail
 
-namespace inbox {
+namespace inbox {                                  # Création des différentes boîtes (brouillon, envoyés et corbeille)
   inbox = yes
   separator = /
 
   mailbox "Drafts" {
-    auto = subscribe
+    auto = subscribe                               # Création et abonnement automatique
     special_use = \Drafts
   }
   mailbox "Sent" {
@@ -270,16 +265,7 @@ namespace inbox {
   }
 }
   
-mail_privileged_group = mail
-
-protocol !indexer-worker {
-  # If folder vsize calculation requires opening more than this many mails from
-  # disk (i.e. mail sizes aren't in cache already), return failure and finish
-  # the calculation via indexer process. Disabled by default. This setting must
-  # be 0 for indexer-worker processes.
-  #mail_vsize_bg_after_count = 0
-}
-
+mail_privileged_group = mail                        # Moyen standard de verrouiller une mbox
 ```
  
 </details>
