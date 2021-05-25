@@ -26,13 +26,13 @@ Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trou
 Comme dit précédemment, le répertoire Postfix contient sa configuration, on y retrouve donc les fichiers : `main.cf`,`master.cf`, `generic`, `mysql-virtual-mailbox-maps.cf` et `mysql-virtual-mailbox-domains.cf`.
 
 #### main.cf
-Pour le main.vf, il faut configurer un nombre minimal de paramètres de configuration. Les paramètres de configuration de Postfix ressemblent aux variables du shell, avec une différence importante: la première est que Postfix ne connaît pas les guillemets comme le fait le shell UNIX.
+  
+Le fichier `main.cf` contient tous les paramètres de Postfix, ceux-ci peuvent être affichés avec la commande `postconf`. Dans ce fichier, on va configurer les options de Postfix. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale. 
  
-Le fichier main.cf contient tous les paramètres de Postfix. Ceux-ci peuvent être affichés avec la commande `postconf`. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale. 
+Comme indiqué dans la configuration, niveau SSl, nous utilisons un certificat et une clé privée. Pour le SASL, nous utilisons dovecot afin d'accepter l'authentification SASL mais également les connections non-cryptées.
  
-Comme indiqué dans la configuration, niveau SSl, nous utilisons un certificat et une clé privée. Pour le SASL, nous utilisons dovecot afin d'accepter l'authentification SASL mais également les connections non-cryptées sans exiger un chiffrement TLS de la part des clients.
+Finalement, on retrouve la configuration principale où l'on indique notre nom de domaine, la limite de la taille de la boîte mail, tout ce qui concerne les id des groupes/utilisateurs, ...
  
-Finalement la configuration principale où l'on indique notre nom de domaine, la limite de la taille de la boîte mail, tout ce qui concerne les id des groupes/utilisateurs, ...
 <details>
  
 ```
@@ -83,6 +83,20 @@ smtp_generic_maps = hash:/etc/postfix/generic                                   
  
 #### master.cf
 
+Le fichier `master.cf` contient les configurations des process de Postfix. Il définit comment un programme client se connecte à un service, et quel programme démon s'exécute lorsqu'un service est demandé.[*](http://www.postfix.org/master.5.html#:~:text=The%20master.cf%20configuration%20file,or%20more%20units%20of%20time.)
+Tous les services sont définis dans le master.cf indiquant quand et comment ils seront exécutés, ceci est nécessaire afin d'avoir un système d'envoi de mail efficace. [*](https://www.youtube.com/watch?v=9BjC_y_zkm8&ab_channel=networknutsdotnet)
+
+Dans ce fichier, le type de service (inet, fifo ou unix) indique le type de transport. `inet` signifie que le service sera accessible aux clients extérieurs, `fifo` et `unix` indique que le service sera utilisé par notre machine et non pas par un client extérieur. 
+ 
+`private` indique si un service peut être utilisé seulement par Postfix (y) ou non (n), si un service est de type `inet`, il est obligatoirement `n` en private car il fonctionne sur des machines client. 
+ 
+`unpriv` signifie que le service sera exécuté en utilisant un utilisateur normal Postfix s'il est en `y` (yes), s'il est en `n` (no), cela signifie que le service a besoin de root pour s'exécuter.
+ 
+`wakeup` indique à quelle intervalle le service à besoin de s'exécuter à nouveau (en seconde).
+
+`maxproc` definit la limite du nombre de processus qui peuvent être appelés simultanément (0 = pas de limite).
+
+
 <details>
  
 ```
@@ -91,33 +105,32 @@ smtp_generic_maps = hash:/etc/postfix/generic                                   
 # ==========================================================================
 # service type  private unpriv  chroot  wakeup  maxproc command + args
 # ==========================================================================
-smtp      inet  n       -       y       -       -       smtpd -o content_filter=spamassassin
+smtp      inet  n       -       y       -       -       smtpd -o content_filter=spamassassin     # Configuration de spamassassin
 submission inet n       -       y       -       -       smtpd
-
-pickup    unix  n       -       y       60      1       pickup
-cleanup   unix  n       -       y       -       0       cleanup
-qmgr      unix  n       -       n       300     1       qmgr
-tlsmgr    unix  -       -       y       1000?   1       tlsmgr
-rewrite   unix  -       -       y       -       -       trivial-rewrite
-bounce    unix  -       -       y       -       0       bounce
-defer     unix  -       -       y       -       0       bounce
-trace     unix  -       -       y       -       0       bounce
-verify    unix  -       -       y       -       1       verify
-flush     unix  n       -       y       1000?   0       flush
-proxymap  unix  -       -       n       -       -       proxymap
-proxywrite unix -       -       n       -       1       proxymap
-smtp      unix  -       -       y       -       -       smtp
+pickup    unix  n       -       y       60      1       pickup        # Attend les indications qu'un nouveau courrier a été déposé dans le répertoire maildrop
+cleanup   unix  n       -       y       -       0       cleanup       # Insère dans la dans la file d'attente le courrier entrant, et informe le gestionnaire de la file d'attente de son arrivée
+qmgr      unix  n       -       n       300     1       qmgr          # Attend l'arrivée du courrier entrant et prend des dispositions pour sa livraison via les processus de livraison Postfix
+tlsmgr    unix  -       -       y       1000?   1       tlsmgr        # Gère les caches de session TLS de Postfix
+rewrite   unix  -       -       y       -       -       trivial-rewrite  # Réécrit une adresse en format standard, selon le contexte de réécriture de l'adresse.
+bounce    unix  -       -       y       -       0       bounce        # Maintient les logs par message avec des informations sur le status de livraison 
+defer     unix  -       -       y       -       0       bounce        # Maintient un enregistrement des tentatives de livraison echouées et génère les avis de non-livraison
+trace     unix  -       -       y       -       0       bounce        # Maintient un enregistrement des livraisons de message et produit un rapport de livraison
+verify    unix  -       -       y       -       1       verify        # Maintient un registre des adresses des destinataires qui sont livrables ou non livrables
+flush     unix  n       -       y       1000?   0       flush         # Maintient un enregistrement du courrier différé par destination
+proxymap  unix  -       -       n       -       -       proxymap      # Fournit un service de consultation de table en lecture seule aux processus Postfix
+proxywrite unix -       -       n       -       1       proxymap      # Fournit un service de consultation de table en écriture aux processus Postfix
+smtp      unix  -       -       y       -       -       smtp          # Traite les demandes de livraison provenant du gestionnaire de file d'attente
 relay     unix  -       -       y       -       -       smtp
         -o syslog_name=postfix/$service_name
-showq     unix  n       -       y       -       -       showq
-error     unix  -       -       y       -       -       error
-retry     unix  -       -       y       -       -       error
-discard   unix  -       -       y       -       -       discard
-local     unix  -       n       n       -       -       local
+showq     unix  n       -       y       -       -       showq         # Rapporte l'état de la file d'attente du mail Postfix
+error     unix  -       -       y       -       -       error         # Diffère tous les destinataires dans la demande de livraison en utilisant les l'information "next-hop" comme raison de la non-livraison
+retry     unix  -       -       y       -       -       error         # 
+discard   unix  -       -       y       -       -       discard       # Spécifie un fichier de file d'attente, une adresse d'expéditeur qui est traitée comme la raison du rejet du courrier
+local     unix  -       n       n       -       -       local         # Met à jour les fichiers de la file d'attente et marque les destinataires comme terminés
 virtual   unix  -       n       n       -       -       virtual
 lmtp      unix  -       -       y       -       -       lmtp
-anvil     unix  -       -       y       -       1       anvil
-scache    unix  -       -       y       -       1       scache
+anvil     unix  -       -       y       -       1       anvil         # Maintient des statistiques sur le nombre de connexions des clients ou le taux de demandes des clients
+scache    unix  -       -       y       -       1       scache        # Maintient un cache multi-connexion partagé
 
 maildrop  unix  -       n       n       -       -       pipe
   flags=DRhu user=vmail argv=/usr/bin/maildrop -d ${recipient}
