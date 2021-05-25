@@ -171,11 +171,11 @@ Ce fichier permet à Postfix de faire une requête vers notre base de données a
 <details>
  
 ```
-user = mailUser
-password = ******
-hosts = 127.0.0.1
-dbname = maildb
-query = SELECT 1 FROM virtual_domains WHERE name='%s'
+user = mailUser                # Spécifier l'utilisateur 
+password = ******              # Indiquer le mot de passe
+hosts = 127.0.0.1              
+dbname = maildb                # Indiquer le nom de la DB
+query = SELECT 1 FROM virtual_domains WHERE name='%s'      # Requête 
 ```
  
 </details>
@@ -188,11 +188,11 @@ Ce fichier permet à Postfix de faire une requête vers notre base de données a
 <details>
  
 ```
-user = mailUser
-password = ******
-hosts = 127.0.0.1
-dbname = maildb
-query = SELECT maildir FROM virtual_users WHERE email='%s'
+user = mailUser                # Spécifier l'utilisateur 
+password = ******              # Indiquer le mot de passe
+hosts = 127.0.0.1              
+dbname = maildb                # Indiquer le nom de la DB
+query = SELECT maildir FROM virtual_users WHERE email='%s'    # Requête
 ```
  
 </details>
@@ -331,15 +331,16 @@ protocol lmtp {                          # Les extensions gérées par lmtp
 
 ### auth-sql.conf.ext
 
+Ce fichier permet l'authentification des utilisateurs SQL.
  
 <details>
  
 ```
 # Authentication for SQL users. Included from 10-auth.conf.
 
-passdb {
-  driver = sql
-  args = /etc/dovecot/dovecot-sql.conf.ext
+passdb { 
+  driver = sql                                       # Type de base de données
+  args = /etc/dovecot/dovecot-sql.conf.ext           # Chemin pour le fichier de configuration SQL
 }
 
 userdb {
@@ -368,7 +369,8 @@ password_query = SELECT email as user, password FROM virtual_users WHERE email='
 
 ### default.sieve
 
- 
+Création d'une règle globale qui déplace automatiquement les courriels indésirables de la boîte de réception vers le dossier indésirable SPAMs. X-Spam-Flag est ajouté par spamassassin et amavis par le serveur MTA. 
+
 <details>
  
 ```
