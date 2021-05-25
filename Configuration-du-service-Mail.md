@@ -17,6 +17,10 @@
 
 ## Configuration des fichiers
 
+### Organisation des fichiers 
+
+Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trouve notamment le `Dockerfile` ainsi que 2 autres répertoires : Postfix et Dovecot.
+
 ### Postfix
 
 ### Dovecot
