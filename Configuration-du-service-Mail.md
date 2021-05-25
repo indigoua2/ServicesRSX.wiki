@@ -37,58 +37,59 @@ Finalement la configuration principale où l'on indique notre nom de domaine, la
  
 ```
 
-smtpd_banner = $myhostname ESMTP $mail_name (Ubuntu)     # The text that follows the 220 status code in the SMTP greeting banner         
-biff = no                                                # If yes, get a "new mail" notifications with the command "biff y"
-append_dot_mydomain = no                                 # Senders have to specify full domain names
-readme_directory = no                                    # Specify that there is no README files that describe how to operate a specific Postfix subsystem or feature
-compatibility_level = 2                                  # A safety net for compatible default settings after an upgrade to a newer Postfix version
+smtpd_banner = $myhostname ESMTP $mail_name (Ubuntu)     # Texte dans la bannière SMTP   
+biff = no                                                # Permet d'avoir une notification de nouvel email grâce à la commande "biff y"
+append_dot_mydomain = no                                 # Signifie que les expéditeurs doivent indiquer les noms de domaine complets
+readme_directory = no                                    # Indique qu'il n'existe pas de fichiers README décrivant le fonctionnement d'un sous-système ou d'une fonctionnalité spécifique de Postfix.
+compatibility_level = 2                                  # Sécurité pour que les paramètres par défaut soient compatibles après une mise à niveau vers une version plus récente de Postfix
 
 # SSL - Security
-smtpd_tls_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem                   # File with the Postfix SMTP server RSA certificate in PEM format
-smtpd_tls_key_file=/etc/ssl/private/ssl-cert-snakeoil.key                  # File with the Postfix SMTP server RSA private key
-smtpd_use_tls=yes                                                          # Use of TLS (security protocol)
-smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache    # File containing the Postfix SMTP client TLS session cache
-smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache      # File containing the Postfix SMTP server TLS session cache
+smtpd_tls_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem                   # Fichier contenant le certificat RSA du serveur SMTP de Postfix au format PEM
+smtpd_tls_key_file=/etc/ssl/private/ssl-cert-snakeoil.key                  # Fichier avec la clé privée RSA du serveur SMTP de Postfix
+smtpd_use_tls=yes                                                          # Utilisation de TLS (protocole de sécurité)
+smtpd_tls_session_cache_database = btree:${data_directory}/smtpd_scache    # Fichier contenant le cache de la session TLS du client SMTP de Postfix
+smtp_tls_session_cache_database = btree:${data_directory}/smtp_scache      # Fichier contenant le cache de la session TLS du serveur SMTP de Postfix
 
 # SASL
-smtpd_sasl_type = dovecot                      # SASL plug-in type that the Postfix SMTP server should use for authentication
-smtpd_sasl_path = private/auth                 # Specific information that the Postfix SMTP server passes through to the SASL plug-in
-smtpd_sasl_auth_enable = yes                   # Enable SASL authentication in the Postfix SMTP server
-smtpd_tls_security_level = may                 # Announce STARTTLS support to remote SMTP clients, but do not require that clients use TLS encryption
-smtpd_tls_auth_only = yes                      # Announce or accept SASL authentication over unencrypted connections
-smtpd_recipient_restrictions = permit_mynetworks permit_sasl_authenticated reject_unauth_destination     # Optional restrictions
+smtpd_sasl_type = dovecot                      # Type de plug-in SASL que le serveur SMTP de Postfix va utiliser pour l'authentification
+smtpd_sasl_path = private/auth                 #  Indique les informations d'implémentation que le serveur SMTP Postfix transmet à au plug-in SASL
+smtpd_sasl_auth_enable = yes                   # Active l'authentification SASL dans le serveur SMTP Postfix
+smtpd_tls_security_level = may                 # Annoncer la prise en charge de STARTTLS aux clients SMTP distants
+smtpd_tls_auth_only = yes                      # Annoncez et accepte l'authentification SASL sur des connexions non cryptées
+smtpd_recipient_restrictions = permit_mynetworks permit_sasl_authenticated reject_unauth_destination     # Restrictions facultatives
 
 # Main config
-smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_unauth_destination  # Access restrictions for mail relay 
-myhostname = mail.l2-1.ephec-ti.be                                                               # The internet hostname of the mail system
-mydomain = l2-1.ephec-ti.be                                                                      # The internet domain name of the mail system
-alias_maps = hash:/etc/aliases                                                                   # The alias databases that are used for local delivery
-alias_database = hash:/etc/aliases                                                               # The alias databases for local delivery
-myorigin = l2-1.ephec-ti.be                                                                      # The domain name that locally-posted mail comes from
-mydestination = $myhostname, localhost.localdomain, localhost.l2-1.ephec-ti.be, localhost        # Domains list that are delivered via the delivery transport
-mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128                                        # List of "trusted" remote SMTP clients
-mailbox_size_limit = 0                                                                           # Maximal size of any local individual mailbox
-recipient_delimiter = +                                                                          # Characters that separate an email address localpart, user name, or a .forward file name from its extension
-inet_interfaces = all                                                                            # Network interface addresses that this mail system receives mail on 
-inet_protocols = all                                                                             # Internet protocols Postfix will attempt to use when making or accepting connections
-virtual_mailbox_domains = mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf                    # List of domains names
-virtual_mailbox_base = /var/mail/vhosts                                                          # A prefix that the virtual delivery agent prepends to all pathname
-virtual_mailbox_maps = mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf                          # Lookup tables with all valid addresses in the domains
-virtual_minimum_uid = 100                                                                        # The minimum user ID value that the virtual delivery agent accepts
-virtual_uid_maps = static:5000                                                                   # Lookup tables with the per-recipient user ID
-virtual_gid_maps = static:5000                                                                   # Lookup tables with the per-recipient group ID 
-smtp_generic_maps = hash:/etc/postfix/generic                                                    # Lookup tables that perform address rewriting in the Postfix SMTP client
+smtpd_relay_restrictions = permit_mynetworks permit_sasl_authenticated defer_unauth_destination  # Restrictions d'accès pour le contrôle des relais de messages du le serveur SMTP Postfix
+myhostname = mail.l2-1.ephec-ti.be                                                               # Le nom d'hôte du système de mail
+mydomain = l2-1.ephec-ti.be                                                                      # Le nom de domaine du système de messagerie
+alias_maps = hash:/etc/aliases                                                                   # Bases de données d'alias utilisées pour la livraison locale
+alias_database = hash:/etc/aliases                                                               # Bases de données d'alias pour la livraison locale
+myorigin = l2-1.ephec-ti.be                                                                      # Le nom de domaine d'où provient le mail posté localement
+mydestination = $myhostname, localhost.localdomain, localhost.l2-1.ephec-ti.be, localhost        # Liste des domaines qui sont livrés via le transport de livraison
+mynetworks = 127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128                                        # Liste des clients SMTP distants "de confiance"
+mailbox_size_limit = 0                                                                           # Taille maximale de toutes les boîtes mails individuelles locales
+recipient_delimiter = +                                                                          # Caractères qui séparent une partie locale d'adresse électronique, un nom d'utilisateur de son extension.
+inet_interfaces = all                                                                            # Adresses d'interface réseau sur lesquelles ce système de messagerie reçoit le courrier
+inet_protocols = all                                                                             # Protocoles que Postfix tentera d'utiliser lorsqu'il établit des connexions
+virtual_mailbox_domains = mysql:/etc/postfix/mysql-virtual-mailbox-domains.cf                    # Destination finale pour la liste de domaines spécifiée
+virtual_mailbox_base = /var/mail/vhosts                                                          # Un préfixe que l'agent de livraison virtuel ajoute en préambule à tous les noms de chemin
+virtual_mailbox_maps = mysql:/etc/postfix/mysql-virtual-mailbox-maps.cf                          # Tables avec toutes les adresses valides dans les domaines
+virtual_minimum_uid = 100                                                                        # La valeur minimale de l'ID utilisateur que l'agent de livraison virtuel accepte
+virtual_uid_maps = static:5000                                                                   # Tables avec l'ID utilisateur par bénéficiaire
+virtual_gid_maps = static:5000                                                                   # Tables avec l'ID de groupe par bénéficiaire 
+smtp_generic_maps = hash:/etc/postfix/generic                                                    # Tables qui effectuent la réécriture d'adresses dans le client SMTP Postfix
 ```
 </details>
  
 #### master.cf
 
+<details>
+ 
 ```
 # Do not forget to execute "postfix reload" after editing this file.
 #
 # ==========================================================================
 # service type  private unpriv  chroot  wakeup  maxproc command + args
-#               (yes)   (yes)   (no)    (never) (100)
 # ==========================================================================
 smtp      inet  n       -       y       -       -       smtpd -o content_filter=spamassassin
 submission inet n       -       y       -       -       smtpd
@@ -117,31 +118,13 @@ virtual   unix  -       n       n       -       -       virtual
 lmtp      unix  -       -       y       -       -       lmtp
 anvil     unix  -       -       y       -       1       anvil
 scache    unix  -       -       y       -       1       scache
-#
-# ====================================================================
-# Interfaces to non-Postfix software. Be sure to examine the manual
-# pages of the non-Postfix software to find out what options it wants.
-#
-# Many of the following services use the Postfix pipe(8) delivery
-# agent.  See the pipe(8) man page for information about ${recipient}
-# and other message envelope options.
-# ====================================================================
-#
-# maildrop. See the Postfix MAILDROP_README file for details.
-# Also specify in main.cf: maildrop_destination_recipient_limit=1
-#
+
 maildrop  unix  -       n       n       -       -       pipe
   flags=DRhu user=vmail argv=/usr/bin/maildrop -d ${recipient}
-#
-# ====================================================================
-#
-# See the Postfix UUCP_README file for configuration details.
-#
+
 uucp      unix  -       n       n       -       -       pipe
   flags=Fqhu user=uucp argv=uux -r -n -z -a$sender - $nexthop!rmail ($recipient)
-#
-# Other external delivery methods.
-#
+
 ifmail    unix  -       n       n       -       -       pipe
   flags=F user=ftn argv=/usr/lib/ifmail/ifmail -r $nexthop ($recipient)
 bsmtp     unix  -       n       n       -       -       pipe
@@ -155,5 +138,7 @@ spamassassin unix -     n       n       -       -       pipe
         user=spamd argv=/usr/bin/spamc -f -e
         /usr/sbin/sendmail -oi -f ${sender} ${recipient}
 ```
-
+ 
+</details>
+ 
 ### Dovecot
