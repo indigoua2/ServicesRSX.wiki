@@ -26,7 +26,9 @@ Toute la configuration se trouve dans le répertoire MAIL, dans celui-ci on trou
 Comme dit précédemment, le répertoire Postfix contient sa configuration, on y retrouve donc les fichiers : `main.cf`,`master.cf`, `generic`, `mysql-virtual-mailbox-maps.cf` et `mysql-virtual-mailbox-domains.cf`.
 
 #### main.cf
-Le fichier main.cf contient tous les paramètres de Postfix. Ceux-ci peuvent être affichés avec la commande `postconf`. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale de Postifx. 
+Pour le main.vf, il faut configurer un nombre minimal de paramètres de configuration. Les paramètres de configuration de Postfix ressemblent aux variables du shell, avec une différence importante: la première est que Postfix ne connaît pas les guillemets comme le fait le shell UNIX.
+ 
+Le fichier main.cf contient tous les paramètres de Postfix. Ceux-ci peuvent être affichés avec la commande `postconf`. On y retrouve la configuration de SSL / TLS (protocole cryptographique), SASL (prend en charge l'authentification) et la configuration générale. 
  
 Comme indiqué dans la configuration, niveau SSl, nous utilisons un certificat et une clé privée. Pour le SASL, nous utilisons dovecot afin d'accepter l'authentification SASL mais également les connections non-cryptées sans exiger un chiffrement TLS de la part des clients.
  
