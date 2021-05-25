@@ -154,4 +154,176 @@ spamassassin unix -     n       n       -       -       pipe
  
 </details>
  
+#### generic
+
+
+```
+root@mail   no-reply@l2-1.ephec-ti.be
+@mail       no-reply@l2-1.ephec-ti.bejulie@vps-73b8eff9:~/ServicesRSX/MAIL/configuration-postfix$
+```
+
+#### mysql-virtual-mailbox-domains.cf
+
+
+```
+user = mailUser
+password = root
+hosts = 127.0.0.1
+dbname = maildb
+query = SELECT 1 FROM virtual_domains WHERE name='%s'
+```
+
+#### mysql-virtual-mailbox-maps.cf
+
+```
+user = mailUser
+password = root
+hosts = 127.0.0.1
+dbname = maildb
+query = SELECT maildir FROM virtual_users WHERE email='%s'
+```
+
 ### Dovecot
+
+#### dovecot.conf
+
+```
+## Dovecot configuration file
+
+!include_try /usr/share/dovecot/protocols.d/*.protocol
+
+## Dictionary server settings
+
+dict {
+  #quota = mysql:/etc/dovecot/dovecot-dict-sql.conf.ext
+  #expire = sqlite:/etc/dovecot/dovecot-dict-sql.conf.ext
+}
+
+!include conf.d/*.conf
+!include_try local.conf
+```
+
+#### 10-auth.conf
+
+```
+## Authentication processes
+
+disable_plaintext_auth = yes
+
+auth_mechanisms = plain login
+
+!include auth-sql.conf.ext
+```
+
+#### 10-mail.conf
+
+
+```
+# Mailbox locations and namespaces
+
+mail_location = maildir:/var/mail/vhosts/%d/%n
+
+namespace inbox {
+  inbox = yes
+  separator = /
+
+  mailbox "Drafts" {
+    auto = subscribe
+    special_use = \Drafts
+  }
+  mailbox "Sent" {
+    auto = subscribe
+    special_use = \Sent
+  }
+  mailbox "Trash" {
+    auto = subscribe
+    special_use = \Trash
+  }
+}
+  
+mail_privileged_group = mail
+
+protocol !indexer-worker {
+  # If folder vsize calculation requires opening more than this many mails from
+  # disk (i.e. mail sizes aren't in cache already), return failure and finish
+  # the calculation via indexer process. Disabled by default. This setting must
+  # be 0 for indexer-worker processes.
+  #mail_vsize_bg_after_count = 0
+}
+
+```
+
+#### 10-master.conf
+
+```
+service auth {
+  # Postfix smtp-auth
+  unix_listener /var/spool/postfix/private/auth {
+    mode = 0666
+    user = postfix
+    group = postfix
+  }
+}
+
+```
+
+#### 10-ssl.conf
+
+```
+# SSL settings
+
+ssl = yes
+
+ssl_cert = </etc/ssl/certs/mailserver.pem
+ssl_key = </etc/ssl/private/mailserver.pem
+
+ssl_client_ca_dir = /etc/ssl/certs
+```
+
+#### 20-lmtp.conf
+
+```
+# LMTP specific settings
+
+protocol lmtp {
+  mail_plugins = $mail_plugins sieve
+}
+```
+
+#### auth-sql.conf.ext
+
+```
+# Authentication for SQL users. Included from 10-auth.conf.
+
+passdb {
+  driver = sql
+  args = /etc/dovecot/dovecot-sql.conf.ext
+}
+
+userdb {
+  driver = static
+  args = uid=vhosts gid=vhosts home=/var/mail/vhosts/%d/%n
+}
+```
+
+#### dovecot-sql.conf.ext
+
+```
+driver = mysql
+
+connect = host=127.0.0.1 dbname=maildb user=mailUser password=root
+
+default_pass_scheme = SHA512-CRYPT
+
+password_query = SELECT email as user, password FROM virtual_users WHERE email='%u'
+```
+
+#### default.sieve
+
+```
+require ["fileinto", "mailbox"];
+
+if header :contains "X-Spam-Flag" "YES" {
+        fileinto :create "Spam";
+}
+```
