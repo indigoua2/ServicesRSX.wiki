@@ -200,6 +200,8 @@ query = SELECT maildir FROM virtual_users WHERE email='%s'
 
 ## Dovecot
 
+Comme dit précédemment, le répertoire Dovecot contient sa propre configuration, on y retrouve donc les fichiers : `dovecot.conf`,`10-master.conf`, `10-auth.conf`, `10-mail.conf`, `10-ssl.conf`, `20-lmtp.conf`, `auth-sql.conf.ext`, `dovecot-sql.conf.ext` et `default.sieve`.
+
 ### dovecot.conf
  
 Peu de commandes se trouvent dans ce fichiers car elles sont toutes écrites dans les fichiers de configurations indiqués à la suite des `!include`, ceci est fait afin de faciliter la lisibilité des configurations.[*](https://doc.dovecot.org/configuration_manual/config_file/)
@@ -226,7 +228,7 @@ De plus la commande `disable_plaintext_auth = yes` protège le mot de passe en t
 <details>
  
 ```
-## Authentication process
+# Authentication process
 
 disable_plaintext_auth = yes         # Garantir que le mot de passe est protégé contre les écoutes clandestines
 auth_mechanisms = plain login
