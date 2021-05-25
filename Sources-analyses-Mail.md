@@ -21,6 +21,30 @@
 * (13) : https://linux.developpez.com/formation_debian/serveur-mail2.html
 
 
+## Configuration 
+
+* https://www.gnu.org/software/gsasl/manual/html_node/SASL-Overview.html#:~:text=SASL%20is%20a%20framework%20for,to%20read%20your%20e%2Dmail.&text=After%20that%2C%20the%20client%20and,other%20end%20of%20the%20channel.
+* https://www.globalsign.com/fr/centre-information-ssl/definition-ssl
+* https://support.google.com/a/answer/2520500?hl=fr
+* http://www.postfix.org/postconf.5.html
+* https://fr.wikipedia.org/wiki/Transport_Layer_Security
+* https://doc.ubuntu-fr.org/postfix
+* http://www.postfix.org/master.5.html#:~:text=The%20master.cf%20configuration%20file,or%20more%20units%20of%20time.
+* http://www.postfix.org/cleanup.8.html
+* https://www.youtube.com/watch?v=9BjC_y_zkm8&ab_channel=networknutsdotnet
+* http://www.postfix.org/pickup.8.html
+* http://www.postfix.org/qmgr.8.html
+* http://www.postfix.org/tlsmgr.8.html
+* http://www.postfix.org/trivial-rewrite.8.html
+* http://www.postfix.org/bounce.8.html
+* https://postfix.traduc.org/index.php/postconf_trie.html
+* http://www.postfix.org/verify.8.html
+* http://www.postfix.org/flush.8.html
+* http://www.postfix.org/proxymap.8.html
+* http://www.postfix.org/lmtp.8.html
+* http://www.postfix.org/showq.8.html
+
+
 ## Analyse sécurité 
 * (1) : https://www.cloudsecuretech.com/types-of-email-attacks-and-the-damage-they-can-cause/
 * (2) : https://www.avg.com/fr/signal/what-is-phishing
