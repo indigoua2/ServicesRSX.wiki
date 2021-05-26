@@ -118,5 +118,22 @@ Disposer d'une configuration de basculement est très important pour la disponib
 
 ## Justification et contre-mesures mises en place pour le service MAIL
 
+#### SpamAssassin
+
+Spam Assassin est un outil qui inspecte chaque message électronique entrant, en recherchant des critères permettant de déterminer s'il s'agit d'un message valide ou d'un message non sollicité (spam).
+Spam Assassin attribue un certain score au message (mail) et ce score est ensuite comparé à une valeur définie par nous-mêmes afin de déterminer si l'e-mail est un spam ou non.
+
+SpamAssassin utilise plusieurs critères pour déterminer si un message est un spam :
+
+```
+Inspection des en-têtes : les en-têtes des messages contiennent des informations importantes sur l'origine et les chemins intermédiaires qu'un message suit avant d'être reçu.
+Analyse du message : Le corps et l'objet du message sont également évalués par SpamAssassin, qui effectue des recherches par mots-clés et autres critères habituellement observés dans le spam.
+Listes noires : Il existe des listes qui exposent les serveurs de messagerie qui ont généré du spam (confirmé) dans les dernières heures/jours ("Open-Relays"), SpamAssassin consulte ces listes noires parmi lesquelles : http://www.mail-abuse.com, http://www.ordb.org, http://www.surbl.org et https://www.spamhaus.org.
+```
+
+Il est important d'indiqué que l'inspection des mails est effectuée sur le serveur avant que l'utilisateur ne télécharge son courrier, permettant ainsi un pré-tri des messages.
+
+
+
 
 <h6>Toutes les sources utiles à l'analyse de la sécurisation du service mail peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail#analyse-s%C3%A9curit%C3%A9]].</h6>
