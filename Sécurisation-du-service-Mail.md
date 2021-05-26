@@ -133,7 +133,84 @@ Listes noires : Il existe des listes qui exposent les serveurs de messagerie qui
 
 Il est important d'indiqué que l'inspection des mails est effectuée sur le serveur avant que l'utilisateur ne télécharge son courrier, permettant ainsi un pré-tri des messages.
 
+#### SPF
 
+L'implémentation SPF est indispensable puis que c'est une méthode utilisée pour empêcher les adresses d'expéditeur usurpées. Il permet donc d'associer le domaine et l'adresse IP source.
 
+Pour l'implémenter, il suffit de rajouter dans le fichier de zone un `RR de type TXT' comme celui-ci.
+
+`@ IN TXT "v=spf1 ip4:135.125.101.200 ~all" `
+
+Cette déclaration indique que seulement le serveur 135.125.101.200 peut envoyer des mails depuis ce domaine.
+Il est possible de tester les `RR SPF` sur [MxToolBox](https://mxtoolbox.com/)
+
+#### DMARC
+
+DMARC permet à un domaine d'annoncer les mécanismes utilisés pour l'authentification. Il y a 3 résultats possibles avec DMARC : Approuve, Quarantine ou Rejet.
+
+`_dmarc TXT ( "v=DMARC1;p=quarantine;sp=quarantine;pct=100;adkim=r;aspf=r;fo=1;ri=86400;rua=mailto:dmarc@l2-1.ephec-ti.be;ruf=mailto:dmarc@l2-1.ephec-ti.be;rf=afrf" )`
+
+DMARC fournit également un moyen pour les destinataires de rendre compte à l'émetteur du message qu'il a réussi ou échoué l'évaluation DMARC.
+
+#### DKIM
+
+Avec DKIM, le principe consiste à ajouter une signature cryptographique à tous les mails sortants afin de garantir l'authentification du domaine et garantir l'intégrité du message.
+
+D'abord il installer `OpenDKIM`.
+
+Puis, il suffit d'aller dans le fichier `opendkim.conf` et modifier / ajouter les lignes suivantes : 
+```
+AutoRestart             Yes
+UMask                   007
+Syslog                  yes
+SyslogSuccess           Yes
+LogWhy                  Yes
+
+ExternalIgnoreList      refile:/etc/opendkim/TrustedHosts
+InternalHosts           refile:/etc/opendkim/TrustedHosts
+KeyTable                refile:/etc/opendkim/KeyTable
+SigningTable            refile:/etc/opendkim/SigningTable
+
+PidFile                 /var/run/opendkim/opendkim.pid
+SignatureAlgorithm      rsa-sha256
+
+UserID                  opendkim:opendkim
+```
+
+Voilà une petite explication sur les différents éléments de ci-dessous:
+
+```
+AutoRestart: Si le filtre ne fonctionne plus, il rédémarre
+UMask: Indique les permissions des utilisateur/groupe.
+Syslog : Activation des log 
+ExternalIgnoreList: La liste des hôtes par lequel les mails peuvent être reçu sans devoir passer les filtres
+InternalHosts: La liste des hôtes qu'il ne faut pas vérifier. La siganture se réalise sans verification
+KeyTable: Tables de clés de signatures.
+```
+
+Une fois cette étape est réalisée, il faut éditer le fichier TrustedHosts avec les éléments ci dessous : 
+```
+127.0.0.1
+localhost
+*.l2-1.ephec-ti.be
+```
+
+Également à faire pour la KeyTable afin d'indiquer quelle clé doit être utilisée pour notre domaine.
+```
+mail._domainkey.l2-1.ephec-ti.be l2-1.ephec-ti.be:mail:/etc/opendkim/keys/wt1.ephec-ti.be/mail.private
+
+```
+Et finalement, la SigningTable qui nous permet de faire la liaison de chaque addresse mail vers le domaine correspondant
+```
+*@l2-1.ephec-ti.be mail._domainkey.l2-1.ephec-ti.be
+```
+Après toutes ses étapes, il suffit alors de générer la paire de clés en utilisant la commande suivante ```opendkim-genkey -s mail -d l2-1.ephec-ti.be```
+Cette étape va créer la clé publique qu'il faut aller ajouter au niveau du fichier de zone comme suit : 
+```
+mail._domainkey IN      TXT     ( "v=DKIM1; k=rsa; "
+          "p=CléPublique" )  ; ----- DKIM key mail for l2-1.ephec-ti.be
+```
+
+Maintenant, il suffit de redémarrer le service postfix.
 
 <h6>Toutes les sources utiles à l'analyse de la sécurisation du service mail peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail#analyse-s%C3%A9curit%C3%A9]].</h6>
