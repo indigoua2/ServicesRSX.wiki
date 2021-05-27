@@ -155,8 +155,16 @@ bind# named -c /etc/bind/named.conf -g
 
 #### IPv6
 
-Actuellement, notre DNS EXTERNE fonctionne aussi avec de l'IPv6
-![]()
+Actuellement, notre ```DNS EXTERNE``` fonctionne aussi en l'IPv6.
+Les modifications ont été réalisées au niveau du ```fichier de zone``` en ajoutant, pour chaque service, une ```RR de type AAAA``` indiquant l'utilisation de ```l'IPv6```.
+```shell
+bind#
+```
+
+
+
+
+![](https://github.com/indigoua2/ServicesRSX/blob/main/img/Captura%20de%20pantalla%202021-05-27%20a%20las%2019.15.23.png)
 
 
 
