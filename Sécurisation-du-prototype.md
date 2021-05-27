@@ -71,7 +71,7 @@ port    = smtp,465,submission
 logpath = %(postfix_log)s
 backend = %(postfix_backend)s
 ```
-
+Pour voir les statuts de fail2ban il suffit d'utiliser cette commande : `sudo fail2ban-client status `.
 
 ### UFW
 Pour l'installation il suffit de télécharger le [script ufw](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/ufw.sh) et ensuite d'utiliser la commande ``` sudo ./ufw.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
