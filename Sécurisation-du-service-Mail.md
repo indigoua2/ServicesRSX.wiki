@@ -203,6 +203,30 @@ DMARC permet à un domaine d'annoncer les mécanismes utilisés pour l'authentif
 
 DMARC fournit également un moyen pour les destinataires de rendre compte à l'émetteur du message qu'il a réussi ou échoué l'évaluation DMARC.
 Il est possible de tester les `RR` de DMARC sur [MxToolBox](https://mxtoolbox.com/)
+
+Puis, il faut bien installer `opendmarc` sur Postfix avec la commande `apt-get install opendmarc`
+
+L'étape suivante consiste à modifier le fichier `opendmarc.conf` avec les information suivantes 
+```
+AuthservID mail.example.com   
+Syslog true
+TrustedAuthservIDs mail.example.com
+UMask 0007
+IgnoreHosts /etc/opendmarc/ignore.hosts
+PidFile /var/opendmarc.pid 
+RejectFailures false
+```
+
+Voici quelques explications : 
+```
+AuthservID: Hostname du serveur
+RejectFailures: True veut dire que chaque message qui ne passe pas la vérification DMARC seront directement rejetés.
+Syslog: Activation des logs
+TrustedAuthservIDs: ces AuthservIDs sont considérés comme nécessitant la validation DMARC. Utile lorsque plusieurs serveurs MX sont présents et qu’ils n’ont pas tous besoin d’être validés par DMARC.
+IgnoreHosts: chemin du fichier d’exclusion.
+HistoryFile: chemin du fichier d’historique. Nécessaire pour envoyer des rapports à d’autres organisations.
+```
+Il suffirait de redémarrer le service ```service opendmarc start```
 #### DKIM
 
 Avec DKIM, le principe consiste à ajouter une signature cryptographique à tous les mails sortants afin de garantir l'authentification du domaine et garantir l'intégrité du message.
