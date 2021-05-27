@@ -26,12 +26,69 @@ Les configurations se trouvent dans [[MAIL|https://github.com/indigoua2/Services
     * le fichier ```mysql-virtual-mailbox-maps.cf```, qui permet à Postfix de faire une requête vers la base de données afin d'obtenir les adresses mail s'y trouvant.
 
 
+### Modifier des éléments
 
-### Ajouter / modifier / supprimer des éléments dans le service
+* AJOUTER - MODIFIER - SUPPRIMER UN UTILISATEUR
 
-* Ajouter - supprimer - modifier un utilisateur
-* Ajouter un domaine
-* Envoyer un mail
+<details>
+<summary>&emsp; Voir plus</summary><br>
+
+Pour **ajouter** un utilisateur, il est nécessaire d'aller modifier le script ```create-users.sql``` en y ajoutant les lignes suivantes : 
+```sql
+INSERT INTO `maildb`.`virtual_users`
+(`domain_id`, `password` , `email`, `maildir`)
+VALUES
+('ID_DOMAINE', ENCRYPT(MDP, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'NOM@DOMAINE', 'DOSSIER');
+```
+Où : 
+* ID_DOMAINE représente l'identifiant du domaine dans lequel on souhaite ajouter l'utilisateur. Dans notre cas il n'y a qu'un domaine, et c'est ```l2-1.ephec-ti.be```.
+* MDP représente le mot de passe que l'utilisateur utilisera pour se connecter à sa boite mail.
+* NOM représente le nom que l'utilisateur souhaite utiliser pour son email.
+* DOMAINE est le nom de domaine correspondant à ID_DOMAINE.
+* DOSSIER représente le dossier dans lequel les informations de l'utilisateur sont stockées.
+
+
+Si l'on souhaite **supprimer** un utilisateur, c'est également dans ce fichier-là qu'il faudra effectuer la suppression. <br>
+Même chose pour **modifier** un utilisateur (mot de passe, nom, domaine, ...), c'est dans le script ```create-users.sql``` qu'il faut effectuer la modification.
+
+***
+
+
+</details>
+
+* AJOUTER - MODIFIER - SUPPRIMER UN DOMAINE
+
+<details>
+<summary>&emsp; Voir plus</summary><br>
+
+Pour **ajouter** un domaine, il est nécessaire d'aller modifier le script ```create-users.sql``` en y ajoutant les lignes suivantes : 
+```sql
+INSERT INTO `maildb`.`virtual_domains`
+(`name`)
+VALUES
+('NOM_DOMAINE');
+```
+Où : 
+* NOM_DOMAINE représente le nom de domaine que l'on souhaite ajouter. Il est nécessaire que /!\ A REMPLIR.
+
+
+Si l'on souhaite **supprimer** un domaine, c'est également dans ce fichier-là qu'il faudra effectuer la suppression. <br>
+Même chose pour **modifier** un domaine, c'est dans le script ```create-users.sql``` qu'il faut effectuer la modification.
+
+***
+
+</details>
+
+* ENVOYER UN MAIL
+
+<details>
+<summary>&emsp; Voir plus</summary><br>
+
+***
+
+</details>
+
+
 
 
 ### Mise à jour des différents éléments du service
@@ -47,7 +104,6 @@ $ sudo apt-get install -y postfix postfix-mysql
 
 </details>
 
-
 <details>
 <summary>&emsp; Dovecot</summary><br>
 
@@ -58,7 +114,6 @@ $ sudo apt-get install -y dovecot-sieve dovecot-managesieved
 ```
 
 </details>
-
 
 <details>
 <summary>&emsp; MariaDB</summary><br>
@@ -100,7 +155,6 @@ Il est également possible de débuguer les services grâce à des _commandes_ p
 
 </details>
 
-
 <details>
 <summary>&emsp; Commandes Dovecot</summary><br>
 
@@ -116,7 +170,6 @@ Il est également possible de débuguer les services grâce à des _commandes_ p
    > dovecot -n 
 
 </details>
-
 
 <details>
 <summary>&emsp; Commandes MariaDB</summary><br>
@@ -135,6 +188,4 @@ Il est également possible de débuguer les services grâce à des _commandes_ p
 
 
 
-
-
-
+<h6>Toutes les sources concernant l'analyse de la documentation du service Mail peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail#analyse-documentation]].</h6>
