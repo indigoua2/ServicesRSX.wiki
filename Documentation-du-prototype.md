@@ -98,7 +98,7 @@ nameserver 172.16.0.1
 
 ## Installations nécessaires
 
-1. Installer docker. (c)
+1. Installer docker. ([[1|https://docs.docker.com/engine/install/debian/]])
 
 <details>
 <summary>&emsp; Commandes</summary><br>
@@ -126,7 +126,7 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io
 
 </details>
 
-2. Installer docker-compose. (d)
+2. Installer docker-compose. ([[2|https://docs.docker.com/compose/install/]])
 
 <details>
 <summary>&emsp; Commandes</summary><br>
@@ -261,7 +261,4 @@ Plusieurs erreurs peuvent apparaitre lors de la création / du lancement des dif
 </details>
 
 
-# Sources 
-* (c) https://docs.docker.com/engine/install/debian/
-* (d) https://docs.docker.com/compose/install/
-
+<h6>Toutes les sources concernant l'analyse de la documentation du Prototype peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-prototype#analyse-documentation]].</h6>
