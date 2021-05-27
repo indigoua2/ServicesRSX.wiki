@@ -35,8 +35,8 @@ Les configurations se trouvent dans [[MAIL|https://github.com/indigoua2/Services
 
 Pour **ajouter** un utilisateur, il est nécessaire d'aller modifier le script ```create-users.sql``` en y ajoutant les lignes suivantes : 
 ```sql
-INSERT INTO `maildb`.`virtual_users`
-(`domain_id`, `password` , `email`, `maildir`)
+INSERT INTO `mail`.`utilisateurs`
+(`id_domaine`, `mdp` , `email`, `dossier`)
 VALUES
 ('ID_DOMAINE', ENCRYPT(MDP, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'NOM@DOMAINE', 'DOSSIER');
 ```
@@ -63,8 +63,8 @@ Même chose pour **modifier** un utilisateur (mot de passe, nom, domaine, ...), 
 
 Pour **ajouter** un domaine, il est nécessaire d'aller modifier le script ```create-users.sql``` en y ajoutant les lignes suivantes : 
 ```sql
-INSERT INTO `maildb`.`virtual_domains`
-(`name`)
+INSERT INTO `mail`.`domaine`
+(`nom_domaine`)
 VALUES
 ('NOM_DOMAINE');
 ```
