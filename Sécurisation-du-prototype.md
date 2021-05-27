@@ -2,7 +2,7 @@
 
 - [X] Aucun secret n'est publié sur GitHub (mots de passe, clés, ...)
 - [X] Tous les VPS ont l’authentification par clé sur un utilisateur non privilégié
-- [X] Tous les VPS ont un accès par clé pour vvandens + sudoer avec PWD
+- [X] Tous les VPS ont un accès par clé pour vvandens + avec PWD
 - [X] Tous les VPS refusent l’accès SSH en root
 - [X] Fail2Ban est installé et les règles sont correctes
 - [X] Seuls les ports correspondant aux services demandés sont ouverts (nmap)
@@ -144,5 +144,8 @@ Pour faire ceci il suffit d'éditer le fichier `/etc/ssh/sshd_config` comme ceci
 ```
 
 ### Ports ouverts (nmap)
-
+Comme cité plus tôt, si tous les ports sont autorisés il y aura une plus grande vulnérabilité sur nos vps, c'est pourquoi grâce à ufw nous avons limité l'ouverture des ports à ceux qui nous étaient nécessaires : 
 ![](https://github.com/indigoua2/ServicesRSX/blob/main/img/NMAP.png)
+
+### Authentification sur les VPS 
+L'authentification sur les VPS se fait via une passphrase et une clé SSH, un mot de passe a également été mis en place pour l'utilisation de `sudo`.
