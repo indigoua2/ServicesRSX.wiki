@@ -133,6 +133,39 @@ Listes noires : Il existe des listes qui exposent les serveurs de messagerie qui
 
 Il est important d'indiqué que l'inspection des mails est effectuée sur le serveur avant que l'utilisateur ne télécharge son courrier, permettant ainsi un pré-tri des messages.
 
+Pour démarrer le service anti-spam, il faut d'abord installer le paquet de SpamAssassin
+> apt-get install -y spamassassin spamc
+
+Puis, configurer le fichier spamassassin
+```
+# /etc/default/spamassassin
+
+#ACTIVATION DE SPAMASSASSIN
+ENABLED=1
+
+# DOSSIER DES LOGS
+SAHOME="/var/log/spamassassin/"
+
+# Options
+OPTIONS="--create-prefs --max-children 5 --helper-home-dir --username spamd -H ${SAHOME} -s ${SAHOME}spamd.log"
+
+# Pid file
+PIDFILE="/var/run/spamd.pid"
+
+# ACTIVATION AU DEMARAGE
+CRON=1
+```
+
+Et le démarrer avec la commande ```service spamassassin start```
+Après cette étape, nous allons modifier le fichier ```main.cf``` de postfix 
+```
+spamassassin unix -     n       n       -       -       pipe
+        user=spamd argv=/usr/bin/spamc -f -e  
+        /usr/sbin/sendmail -oi -f ${sender} ${recipient}
+```
+Suivi du redémarrage du service de postfix avec la commande ``service postfix restart``
+
+
 #### SPF
 
 L'implémentation SPF est indispensable puis que c'est une méthode utilisée pour empêcher les adresses d'expéditeur usurpées. Il permet donc d'associer le domaine et l'adresse IP source.
