@@ -27,7 +27,7 @@ Toutes les fonctionnalités ont été configurées (cfr [[étapes|https://github
 - [X] Le NS est joignable sur le port 53 (TCP/UDP)
 - [X] Le NS répond aux requêtes DNS sur la zone l2-1
 - [X] Le NS ne répond pas aux requêtes DNS pour d’autres zones
-- [ ] Le DNS fonctionne aussi en IPv6
+- [X] Le DNS fonctionne aussi en IPv6
 
 > L'implémentation du IPv6 se fera ultérieurement
 
@@ -153,7 +153,10 @@ bind# named -c /etc/bind/named.conf -g
 ```
 </details>
 
+#### IPv6
 
+Actuellement, notre DNS EXTERNE fonctionne aussi avec de l'IPv6
+![]()
 
 
 
