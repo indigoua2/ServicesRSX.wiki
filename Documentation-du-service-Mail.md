@@ -34,7 +34,7 @@ Les configurations se trouvent dans [[MAIL|https://github.com/indigoua2/Services
 * Envoyer un mail
 
 
-### Mettre à jour les différents éléments du service
+### Mise à jour des différents éléments du service
 
 <details>
 <summary>&emsp; Postfix</summary><br>
@@ -52,7 +52,7 @@ $ sudo apt-get install -y postfix postfix-mysql
 <summary>&emsp; Dovecot</summary><br>
 
 Pour mettre à jour **Dovecot**, il est nécessaire d'exécuter les commandes suivantes : 
-```
+```shell
 $ sudo apt-get install -y dovecot-core dovecot-imapd dovecot-mysql
 $ sudo apt-get install -y dovecot-sieve dovecot-managesieved
 ```
@@ -64,7 +64,7 @@ $ sudo apt-get install -y dovecot-sieve dovecot-managesieved
 <summary>&emsp; MariaDB</summary><br>
 
 Pour mettre à jour la base de données **MariaDB**, il est nécessaire d'exécuter les commandes suivantes : 
-```
+```shell
 $ sudo apt update
 $ sudo apt-get install mariadb-server -y
 ```
@@ -73,22 +73,60 @@ $ sudo apt-get install mariadb-server -y
 
 
 
-### Comment trouver l’information pour troubleshooter d’éventuels dysfonctionnements (logs)
+### Troubleshooting
+
+En cas de dysfonctionnement au niveau Mail, n'hésitez pas à consulter le fichier de logs des différents services. <br><br>
+Pour **Postfix**, le fichier ```x``` se trouve dans le répertoire ```x```. <br>
+Pour **Dovecot**, le fichier ```x``` se trouve dans le répertoire ```x```. <br>
+Pour **MariaDB**, le fichier ```x``` se trouve dans le répertoire ```x```. <br>
+
+Il est également possible de débuguer les services grâce à des _commandes_ précises ;
 
 <details>
-<summary>&emsp; Postfix</summary><br>
+<summary>&emsp; Commandes Postfix</summary><br>
+
+1. Voir le status de Postfix. ([[1|https://unix.stackexchange.com/questions/187335/test-if-postfix-is-running]])
+   > service postfix status
+2. Vérifier si le domaine existe. ([[2|http://troubleshooters.com/emailtech/imap_troubleshooting.htm]])
+   > dig smtp.l2-1.ephec-ti.be
+3. Vérifier si les connexions SMTP sont établies sur le port 25. ([[3|https://ashraflinux.wordpress.com/useful-postfix-commands-to-troubleshooting-postfix-issue/]])
+   > netstat -ant | grep 25
+4. Vérifier la file d'attente de postfix. ([[3|https://ashraflinux.wordpress.com/useful-postfix-commands-to-troubleshooting-postfix-issue/]])
+   > #mailq
+5. Vérifier l'authentification sasl SASL (utilisé par posfix pour l'authentification SMTP). ([[3|https://ashraflinux.wordpress.com/useful-postfix-commands-to-troubleshooting-postfix-issue/]])
+   > tail -f /var/log/messages|grep sasl
+6. Vérifier les logs de posfix. ([[3|https://ashraflinux.wordpress.com/useful-postfix-commands-to-troubleshooting-postfix-issue/]])
+   > tail -f /var/log/maillog|grep postfix
 
 </details>
 
 
 <details>
-<summary>&emsp; Dovecot</summary><br>
+<summary>&emsp; Commandes Dovecot</summary><br>
+
+1. Vérifier le status de Dovecot ([[4|https://www.2daygeek.com/start-stop-restart-enable-reload-dovecot-mail-server-service-in-linux/]])
+   > service dovecot status
+2. Vérifiez si le domaine existe. ([[2|http://troubleshooters.com/emailtech/imap_troubleshooting.htm]])
+   > dig imap.l2-1.ephec-ti.be
+3. à remplir ([[2|http://troubleshooters.com/emailtech/imap_troubleshooting.htm]])
+   > openssl s_client -connect imap.l2-1.ephec-ti.be:993 -quiet 
+4. Voir chaque option de configuration de Dovecot. ([[2|http://troubleshooters.com/emailtech/imap_troubleshooting.htm]])
+   > dovecot -a 
+5. Voir chaque option de configuration de Dovecot qui sont différentes des valeurs par défaut du programme dovecot, éléments que nous avons donc modifié. ([[2|http://troubleshooters.com/emailtech/imap_troubleshooting.htm]])
+   > dovecot -n 
 
 </details>
 
 
 <details>
-<summary>&emsp; MariaDB</summary><br>
+<summary>&emsp; Commandes MariaDB</summary><br>
+
+1. Vérifier le status de MariaDB. ([[5|https://kerneltalks.com/tools/how-to-start-stop-restart-mariadb-server-in-linux/]])
+   > service mysql status 
+2. Vérifier l'emplacement du fichier socket Unix. ([[6|https://mariadb.com/kb/en/troubleshooting-connection-issues/]])
+   > netstat -ln | grep mysqld
+3. Vérifier quelles options de configuration le serveur MariaDB utilise à partir de ses fichiers d'options. ([[7|https://mariadb.com/kb/en/what-to-do-if-mariadb-doesnt-start/]])
+   > my_print_defaults --mysqld
 
 </details>
 
