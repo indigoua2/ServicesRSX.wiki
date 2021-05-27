@@ -142,3 +142,7 @@ Pour faire ceci il suffit d'éditer le fichier `/etc/ssh/sshd_config` comme ceci
 ```
  PermitRootLogin no
 ```
+
+### Ports ouverts (nmap)
+
+![]()
