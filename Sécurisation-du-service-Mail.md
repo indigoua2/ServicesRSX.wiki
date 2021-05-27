@@ -172,7 +172,7 @@ Comme vous pouvez le voir sur la figure ci-dessous, notre filtre anti-spam est b
 
 #### Version de SpamAssassin
 
- > Le X-Spam-Checker-Version nous indique la version de SpamAssassin qui a évalué votre courriel. La version stable la plus récente est la 3.4.2, dont la dernière version date du 16 septembre 2018.
+ > Le X-Spam-Checker-Version nous indique la version de SpamAssassin qui a évalué votre courriel. La version stable la plus récente est la 3.4.4.
 
 #### X-Spam-Status
 
