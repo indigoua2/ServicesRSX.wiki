@@ -1,6 +1,12 @@
 # Etat de sécurité
 
-
+- [X] Aucun secret n'est publié sur GitHub (mots de passe, clés, ...)
+- [X] Tous les VPS ont l’authentification par clé sur un utilisateur non privilégié
+- [X] Tous les VPS ont un accès par clé pour vvandens + sudoer avec PWD
+- [X] Tous les VPS refusent l’accès SSH en root
+- [X] Fail2Ban est installé et les règles sont correctes
+- [X] Seuls les ports correspondant aux services demandés sont ouverts (nmap)
+- [X] Un firewall est mis en place et sa configuration est correcte
 
 # Analyse de sécurité
 
@@ -117,3 +123,8 @@ sudo ufw status
 ```
 
 ### Refus de l'accès SSH en root
+
+Pour faire ceci il suffit d'éditer le fichier `/etc/ssh/sshd_config` comme ceci : 
+```
+ PermitRootLogin no
+```
