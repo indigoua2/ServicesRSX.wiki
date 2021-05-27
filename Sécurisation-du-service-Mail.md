@@ -140,11 +140,8 @@ Puis, configurer le fichier spamassassin
 ```
 # /etc/default/spamassassin
 
-#ACTIVATION DE SPAMASSASSIN
+#Activation du filtre spam
 ENABLED=1
-
-# DOSSIER DES LOGS
-SAHOME="/var/log/spamassassin/"
 
 # Options
 OPTIONS="--create-prefs --max-children 5 --helper-home-dir --username spamd -H ${SAHOME} -s ${SAHOME}spamd.log"
@@ -152,7 +149,10 @@ OPTIONS="--create-prefs --max-children 5 --helper-home-dir --username spamd -H $
 # Pid file
 PIDFILE="/var/run/spamd.pid"
 
-# ACTIVATION AU DEMARAGE
+# Dossier des logs de spamassin
+SAHOME="/var/log/spamassassin/"
+
+# Lors du démarrage, on l'active
 CRON=1
 ```
 
