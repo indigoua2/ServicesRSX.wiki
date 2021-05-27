@@ -84,6 +84,8 @@ Même chose pour **modifier** un domaine, c'est dans le script ```create-users.s
 <details>
 <summary>&emsp; Voir plus</summary><br>
 
+mutt -f imap://135.125.101.200:993 
+
 ***
 
 </details>
