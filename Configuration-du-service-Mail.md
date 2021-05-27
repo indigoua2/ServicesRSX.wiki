@@ -9,7 +9,7 @@
 - [X] Communications :
    - [X] Il est possible d'envoyer des mails entre personnes de l’entreprise
    - [X] Il est possible d’envoyer des mails depuis n’importe quelle adresse vers une adresse de l’entreprise
-   - [ ] Il est possible d'envoyer un mail depuis une adresse de l’entreprise vers l’extérieur
+   - [X] Il est possible d'envoyer un mail depuis une adresse de l’entreprise vers l’extérieur
 - [X] Récupération d'email : 
    - [X] Les boîtes mail liées à ces adresses sont consultables depuis le serveur (fichier mailbox)
    - [X] Les boîtes mail liées à ces adresses sont consultables par POP/IMAP depuis l’entreprise
@@ -393,29 +393,29 @@ On va tout d'abord créer une base de données afin d'y introduire les emails de
 <details>
  
 ```sql
-create database maildb;       # Création de la DB
+create database mail;                    # Création de la DB
 
-GRANT ALL PRIVILEGES ON maildb.* to 'mailUser'@'localhost' identified by 'root';  # Donner tous les privilèges à l'utilisateur
+GRANT ALL PRIVILEGES ON mail.* to 'mail'@'localhost' identified by 'root'; # attribution des privilèges
 
-FLUSH PRIVILEGES;             # Recharger les privilèges
+FLUSH PRIVILEGES;                        # Recharger les privilèges
 
-use maildb;
+use mail;                                # Choix de DB à utiliser
 
-CREATE TABLE `virtual_domains` (     # Création de la table virtual domains avec id et nom
+CREATE TABLE `domaine` (                 # Création de la table du domaine
 `id` INT NOT NULL AUTO_INCREMENT,
-`name` VARCHAR(50) NOT NULL,
+`nom_domaine` VARCHAR(50) NOT NULL,
 PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
-CREATE TABLE `virtual_users` (       # Création de la table virtual users avec id, id du domaine, mot de passe, email, répertoire mail
+CREATE TABLE `utilisateurs` (            # Création de la table des utilisateurs
 `id` INT NOT NULL AUTO_INCREMENT,
-`domain_id` INT NOT NULL,
-`password` VARCHAR(106) NOT NULL,
+`id_domaine` INT NOT NULL,
+`mdp` VARCHAR(106) NOT NULL,
 `email` VARCHAR(120) NOT NULL,
-`maildir` VARCHAR(120) NOT NULL,
+`dossier` VARCHAR(120) NOT NULL,
 PRIMARY KEY (`id`),
 UNIQUE KEY `email` (`email`),
-FOREIGN KEY (domain_id) REFERENCES virtual_domains(id) ON DELETE CASCADE
+FOREIGN KEY (id_domaine) REFERENCES domaine(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 ```
  
