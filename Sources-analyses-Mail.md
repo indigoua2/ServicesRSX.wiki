@@ -58,9 +58,19 @@
 * https://doc.ubuntu-fr.org/filtrage_des_courriels_avec_dovecot
 
 
+## Analyse documentation
+
+* (1) : https://unix.stackexchange.com/questions/187335/test-if-postfix-is-running
+* (2) : http://troubleshooters.com/emailtech/imap_troubleshooting.htm
+* (3) : https://ashraflinux.wordpress.com/useful-postfix-commands-to-troubleshooting-postfix-issue/
+* (4) : https://www.2daygeek.com/start-stop-restart-enable-reload-dovecot-mail-server-service-in-linux/
+* (5) : https://kerneltalks.com/tools/how-to-start-stop-restart-mariadb-server-in-linux/
+* (6) : https://mariadb.com/kb/en/troubleshooting-connection-issues/
+* (7) : https://mariadb.com/kb/en/what-to-do-if-mariadb-doesnt-start/
 
 
 ## Analyse sécurité 
+
 * (1) : https://www.cloudsecuretech.com/types-of-email-attacks-and-the-damage-they-can-cause/
 * (2) : https://www.avg.com/fr/signal/what-is-phishing
 * (3) : https://www.vircom.com/blog/top-10-tips-to-secure-your-email-server/
