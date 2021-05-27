@@ -58,6 +58,20 @@ sudo fail2ban-client status
 ```
 
 #### Configuration des jails
+Le fichier `jail.local` permet de configurer les règles des prisons. Afin de rajouter la protection d'un service il suffit d'ajouter la configuration dans ce fichier sous la section 'JAILS' : 
+```
+#
+# JAILS
+#
+
+[postfix]
+# To use another modes set filter parameter "mode" in jail.local:
+mode    = more
+port    = smtp,465,submission
+logpath = %(postfix_log)s
+backend = %(postfix_backend)s
+```
+
 
 ### UFW
 Pour l'installation il suffit de télécharger le [script ufw](https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/ufw.sh) et ensuite d'utiliser la commande ``` sudo ./ufw.sh ``` pour exécuter le script, l'installation est alors finie. Des descriptions dans le script sont indiquées afin de mieux comprendre l'exécution de celui-ci, voici les différentes étapes :
@@ -122,7 +136,7 @@ printf "\n"
 sudo ufw status
 ```
 
-### Refus de l'accès SSH en root
+### Refus de l'accès SSH en root[*](https://www.ionos.fr/assistance/serveurs-et-cloud/premiers-pas/informations-importantes-sur-la-securite-de-votre-serveur/desactiver-la-connexion-root-ssh/)
 
 Pour faire ceci il suffit d'éditer le fichier `/etc/ssh/sshd_config` comme ceci : 
 ```
