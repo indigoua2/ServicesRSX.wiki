@@ -57,7 +57,7 @@ printf "\n"
 sudo fail2ban-client status
 ```
 
-#### Configuration des jails
+#### Configuration des jails[*](https://wiki.debian-fr.xyz/Fail2ban#jail.local)
 Le fichier `jail.local` permet de configurer les règles des prisons. Afin de rajouter la protection d'un service il suffit d'ajouter la configuration dans ce fichier sous la section 'JAILS' : 
 ```
 #
