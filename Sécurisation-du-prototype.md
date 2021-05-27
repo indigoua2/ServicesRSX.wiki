@@ -88,7 +88,7 @@ sudo ufw allow 443
 printf "HTTPS\033[1;32m"
 printf "\n"
 sudo ufw allow 53
-printf "DNS\033[1;32m"
+printf "DNS TCP et UDP\033[1;32m"
 printf "\n"
 sudo ufw allow 25
 printf "SMTP\033[1;32m"
