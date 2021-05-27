@@ -1,8 +1,3 @@
-Prise de notes au vol : à remettre en forme
-
-
-dans la DB il y a une table utilisateurs. également une table domaine pour préciser la fin de l'adresse (ex. students.ephec.be mais aussi ephec.be, etc)
-
 # Documentation
 
 ## Guide de maintenance
@@ -31,16 +26,71 @@ Les configurations se trouvent dans [[MAIL|https://github.com/indigoua2/Services
     * le fichier ```mysql-virtual-mailbox-maps.cf```, qui permet à Postfix de faire une requête vers la base de données afin d'obtenir les adresses mail s'y trouvant.
 
 
-#### Configuration générale à respecter
-
 
 ### Ajouter / modifier / supprimer des éléments dans le service
+
+* Ajouter - supprimer - modifier un utilisateur
+* Ajouter un domaine
+* Envoyer un mail
 
 
 ### Mettre à jour les différents éléments du service
 
+<details>
+<summary>&emsp; Postfix</summary><br>
+
+Pour mettre à jour **Postfix**, il est nécessaire d'exécuter les commandes suivantes : 
+```shell
+$ sudo apt update
+$ sudo apt-get install -y postfix postfix-mysql
+```
+
+</details>
+
+
+<details>
+<summary>&emsp; Dovecot</summary><br>
+
+Pour mettre à jour **Dovecot**, il est nécessaire d'exécuter les commandes suivantes : 
+```
+$ sudo apt-get install -y dovecot-core dovecot-imapd dovecot-mysql
+$ sudo apt-get install -y dovecot-sieve dovecot-managesieved
+```
+
+</details>
+
+
+<details>
+<summary>&emsp; MariaDB</summary><br>
+
+Pour mettre à jour la base de données **MariaDB**, il est nécessaire d'exécuter les commandes suivantes : 
+```
+$ sudo apt update
+$ sudo apt-get install mariadb-server -y
+```
+
+</details>
+
+
 
 ### Comment trouver l’information pour troubleshooter d’éventuels dysfonctionnements (logs)
+
+<details>
+<summary>&emsp; Postfix</summary><br>
+
+</details>
+
+
+<details>
+<summary>&emsp; Dovecot</summary><br>
+
+</details>
+
+
+<details>
+<summary>&emsp; MariaDB</summary><br>
+
+</details>
 
 
 ### Erreurs fréquentes dans les configurations du service et comment les corriger
