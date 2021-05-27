@@ -169,16 +169,21 @@ Suivi du redémarrage du service de postfix avec la commande ``service postfix r
 ![](https://github.com/indigoua2/ServicesRSX/blob/main/img/Captura%20de%20pantalla%202021-05-26%20a%20las%2010.31.32.png)
 
 Comme vous pouvez le voir sur la figure ci-dessous, notre filtre anti-spam est bien deployé. On retrouve quelques informations intéressantes : 
-```
-Version de SpamAssassin
+
+#### Version de SpamAssassin
 
  > Le X-Spam-Checker-Version nous indique la version de SpamAssassin qui a évalué votre courriel. La version stable la plus récente est la 3.4.2, dont la dernière version date du 16 septembre 2018.
 
-X-Spam-Status
+#### X-Spam-Status
 
  > L'en-tête X-Spam-Status commence par vous dire carrément si le message est un spam ou non, puis il vous donne le score exact du spam (dans ce cas, -0,1), ainsi que le seuil de score par défaut pour le destinataire ("required=4.0"). Si le score d'un e-mail est supérieur au seuil, le destinataire le marquera comme spam.
+
+L'en-tête X-Spam-Status vous donnera également une liste des tests qui ont été effectués, ce qui peut vous aider à diagnostiquer pourquoi un message peut être considéré comme du spam. Dans ce cas, voià certains tests effectués
+```
+DKIM_SIGNED,DKIM_VALIDE,DKIM_VALID_AU,FORGED_SPF_HELO...
 ```
 
+Pour avoir plus d'informations sur les différents tests proposées par SpamAssassin : [Tests](https://spamassassin.apache.org/old/tests_3_3_x.html)
 #### SPF
 
 L'implémentation SPF est indispensable puis que c'est une méthode utilisée pour empêcher les adresses d'expéditeur usurpées. Il permet donc d'associer le domaine et l'adresse IP source.
