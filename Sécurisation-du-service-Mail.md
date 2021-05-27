@@ -202,7 +202,7 @@ DMARC permet à un domaine d'annoncer les mécanismes utilisés pour l'authentif
 `_dmarc TXT ( "v=DMARC1;p=quarantine;sp=quarantine;pct=100;adkim=r;aspf=r;fo=1;ri=86400;rua=mailto:dmarc@l2-1.ephec-ti.be;ruf=mailto:dmarc@l2-1.ephec-ti.be;rf=afrf" )`
 
 DMARC fournit également un moyen pour les destinataires de rendre compte à l'émetteur du message qu'il a réussi ou échoué l'évaluation DMARC.
-
+Il est possible de tester les `RR` de DMARC sur [MxToolBox](https://mxtoolbox.com/)
 #### DKIM
 
 Avec DKIM, le principe consiste à ajouter une signature cryptographique à tous les mails sortants afin de garantir l'authentification du domaine et garantir l'intégrité du message.
