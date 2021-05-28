@@ -231,7 +231,7 @@ Pour la démonstration, je me baserai encore sur l'exemple de l'```Atelier``` ;
 
 ## Troubleshooting
 
-1. Une fois exécuté, il est possible de voir les containers qui sont créés, ainsi que leur état, suite à l'exécution du docker-compose ;
+1. Une fois exécuté, il est possible de voir les containers qui sont créés, ainsi que leur état ;
 ```shell
 docker ps -a
 ````
@@ -252,7 +252,7 @@ Plusieurs erreurs peuvent apparaitre lors de la création / du lancement des dif
 > Cela peut être dû à plusieurs choses ; l'erreur est généralement suffisement détaillée dans l'invite de commande, je vous conseille donc de lire les détails de celle-ci et adapter vos codes en conséquence.
 
 * Il se peut que le container ne se lance pas, et affiche ```exited``` lorsque l'on fait ```docker ps -a```.
-> Cela signifie que les commandes (se trouvant dans le docker-compose ou dans le Dockerfile) ou les fichiers copiés à l'intérieur du container ne s'exécutent pas comme prévu - font crash le container. Pour débuguer chaque service, je vous renvoie vers leur documentation au niveau du Troubleshooting ; [[DNS|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS#troubleshooting]], 
+> Cela signifie que les commandes (se trouvant dans le docker-compose ou dans le Dockerfile) ou que les fichiers copiés à l'intérieur du container ne s'exécutent pas comme prévu - font crash le container. Pour débuguer chaque service, je vous renvoie vers leur documentation au niveau du Troubleshooting ; [[DNS|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-DNS#troubleshooting]], 
  [[Web|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-Web#troubleshooting]], 
 [[Réseau interne|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-R%C3%A9seau-interne#troubleshooting]], 
 [[Mail|https://github.com/indigoua2/ServicesRSX/wiki/Documentation-du-service-Mail#troubleshooting]], 
