@@ -45,7 +45,7 @@ Où :
 * MDP représente le mot de passe que l'utilisateur utilisera pour se connecter à sa boite mail.
 * NOM représente le nom que l'utilisateur souhaite utiliser pour son email.
 * DOMAINE est le nom de domaine correspondant à ID_DOMAINE.
-* DOSSIER représente le dossier dans lequel les informations de l'utilisateur sont stockées.
+* DOSSIER représente le dossier dans lequel les mails de l'utilisateur sont stockés.
 
 
 Si l'on souhaite **supprimer** un utilisateur, c'est également dans ce fichier-là qu'il faudra effectuer la suppression. <br>
@@ -69,7 +69,7 @@ VALUES
 ('NOM_DOMAINE');
 ```
 Où : 
-* NOM_DOMAINE représente le nom de domaine que l'on souhaite ajouter. Il est nécessaire que /!\ A REMPLIR.
+* NOM_DOMAINE représente le nom de domaine que l'on souhaite ajouter. Il est nécessaire que ce domaine existe au préalable si nous souhaitons l'utiliser.
 
 
 Si l'on souhaite **supprimer** un domaine, c'est également dans ce fichier-là qu'il faudra effectuer la suppression. <br>
@@ -84,7 +84,10 @@ Même chose pour **modifier** un domaine, c'est dans le script ```create-users.s
 <details>
 <summary>&emsp; Voir plus</summary><br>
 
+Pour **envoyer un email**, il suffit de se connecter à la boite mail du client, et ce, via la commande suivante : 
+```shell
 mutt -f imap://135.125.101.200:993 
+````
 
 ***
 
@@ -132,10 +135,7 @@ $ sudo apt-get install mariadb-server -y
 
 ### Troubleshooting
 
-En cas de dysfonctionnement au niveau Mail, n'hésitez pas à consulter le fichier de logs des différents services. <br><br>
-Pour **Postfix**, le fichier ```x``` se trouve dans le répertoire ```x```. <br>
-Pour **Dovecot**, le fichier ```x``` se trouve dans le répertoire ```x```. <br>
-Pour **MariaDB**, le fichier ```x``` se trouve dans le répertoire ```x```. <br>
+En cas de dysfonctionnement au niveau Mail, n'hésitez pas à consulter le fichier de logs des différents services (ceux-ci se trouvent généralement dans le dossier ```/var/log/```). <br>
 
 Il est également possible de débuguer les services grâce à des _commandes_ précises ;
 
@@ -186,8 +186,25 @@ Il est également possible de débuguer les services grâce à des _commandes_ p
 </details>
 
 
-### Erreurs fréquentes dans les configurations du service et comment les corriger
+### Erreurs fréquentes
 
+Plusieurs erreurs peuvent provoquer des erreurs pour le service Mail. Voici une liste non-exhaustive :
+
+<details>
+<summary>&emsp; Voir plus</summary><br>
+
+1. En utilisant un firewall mal configuré, cela pourrait bloquer les différents ports requis (993, 25, 220, 465, 110, 143).
+> Une bonne configuration du firewall est requise.
+
+2. Une mauvaise configuration des fichiers de configuration pour les différents.
+> Lisez attentivement la section 'Troubleshooting'.
+
+3. Il est également possible de recevoir une erreur de type "Postfix relay via SES : 530 Authentication Required".
+> Soit le nom d'utilisateur et/ou le mot de passe SMTP ne sont pas corrects ; 
+
+> Soit le niveau de sécurité SMTP TLS côté client n'est pas suffisant comme requis par le serveur de messagerie. 
+
+</details>
 
 
 <h6>Toutes les sources concernant l'analyse de la documentation du service Mail peuvent être retrouvées [[ici|https://github.com/indigoua2/ServicesRSX/wiki/Sources-analyses-Mail#analyse-documentation]].</h6>
