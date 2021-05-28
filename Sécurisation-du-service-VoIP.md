@@ -549,6 +549,73 @@ Sources : ([[a|https://www.networklab.fr/chiffrement-des-appels/ ]]) ([[b|https:
 <details>
 <summary>&emsp; SRTP</summary><br>
 
+Afin de sécuriser le flux RTP (la voix), nous avons mis en place ```SRTP``` (Secure Real-time Transport Protocol). <br><br>
+
+Nous allons commencer par ajouter le support SRTP à Asterisk.<br>
+Ensuite, nous allons configurer les différents clients qui doivent utiliser SRTP.
+
+
+1. Il est tout d'abord nécessaire d'installer la librairie SRTP, à l'adresse suivante : https://github.com/cisco/libsrtp/releases, et de dézipper ce dossier.
+
+2. Ensuite, depuis le dossier tout juste téléchargé, _/libsrtp-2.3.0_, nous installons la librairie.
+```shell
+./configure CFLAGS=-fPIC --prefix=/usr 
+```
+```shell
+make 
+```
+```shell
+make install
+```
+
+3. Après ça, il faut se rendre dans le dossier qui contient les configurations d'Asterisk, _/usr/local/src/asterisk-16.9.0/_, et relancer ce dernier afin qu'il puisse prendre en charge SRTP.
+```shell
+make clean 
+```
+```shell
+./configure
+```
+```shell
+make
+```
+```shell
+make install
+```
+
+4. Une fois cela fait, il faut charger le module SRTP dans Asterisk.
+```shell
+asterisk –rv
+```
+```shell
+module load res_srtp.so
+```
+
+5. Et pour finir, il faut modifier le fichier _users.conf_ en y ajoutant, pour chaque client concerné par le SRTP, les lignes suivantes : 
+```shell
+encryption=yes
+```
+
+<details>
+<summary>&emsp;&emsp; Exemple</summary>
+
+```shell 
+[101](default_template)
+fullname = User Test
+username = utest
+secret=password
+mailbox = 101
+transport=tls
+encryption=yes
+```
+</details>
+
+6. Maintenant que SRTP est implémenté, il faut configurer les postes clients. Pour ce faire, dans le logiciel client, il faut préciser que nous souhaitons utiliser le SRTP encryption.
+
+
+<br>
+Sources : ([[a|https://www.networklab.fr/chiffrement-des-appels/]]) ([[b|https://github.com/cisco/libsrtp#installing-and-building-libsrtp]])
+([[c|https://github.com/cisco/libsrtp/releases/tag/v2.3.0]])
+
 </details>
 
 </details>
