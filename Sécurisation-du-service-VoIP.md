@@ -551,13 +551,11 @@ Sources : ([[a|https://www.networklab.fr/chiffrement-des-appels/ ]]) ([[b|https:
 
 Afin de sécuriser le flux RTP (la voix), nous avons mis en place ```SRTP``` (Secure Real-time Transport Protocol). <br><br>
 
-Nous allons commencer par ajouter le support SRTP à Asterisk.<br>
-Ensuite, nous allons configurer les différents clients qui doivent utiliser SRTP.
+Pour ce faire, nous allons simplement ajouter le support SRTP à Asterisk via un module.<br>
 
+1. Il est tout d'abord nécessaire d'installer la librairie SRTP, via l'adresse suivante : ```https://github.com/cisco/libsrtp/releases```, et de dézipper le dossier téléchargé. 
 
-1. Il est tout d'abord nécessaire d'installer la librairie SRTP, à l'adresse suivante : https://github.com/cisco/libsrtp/releases, et de dézipper ce dossier.
-
-2. Ensuite, depuis le dossier tout juste téléchargé, _/libsrtp-2.3.0_, nous installons la librairie.
+2. Après ça, depuis le dossier _/libsrtp-2.3.0_, nous installons la librairie grâce aux commandes suivantes :
 ```shell
 ./configure CFLAGS=-fPIC --prefix=/usr 
 ```
@@ -568,7 +566,7 @@ make
 make install
 ```
 
-3. Après ça, il faut se rendre dans le dossier qui contient les configurations d'Asterisk, _/usr/local/src/asterisk-16.9.0/_, et relancer ce dernier afin qu'il puisse prendre en charge SRTP.
+3. Il faut ensuite se rendre dans le dossier qui contient les configurations d'Asterisk, _/usr/local/src/asterisk-16.9.0/_, et relancer ce dernier, afin qu'il puisse prendre en charge SRTP, et ce, grâce aux commandes suivantes : 
 ```shell
 make clean 
 ```
@@ -582,7 +580,7 @@ make
 make install
 ```
 
-4. Une fois cela fait, il faut charger le module SRTP dans Asterisk.
+4. Une fois cela fait, il est nécessaire de charger le module SRTP dans Asterisk, via les commandes suivantes : 
 ```shell
 asterisk –rv
 ```
@@ -609,7 +607,7 @@ encryption=yes
 ```
 </details>
 
-6. Maintenant que SRTP est implémenté, il faut configurer les postes clients. Pour ce faire, dans le logiciel client, il faut préciser que nous souhaitons utiliser le SRTP encryption.
+6. Maintenant que SRTP est implémenté, il faut configurer les postes clients. Pour ce faire, dans le logiciel client utilisé, il suffit de préciser que nous souhaitons utiliser le SRTP encryption.
 
 
 <br>
