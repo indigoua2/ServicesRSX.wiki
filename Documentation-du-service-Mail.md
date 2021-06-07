@@ -28,35 +28,37 @@ Les configurations se trouvent dans [[MAIL|https://github.com/indigoua2/Services
 
 ### Modifier des éléments
 
-* AJOUTER - MODIFIER - SUPPRIMER UN UTILISATEUR
+* AJOUTER - SUPPRIMER UN UTILISATEUR
 
 <details>
 <summary>&emsp; Voir plus</summary><br>
 
-Pour **ajouter** un utilisateur, il est nécessaire d'aller modifier le script ```create-users.sql``` en y ajoutant les lignes suivantes : 
-```sql
-INSERT INTO `mail`.`utilisateurs`
-(`id_domaine`, `mdp` , `email`, `dossier`)
-VALUES
-('ID_DOMAINE', ENCRYPT(MDP, CONCAT('$6$', SUBSTRING(SHA(RAND()), -16))), 'NOM@DOMAINE', 'DOSSIER');
+Pour **AJOUTER** un utilisateur, il faut simplement exécuter le script ```ajout_utilisateur.sh``` (qu'il est possible de retrouver [[ici|https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/ajout_utilisateur.sh]]) depuis le service Mail, qui va créer un script sql sur base des paramètres entrés et l'exécuter ; Voici comment exécuter ce script : 
+```shell
+./ajout_utilisateur.sh NOM_USER MDP
 ```
 Où : 
-* ID_DOMAINE représente l'identifiant du domaine dans lequel on souhaite ajouter l'utilisateur. Dans notre cas il n'y a qu'un domaine, et c'est ```l2-1.ephec-ti.be```.
-* MDP représente le mot de passe que l'utilisateur utilisera pour se connecter à sa boite mail.
-* NOM représente le nom que l'utilisateur souhaite utiliser pour son email.
-* DOMAINE est le nom de domaine correspondant à ID_DOMAINE.
-* DOSSIER représente le dossier dans lequel les mails de l'utilisateur sont stockés.
+> NOM_USER = le nom du nouvel utilisateur.
 
+> MDP = le mot de passe de ce nouvel utilisateur.
 
-Si l'on souhaite **supprimer** un utilisateur, c'est également dans ce fichier-là qu'il faudra effectuer la suppression. <br>
-Même chose pour **modifier** un utilisateur (mot de passe, nom, domaine, ...), c'est dans le script ```create-users.sql``` qu'il faut effectuer la modification.
+<br>
+
+Si l'on souhaite **SUPPRIMER** un utilisateur, c'est le fichier ```suppression_utilisateur.sh``` (qu'il est possible de retrouver [[ici|https://github.com/indigoua2/ServicesRSX/blob/main/Scripts/suppression_utilisateur.sh]]) qu'il faudra exécuter depuis le service Mail, via la commande suivante : 
+```shell
+./suppression_utilisateur.sh NOM_USER
+```
+Où : 
+> NOM_USER = le nom de l'utilisateur que l'on souhaite supprimer.
+
+<h5>Les 2 scripts cités ci-dessus permettent donc d'ajouter et de supprimer des utilisateurs uniquement dans le domaine <i>l2-1.ephec-ti.be</i>.</h5>
 
 ***
 
 
 </details>
 
-* AJOUTER - MODIFIER - SUPPRIMER UN DOMAINE
+* AJOUTER - SUPPRIMER UN DOMAINE
 
 <details>
 <summary>&emsp; Voir plus</summary><br>
@@ -86,7 +88,7 @@ Même chose pour **modifier** un domaine, c'est dans le script ```create-users.s
 
 Pour **envoyer un email**, il suffit de se connecter à la boite mail du client, et ce, via la commande suivante : 
 ```shell
-mutt -f imap://135.125.101.200:993 
+mutt -f imaps://135.125.101.200:993 
 ````
 
 ***
